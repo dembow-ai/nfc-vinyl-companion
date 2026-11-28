@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>tempo harness</title></head>
+<body>
+<pre id="out">running…</pre>
+<script src="/tempo.js"></script>
+<script>
+/* Feed a real file through the same flux + autocorrelation the mic uses.
+   The mic sees AnalyserNode.getFloatFrequencyData at 2048/44.1k ≈ 21.5 fps,
+   so this rebuilds that exact envelope offline and runs Tempo's estimator. */
+
+function fft(re, im) {                       // in-place radix-2
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = -2 * Math.PI / len;
+    const wr = Math.cos(ang), wi = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const ur = re[i + k], ui = im[i + k];
+        const vr = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci;
+        const vi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr;
+        re[i + k] = ur + vr; im[i + k] = ui + vi;
+        re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi;
+        const ncr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = ncr;
+      }
+    }
+  }
+}
+
+const N = 2048;
+
+function envelope(samples, sr, seconds) {
+  const frames = Math.min(Math.floor((samples.length - N) / N), Math.floor(sr * seconds / N));
+  const env = new Float32Array(frames);
+  let prev = new Float32Array(N / 2);
+  for (let f = 0; f < frames; f++) {
+    const re = new Float32Array(N), im = new Float32Array(N);
+    const off = f * N;
+    for (let i = 0; i < N; i++) {
+      // hann window, matches the analyser's implicit taper closely enough
+      re[i] = samples[off + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1)));
+    }
+    fft(re, im);
+    let flux = 0;
+    for (let k = 1; k < N / 2; k++) {
+      const mag = Math.hypot(re[k], im[k]);
+      const db = 20 * Math.log10(mag + 1e-9);
+      const d = db - prev[k];
+      if (d > 0) flux += d;
+      prev[k] = db;
+    }
+    env[f] = flux;
+  }
+  return env;
+}
+
+/* adaptive threshold + normalise, the way a real onset detector preps flux */
+function rectify(env) {
+  const out = new Float32Array(env.length);
+  const w = 16;
+  for (let i = 0; i < env.length; i++) {
+    let s = 0, c = 0;
+    for (let j = Math.max(0, i - w); j <= Math.min(env.length - 1, i + w); j++) { s += env[j]; c++; }
+    out[i] = Math.max(0, env[i] - s / c);
+  }
+  let m = 0;
+  for (const v of out) m += v;
+  m /= out.length || 1;
+  for (let i = 0; i < out.length; i++) out[i] /= (m || 1);
+  return out;
+}
+
+async function analyse(url, seconds) {
+  const buf = await (await fetch(url)).arrayBuffer();
+  const ac = new AudioContext({ sampleRate: 44100 });
+  const audio = await ac.decodeAudioData(buf);
+  const mono = audio.getChannelData(0);          // mono file already
+  const sr = audio.sampleRate;
+  const raw = envelope(mono, sr, seconds);
+  const env = rectify(raw);
+  const fps = sr / N;
+
+  // slide an 8s window the way the live app does, median the last 7 estimates
+  const win = Math.round(fps * 8);
+  const est = [];
+  for (let i = win; i <= env.length; i += Math.round(fps * 0.5)) {
+    const r = Tempo.estimateFromEnvelope(Array.from(env.slice(i - win, i)), fps);
+    if (r.bpm) est.push({ bpm: Tempo.fold(r.bpm), conf: r.conf });
+  }
+  const last = est.slice(-7).map(e => e.bpm).sort((a, b) => a - b);
+  const med = last.length ? last[Math.floor(last.length / 2)] : null;
+  // crude consensus: most common whole-number reading
+  const hist = {};
+  for (const e of est) { const k = e.bpm.toFixed(0); hist[k] = (hist[k] || 0) + 1; }
+  const top = Object.entries(hist).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  await ac.close();
+  return { file: url.split('/').pop(), seconds, frames: env.length, fps: +fps.toFixed(2),
+           last7Median: med ? +med.toFixed(1) : null, estimates: est.length,
+           top: top.map(([b, n]) => b + '×' + n) };
+}
+
+window.__run = async (files, seconds) => {
+  const out = [];
+  for (const f of files) out.push(await analyse(f, seconds || 90));
+  return out;
+};
+document.getElementById('out').textContent = 'ready';
+</script>
+</body></html>

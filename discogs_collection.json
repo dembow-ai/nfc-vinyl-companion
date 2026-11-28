@@ -1,0 +1,4313 @@
+{
+ "user": "interfluve",
+ "count": 33,
+ "releases": [
+  {
+   "id": 38978342,
+   "basic": {
+    "id": 38978342,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/38978342",
+    "thumb": "https://i.discogs.com/MsCE2R54ZBFVDdkT4-3e7OP3LZWw7YDHfgiCqRS14Q8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTc4/MzQyLTE3OTQyMTc5/NTUtMjI3MC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/rXuLDAW6Gm22eHmqFsJJGutAu7JP8HSW4CIZjy9AaKA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTc4/MzQyLTE3OTQyMTc5/NTUtMjI3MC5qcGVn.jpeg",
+    "title": "Fourier Dust",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP",
+       "Stereo"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Upstairs//Downstairs",
+      "catno": "U/D002",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 4305154,
+      "resource_url": "https://api.discogs.com/labels/4305154"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Arkajo",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 3875807,
+      "resource_url": "https://api.discogs.com/artists/3875807"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "UK Garage",
+     "Breakbeat",
+     "Techno",
+     "Bass Music"
+    ]
+   },
+   "detail": {
+    "title": "Fourier Dust",
+    "artists": [
+     "Arkajo"
+    ],
+    "labels": [
+     {
+      "name": "Upstairs//Downstairs",
+      "catno": "U/D002"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP",
+       "Stereo"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "UK Garage",
+     "Breakbeat",
+     "Techno",
+     "Bass Music"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/rXuLDAW6Gm22eHmqFsJJGutAu7JP8HSW4CIZjy9AaKA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4OTc4/MzQyLTE3OTQyMTc5/NTUtMjI3MC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Fourier Dust",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Illusion",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Chasm",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Chasm (Pugilist Remix)",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 39028739,
+   "basic": {
+    "id": 39028739,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/39028739",
+    "thumb": "https://i.discogs.com/CW6teAmodAEJ1ID0SJ4zKCaTwc1rIoMEeajXn3f6Vww/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDI4/NzM5LTE3OTQ2NTIx/NTEtNDc2NC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/Ccoz_qArgFnUuMTMRCNC_Kqr3m-O2VJHwkItq-xisCM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDI4/NzM5LTE3OTQ2NTIx/NTEtNDc2NC5qcGVn.jpeg",
+    "title": "Daydreaming",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "can you feel the sun",
+      "catno": "MOONANDSUN",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 2133172,
+      "resource_url": "https://api.discogs.com/labels/2133172"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Isaac Kniveton",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 15568824,
+      "resource_url": "https://api.discogs.com/artists/15568824"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Tech House"
+    ]
+   },
+   "detail": {
+    "title": "Daydreaming",
+    "artists": [
+     "Isaac Kniveton"
+    ],
+    "labels": [
+     {
+      "name": "can you feel the sun",
+      "catno": "MOONANDSUN"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Tech House"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/Ccoz_qArgFnUuMTMRCNC_Kqr3m-O2VJHwkItq-xisCM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDI4/NzM5LTE3OTQ2NTIx/NTEtNDc2NC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/yZR2Q_L_DvAOxuuGVNiSmnVB3aBiXclOc8pBs7pW_LI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDI4/NzM5LTE3OTQ2NTIx/NTEtODE1Mi5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Flutter ",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Love Groove",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Symmetry",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Molecule",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 37845186,
+   "basic": {
+    "id": 37845186,
+    "master_id": 4326462,
+    "master_url": "https://api.discogs.com/masters/4326462",
+    "resource_url": "https://api.discogs.com/releases/37845186",
+    "thumb": "https://i.discogs.com/cBeY4ALjL3pS0tT6g2pI-B0ZU-aNiBGMjkXk2gcexHA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3ODQ1/MTg2LTE3ODM2ODQ2/ODEtMTUwNi5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/teyk_Zlwj0FTfS5gnU-WH5L4hoy8fw_RiPkQ1EXlw8Q/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3ODQ1/MTg2LTE3ODM2ODQ2/ODEtMTUwNi5qcGVn.jpeg",
+    "title": "Triads",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "text": "Green Marbled",
+      "descriptions": [
+       "12\"",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Samurai Music",
+      "catno": "SMDE58",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 100245,
+      "resource_url": "https://api.discogs.com/labels/100245"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Pugilist",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 5695912,
+      "resource_url": "https://api.discogs.com/artists/5695912"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Drum n Bass",
+     "Halftime",
+     "Techno"
+    ]
+   },
+   "detail": {
+    "title": "Triads",
+    "artists": [
+     "Pugilist"
+    ],
+    "labels": [
+     {
+      "name": "Samurai Music",
+      "catno": "SMDE58"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP"
+      ],
+      "text": "Green Marbled"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Drum n Bass",
+     "Halftime",
+     "Techno"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/teyk_Zlwj0FTfS5gnU-WH5L4hoy8fw_RiPkQ1EXlw8Q/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3ODQ1/MTg2LTE3ODM2ODQ2/ODEtMTUwNi5qcGVn.jpeg",
+      "w": 600,
+      "h": 594,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/99Kg3L7NJ9v7nkBq5vHwyqrb4qRJ6tMkFsUVVfD5mmM/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3ODQ1/MTg2LTE3ODM2ODQ2/ODEtNDk3Mi5qcGVn.jpeg",
+      "w": 600,
+      "h": 588,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Rune",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Pyre",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Woven",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Machiavellian",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 38582463,
+   "basic": {
+    "id": 38582463,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/38582463",
+    "thumb": "https://i.discogs.com/C7QerZgCS5eOnuUXHuMgiZKOlJc_Zb9K7HyfsLsZ8eg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTgy/NDYzLTE3OTIwNjc2/MTItNzEzMC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/iVYC4vItFbzJ8EUeFyRle0G-mjz5EB4-2mI3G9RY0iI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTgy/NDYzLTE3OTIwNjc2/MTItNzEzMC5qcGVn.jpeg",
+    "title": "Salt Echoes",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\""
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "down2earth.world",
+      "catno": "d2e006",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 3910104,
+      "resource_url": "https://api.discogs.com/labels/3910104"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Aedis",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 15634230,
+      "resource_url": "https://api.discogs.com/artists/15634230"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Tech House",
+     "Minimal Techno"
+    ]
+   },
+   "detail": {
+    "title": "Salt Echoes",
+    "artists": [
+     "Aedis"
+    ],
+    "labels": [
+     {
+      "name": "down2earth.world",
+      "catno": "d2e006"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\""
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Tech House",
+     "Minimal Techno"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/iVYC4vItFbzJ8EUeFyRle0G-mjz5EB4-2mI3G9RY0iI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTgy/NDYzLTE3OTIwNjc2/MTItNzEzMC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/gPknFRv1s5UD-yjdXZmJyHq9Cj9jL6tb8rjABCusz1w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTgy/NDYzLTE3OTIwNjc2/MTItODY5NS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/OGttnpnv-yIFp4mJmEHY3l8ZiySa7GupuwuzxeormTQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTgy/NDYzLTE3OTIwNjc2/MTItODU3Ni5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Dr. Willis",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Lapse",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "City Fiction",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Salt Echoes",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 37887738,
+   "basic": {
+    "id": 37887738,
+    "master_id": 4399991,
+    "master_url": "https://api.discogs.com/masters/4399991",
+    "resource_url": "https://api.discogs.com/releases/37887738",
+    "thumb": "https://i.discogs.com/MlMnYNfqAhoXQY8wOZwX8o9g7G_uqppOKty9BID7Gjc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3ODg3/NzM4LTE3ODU1NjEw/ODEtNDM2NC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/w5ayWFoEfz02HMoHpaPBRvye7AhaTGXcJCvXbjbn2_Q/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3ODg3/NzM4LTE3ODU1NjEw/ODEtNDM2NC5qcGVn.jpeg",
+    "title": "Built In Waves ",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\""
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Fever AM",
+      "catno": "FAM18",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 1276683,
+      "resource_url": "https://api.discogs.com/labels/1276683"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Mor Elian",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 4504443,
+      "resource_url": "https://api.discogs.com/artists/4504443"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno",
+     "Minimal"
+    ]
+   },
+   "detail": {
+    "title": "Built In Waves ",
+    "artists": [
+     "Mor Elian"
+    ],
+    "labels": [
+     {
+      "name": "Fever AM",
+      "catno": "FAM18"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\""
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno",
+     "Minimal"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/w5ayWFoEfz02HMoHpaPBRvye7AhaTGXcJCvXbjbn2_Q/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3ODg3/NzM4LTE3ODU1NjEw/ODEtNDM2NC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Built In Waves",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Bionic Alter",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Get Ready With Me",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Ondulations",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 36434113,
+   "basic": {
+    "id": 36434113,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/36434113",
+    "thumb": "https://i.discogs.com/vOA-MrHlZ2MQWx6xNVufwt2E8M7ZimkwLE6fu54IIAw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDM0/MTEzLTE3NzA0Nzk4/NjItNTI2My5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/ICBF9sr7XC0dpA2AxGNvtO6yfTTQD7VguvlE4PJDWjI/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDM0/MTEzLTE3NzA0Nzk4/NjItNTI2My5qcGVn.jpeg",
+    "title": "Mad Riz",
+    "year": 2024,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\""
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "raru",
+      "catno": "RU004",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 3277092,
+      "resource_url": "https://api.discogs.com/labels/3277092"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Silat Beksi",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 3600300,
+      "resource_url": "https://api.discogs.com/artists/3600300"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Minimal",
+     "Microhouse"
+    ]
+   },
+   "detail": {
+    "title": "Mad Riz",
+    "artists": [
+     "Silat Beksi"
+    ],
+    "labels": [
+     {
+      "name": "raru",
+      "catno": "RU004"
+     }
+    ],
+    "year": 2024,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\""
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Minimal",
+     "Microhouse"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/ICBF9sr7XC0dpA2AxGNvtO6yfTTQD7VguvlE4PJDWjI/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDM0/MTEzLTE3NzA0Nzk4/NjItNTI2My5qcGVn.jpeg",
+      "w": 600,
+      "h": 589,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Mad Riz",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Request Line",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Rockin You' Eternally",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 29268583,
+   "basic": {
+    "id": 29268583,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/29268583",
+    "thumb": "https://i.discogs.com/Mkjs-4TNSBIYORfSWpZNx32V2-78tAbMzA7OA2vWYCE/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MjY4/NTgzLTE3MDMxODg0/NjAtNDcyOC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/vlZMkVVxUkPC7KU39et8waeAWtHf9jMomDqjdptvcP4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MjY4/NTgzLTE3MDMxODg0/NjAtNDcyOC5qcGVn.jpeg",
+    "title": "Mister Melt",
+    "year": 2023,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Fever AM",
+      "catno": "FAM12",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 1276683,
+      "resource_url": "https://api.discogs.com/labels/1276683"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Rhyw",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 5301214,
+      "resource_url": "https://api.discogs.com/artists/5301214"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno"
+    ]
+   },
+   "detail": {
+    "title": "Mister Melt",
+    "artists": [
+     "Rhyw"
+    ],
+    "labels": [
+     {
+      "name": "Fever AM",
+      "catno": "FAM12"
+     }
+    ],
+    "year": 2023,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/vlZMkVVxUkPC7KU39et8waeAWtHf9jMomDqjdptvcP4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MjY4/NTgzLTE3MDMxODg0/NjAtNDcyOC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Engine Track",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Mister Melt",
+      "dur": ""
+     },
+     {
+      "pos": "B1 ",
+      "title": "Spritz",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Wolf Town",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 29895958,
+   "basic": {
+    "id": 29895958,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/29895958",
+    "thumb": "https://i.discogs.com/i0WmG7h-dvW_1Dvsf4CGrj7w4RQLiddl1VKrSr2AX_s/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5ODk1/OTU4LTE3MDg2OTQw/NzMtMzE5OS5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/2hZQgXvpquVD7Ds7l8Pzb_eR1ZVXiC2TwXwM_HK2n68/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5ODk1/OTU4LTE3MDg2OTQw/NzMtMzE5OS5qcGVn.jpeg",
+    "title": "River Songs",
+    "year": 2024,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "45 RPM",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Trule",
+      "catno": "TRULE025",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 1543179,
+      "resource_url": "https://api.discogs.com/labels/1543179"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Allen Wootton",
+      "anv": "Al Wootton",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 1246012,
+      "resource_url": "https://api.discogs.com/artists/1246012"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno",
+     "Bass Music",
+     "Deep Techno",
+     "Experimental",
+     "Tribal"
+    ]
+   },
+   "detail": {
+    "title": "River Songs",
+    "artists": [
+     "Allen Wootton"
+    ],
+    "labels": [
+     {
+      "name": "Trule",
+      "catno": "TRULE025"
+     }
+    ],
+    "year": 2024,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "45 RPM",
+       "EP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno",
+     "Bass Music",
+     "Deep Techno",
+     "Experimental",
+     "Tribal"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/2hZQgXvpquVD7Ds7l8Pzb_eR1ZVXiC2TwXwM_HK2n68/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5ODk1/OTU4LTE3MDg2OTQw/NzMtMzE5OS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/Iob2cw2oDvtyZ0l5c8rD6RPE0U_py3hgoYdVDhrCqQs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5ODk1/OTU4LTE3MDg2OTQw/NzQtMjI2OS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Xana",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Tone Circle",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "River Song",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Hechicera",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 38871885,
+   "basic": {
+    "id": 38871885,
+    "master_id": 4403114,
+    "master_url": "https://api.discogs.com/masters/4403114",
+    "resource_url": "https://api.discogs.com/releases/38871885",
+    "thumb": "https://i.discogs.com/X-CWcSEmhjeN-vpMI_L0mDtccDvwax-rK9V_tzxXsGc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODcx/ODg1LTE3OTMyNzcz/NTMtNTE4MC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/nRBKPNAROcLGi3nExoOGLRh7gtd2G3HJzHdK5PB-l7s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODcx/ODg1LTE3OTMyNzcz/NTMtNTE4MC5qcGVn.jpeg",
+    "title": "Final Circle",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "text": "Translucent Red Vinyl",
+      "descriptions": [
+       "12\"",
+       "Stereo"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "City Slang",
+      "catno": "SLANG50626LP",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 2441,
+      "resource_url": "https://api.discogs.com/labels/2441"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Skee Mask",
+      "anv": "",
+      "join": ",",
+      "role": "",
+      "tracks": "",
+      "id": 4039564,
+      "resource_url": "https://api.discogs.com/artists/4039564"
+     },
+     {
+      "name": "North Americans",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 3835619,
+      "resource_url": "https://api.discogs.com/artists/3835619"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Ambient"
+    ]
+   },
+   "detail": {
+    "title": "Final Circle",
+    "artists": [
+     "Skee Mask",
+     "North Americans"
+    ],
+    "labels": [
+     {
+      "name": "City Slang",
+      "catno": "SLANG50626LP"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "Stereo"
+      ],
+      "text": "Translucent Red Vinyl"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Ambient"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/nRBKPNAROcLGi3nExoOGLRh7gtd2G3HJzHdK5PB-l7s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODcx/ODg1LTE3OTMyNzcz/NTMtNTE4MC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "1",
+      "title": "05012023",
+      "dur": ""
+     },
+     {
+      "pos": "2",
+      "title": "15102021",
+      "dur": ""
+     },
+     {
+      "pos": "3",
+      "title": "22122021",
+      "dur": ""
+     },
+     {
+      "pos": "4",
+      "title": "29072025",
+      "dur": ""
+     },
+     {
+      "pos": "5",
+      "title": "30122021",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 31205668,
+   "basic": {
+    "id": 31205668,
+    "master_id": 386441,
+    "master_url": "https://api.discogs.com/masters/386441",
+    "resource_url": "https://api.discogs.com/releases/31205668",
+    "thumb": "https://i.discogs.com/kDDGns2VEZcQlMBt4orIwk2FGkkzSAK6i7CAEsPdHFk/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMjA1/NjY4LTE3MjA4MjI0/OTktNzQ4NS5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/qEtvtcOoEFwq165KVli1fx6FVx78feFbbCN9A_IK58s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMjA1/NjY4LTE3MjA4MjI0/OTktNzQ4NS5qcGVn.jpeg",
+    "title": "Done Me Wrong / Bax",
+    "year": 2024,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP",
+       "Repress"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Numbers.",
+      "catno": "NMBRS16",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 105540,
+      "resource_url": "https://api.discogs.com/labels/105540"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Mosca (2)",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 1674765,
+      "resource_url": "https://api.discogs.com/artists/1674765"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "UK Garage",
+     "Garage House"
+    ]
+   },
+   "detail": {
+    "title": "Done Me Wrong / Bax",
+    "artists": [
+     "Mosca (2)"
+    ],
+    "labels": [
+     {
+      "name": "Numbers.",
+      "catno": "NMBRS16"
+     }
+    ],
+    "year": 2024,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP",
+       "Repress"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "UK Garage",
+     "Garage House"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/qEtvtcOoEFwq165KVli1fx6FVx78feFbbCN9A_IK58s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMjA1/NjY4LTE3MjA4MjI0/OTktNzQ4NS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Done Me Wrong",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Bax",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 34336696,
+   "basic": {
+    "id": 34336696,
+    "master_id": 4296876,
+    "master_url": "https://api.discogs.com/masters/4296876",
+    "resource_url": "https://api.discogs.com/releases/34336696",
+    "thumb": "https://i.discogs.com/puJ3EM5-Rtan8fJkvoc1g6nMRLhdYxfOO0bJL2pY11s/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MzM2/Njk2LTE3NTA5MTU5/NzItNDA4NS5wbmc.jpeg",
+    "cover_image": "https://i.discogs.com/bxr2W4ASwpr4EWYcdUyZK46ezqyNnOoe2Ce08gpbI8c/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MzM2/Njk2LTE3NTA5MTU5/NzItNDA4NS5wbmc.jpeg",
+    "title": "Moving The Center",
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "2",
+      "descriptions": [
+       "LP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Tempa",
+      "catno": "TEMPALP026",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 6170,
+      "resource_url": "https://api.discogs.com/labels/6170"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Introspekt",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 498735,
+      "resource_url": "https://api.discogs.com/artists/498735"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "UK Garage",
+     "Breaks",
+     "Dubstep",
+     "Speed Garage"
+    ]
+   },
+   "detail": {
+    "title": "Moving The Center",
+    "artists": [
+     "Introspekt"
+    ],
+    "labels": [
+     {
+      "name": "Tempa",
+      "catno": "TEMPALP026"
+     }
+    ],
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "2",
+      "descriptions": [
+       "LP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "UK Garage",
+     "Breaks",
+     "Dubstep",
+     "Speed Garage"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/bxr2W4ASwpr4EWYcdUyZK46ezqyNnOoe2Ce08gpbI8c/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MzM2/Njk2LTE3NTA5MTU5/NzItNDA4NS5wbmc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/BcbWaAry-iR4O2CFtnEzF1J4Zs0OSlQaGjs2nAu6GAg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MzM2/Njk2LTE3NTA5MTU5/NzEtNzE1My5wbmc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "The Transmission",
+      "dur": "4:43"
+     },
+     {
+      "pos": "A2",
+      "title": "Dilation",
+      "dur": "5:00"
+     },
+     {
+      "pos": "B1",
+      "title": "Afro Bass",
+      "dur": "6:39"
+     },
+     {
+      "pos": "B2",
+      "title": "Fractal",
+      "dur": "4:24"
+     },
+     {
+      "pos": "C1",
+      "title": "Physicality",
+      "dur": "4:49"
+     },
+     {
+      "pos": "C2",
+      "title": "Respect",
+      "dur": "4:56"
+     },
+     {
+      "pos": "D1",
+      "title": "2 The Front",
+      "dur": "4:41"
+     },
+     {
+      "pos": "D2",
+      "title": "Perhaps...",
+      "dur": "5:09"
+     }
+    ]
+   }
+  },
+  {
+   "id": 33717711,
+   "basic": {
+    "id": 33717711,
+    "master_id": 3846882,
+    "master_url": "https://api.discogs.com/masters/3846882",
+    "resource_url": "https://api.discogs.com/releases/33717711",
+    "thumb": "https://i.discogs.com/0LpU8j0Bb97C2JjnrTbtsIAJkeqPr-HUK1oJR-lE6y0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNzE3/NzExLTE3OTMyNzY5/ODQtNDY1NS5wbmc.jpeg",
+    "cover_image": "https://i.discogs.com/nncZFOEbvzQL_F6K5dUqQUquUQYNiwZZ84WzLS2e70w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNzE3/NzExLTE3OTMyNzY5/ODQtNDY1NS5wbmc.jpeg",
+    "title": "SENSE003",
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\""
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Sense Code",
+      "catno": "SENSE003",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 3595729,
+      "resource_url": "https://api.discogs.com/labels/3595729"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Various",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 194,
+      "resource_url": "https://api.discogs.com/artists/194"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Deep Techno",
+     "Techno"
+    ]
+   },
+   "detail": {
+    "title": "SENSE003",
+    "artists": [
+     "Various"
+    ],
+    "labels": [
+     {
+      "name": "Sense Code",
+      "catno": "SENSE003"
+     }
+    ],
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\""
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Deep Techno",
+     "Techno"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/nncZFOEbvzQL_F6K5dUqQUquUQYNiwZZ84WzLS2e70w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNzE3/NzExLTE3OTMyNzY5/ODQtNDY1NS5wbmc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/f77-YsSLXSGUCuxxXrDnj5c326qZu52YKT9csXpulU0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNzE3/NzExLTE3OTMyNzY5/ODQtNjQ1OC5wbmc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Hallucinated",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Deep Core",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Cenotes",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Forest Blackout",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 38308860,
+   "basic": {
+    "id": 38308860,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/38308860",
+    "thumb": "https://i.discogs.com/-YXLwcf75X1jOfqRXMCrAobv-cELilBCWxiMO-V9Gso/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MzA4/ODYwLTE3ODgyNjk1/NDAtODc0My5wbmc.jpeg",
+    "cover_image": "https://i.discogs.com/TodJdyo-Nf-k8IPiXpdS6yoR5HlEatJjQvXhb8eg2DM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MzA4/ODYwLTE3ODgyNjk1/NDAtODc0My5wbmc.jpeg",
+    "title": "uu015",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "2",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "unknown - untitled",
+      "catno": "uu015",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 4676124,
+      "resource_url": "https://api.discogs.com/labels/4676124"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Various",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 194,
+      "resource_url": "https://api.discogs.com/artists/194"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Bass Music"
+    ]
+   },
+   "detail": {
+    "title": "uu015",
+    "artists": [
+     "Various"
+    ],
+    "labels": [
+     {
+      "name": "unknown - untitled",
+      "catno": "uu015"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "2",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Bass Music"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/TodJdyo-Nf-k8IPiXpdS6yoR5HlEatJjQvXhb8eg2DM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MzA4/ODYwLTE3ODgyNjk1/NDAtODc0My5wbmc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Give It All",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Confusion",
+      "dur": ""
+     },
+     {
+      "pos": "A3",
+      "title": "Connection II",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Fantasy Mode",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Firework",
+      "dur": ""
+     },
+     {
+      "pos": "B3",
+      "title": "E-Car",
+      "dur": ""
+     },
+     {
+      "pos": "C1",
+      "title": "Profile",
+      "dur": ""
+     },
+     {
+      "pos": "C2",
+      "title": "Spanner In The Works",
+      "dur": ""
+     },
+     {
+      "pos": "C3",
+      "title": "Tornado Two",
+      "dur": ""
+     },
+     {
+      "pos": "D1",
+      "title": "Pressure On",
+      "dur": ""
+     },
+     {
+      "pos": "D2",
+      "title": "Ethereal",
+      "dur": ""
+     },
+     {
+      "pos": "D3",
+      "title": "Divine Trick",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 37624881,
+   "basic": {
+    "id": 37624881,
+    "master_id": 4316544,
+    "master_url": "https://api.discogs.com/masters/4316544",
+    "resource_url": "https://api.discogs.com/releases/37624881",
+    "thumb": "https://i.discogs.com/MW2DT4XeWmesURvGC3N5p1kRNCYho6OXVF9s2gHvNbE/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjI0/ODgxLTE3ODI5MjUw/NzMtNzAyMS5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/SgL6kZWUB8s4a2obm01l4JhlYtgepjSW5I5k02LWYys/rs:fit/g:sm/q:90/h:600/w:586/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjI0/ODgxLTE3ODI5MjUw/NzMtNzAyMS5qcGVn.jpeg",
+    "title": "Space Beyond Noise",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "LP",
+       "Album",
+       "Limited Edition"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Tartelet Records",
+      "catno": "TARTALB029",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 114455,
+      "resource_url": "https://api.discogs.com/labels/114455"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Not Even Noticed",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 8121893,
+      "resource_url": "https://api.discogs.com/artists/8121893"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Acid",
+     "Breakbeat",
+     "Deep House",
+     "Downtempo"
+    ]
+   },
+   "detail": {
+    "title": "Space Beyond Noise",
+    "artists": [
+     "not even noticed"
+    ],
+    "labels": [
+     {
+      "name": "Tartelet Records",
+      "catno": "TARTALB029"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "LP",
+       "Album",
+       "Limited Edition"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Acid",
+     "Breakbeat",
+     "Deep House",
+     "Downtempo"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/SgL6kZWUB8s4a2obm01l4JhlYtgepjSW5I5k02LWYys/rs:fit/g:sm/q:90/h:600/w:586/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjI0/ODgxLTE3ODI5MjUw/NzMtNzAyMS5qcGVn.jpeg",
+      "w": 586,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/hYMlDKEuiF-jNzgMCzQle5HE8ms9O5CpR_qy_GTcL_s/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjI0/ODgxLTE3ODI5MjUw/NzQtNjk4NS5qcGVn.jpeg",
+      "w": 600,
+      "h": 588,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/fGXmwBiqQMqKwC_pqhRSpov03DPKo9I2SI7pXb483g8/rs:fit/g:sm/q:90/h:571/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjI0/ODgxLTE3ODI5MjQ4/NzAtODA1MC5qcGVn.jpeg",
+      "w": 600,
+      "h": 571,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/MXtMKgYsT0r1RLNqAFpucfxS3RC--kmm4IUI7JZugDE/rs:fit/g:sm/q:90/h:600/w:551/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjI0/ODgxLTE3ODI5MjQ4/NzAtNTM4MC5qcGVn.jpeg",
+      "w": 551,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/TSnW0XHm0kS5bEtDWnRUdp32W78UgWFajsBEhnGbZ8Q/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjI0/ODgxLTE3ODI5MjUw/NzItODYwMy5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/4WVYm7XxeVGqvNbeIfMmyeF6aLTprd1-VA1Wdk8Zqk4/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjI0/ODgxLTE3ODI5MjUw/NzItODk0Mi5qcGVn.jpeg",
+      "w": 600,
+      "h": 588,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Asben",
+      "dur": "2:01"
+     },
+     {
+      "pos": "A2",
+      "title": "Plune",
+      "dur": "3:28"
+     },
+     {
+      "pos": "A3",
+      "title": "Laguna",
+      "dur": "3:01"
+     },
+     {
+      "pos": "A4",
+      "title": "New Life",
+      "dur": "3:21"
+     },
+     {
+      "pos": "A5",
+      "title": "Diras",
+      "dur": "4:31"
+     },
+     {
+      "pos": "A6",
+      "title": "Chrone",
+      "dur": "3:06"
+     },
+     {
+      "pos": "B1",
+      "title": "Adam",
+      "dur": "4:27"
+     },
+     {
+      "pos": "B2",
+      "title": "Skum",
+      "dur": "1:58"
+     },
+     {
+      "pos": "B3",
+      "title": "Inside",
+      "dur": "3:48"
+     },
+     {
+      "pos": "B4",
+      "title": "Cobbler",
+      "dur": "3:04"
+     },
+     {
+      "pos": "B5",
+      "title": "Bowed",
+      "dur": "3:37"
+     },
+     {
+      "pos": "B6",
+      "title": "Placid",
+      "dur": "2:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": 36466501,
+   "basic": {
+    "id": 36466501,
+    "master_id": 4180311,
+    "master_url": "https://api.discogs.com/masters/4180311",
+    "resource_url": "https://api.discogs.com/releases/36466501",
+    "thumb": "https://i.discogs.com/0HhPxgcMmJ0Ub2b3k8Zx5lOmqCDHqshH1ex6Z6O1dGM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDY2/NTAxLTE3NzMzMjE5/MjItMTc5OC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/nbZqGLFrL3zmHFazFx_Cji6QWQ0buRnGRAYWYwJMDrc/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDY2/NTAxLTE3NzMzMjE5/MjItMTc5OC5qcGVn.jpeg",
+    "title": "Coalescence",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "The Third Room",
+      "catno": "T3R019",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 1894743,
+      "resource_url": "https://api.discogs.com/labels/1894743"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Various",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 194,
+      "resource_url": "https://api.discogs.com/artists/194"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno"
+    ]
+   },
+   "detail": {
+    "title": "Coalescence",
+    "artists": [
+     "Various"
+    ],
+    "labels": [
+     {
+      "name": "The Third Room",
+      "catno": "T3R019"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/nbZqGLFrL3zmHFazFx_Cji6QWQ0buRnGRAYWYwJMDrc/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDY2/NTAxLTE3NzMzMjE5/MjItMTc5OC5qcGVn.jpeg",
+      "w": 600,
+      "h": 596,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/lkvvcoopSg4trHWuyEkOYUiHuKm4GLVfRXMkzT4_O7I/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDY2/NTAxLTE3NzMzMjE5/MjUtODEwOC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/e_OqJFG3JItRNswIw-iqOrsTOQ-g7GzdVs32QtDYG1M/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDY2/NTAxLTE3NzMzMjE5/MjEtNTQ3OS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/dunaz6XxVKXL6ByaaHF1oRpJBdwWhObzPeUteSBKR2Q/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDY2/NTAxLTE3NzMzMjE5/MjgtODY3Mi5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Anjos",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Anjos (Nørbak Remix)",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Onirica",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Onirica (Markus Suckut Remix)",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 66766,
+   "basic": {
+    "id": 66766,
+    "master_id": 36333,
+    "master_url": "https://api.discogs.com/masters/36333",
+    "resource_url": "https://api.discogs.com/releases/66766",
+    "thumb": "https://i.discogs.com/3yAskOYd-YqqCFb2D5cy5oyS-GDf5ymyoIWwttf7LWY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2NzY2/LTExMzg5MTAzODku/anBlZw.jpeg",
+    "cover_image": "https://i.discogs.com/Q5g_o5kvRlP3ogSGL9tbR5vlhtwjoYGZafUpzh7QP4w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2NzY2/LTExMzg5MTAzODku/anBlZw.jpeg",
+    "title": "Let The Music Play",
+    "year": 1983,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "Stereo"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Emergency Records",
+      "catno": "EMDS 6540",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 6799,
+      "resource_url": "https://api.discogs.com/labels/6799"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Shannon",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 11737,
+      "resource_url": "https://api.discogs.com/artists/11737"
+     }
+    ],
+    "genres": [
+     "Electronic",
+     "Funk / Soul"
+    ],
+    "styles": [
+     "Dance-pop",
+     "Freestyle",
+     "Electro"
+    ]
+   },
+   "detail": {
+    "title": "Let The Music Play",
+    "artists": [
+     "Shannon"
+    ],
+    "labels": [
+     {
+      "name": "Emergency Records",
+      "catno": "EMDS 6540"
+     }
+    ],
+    "year": 1983,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "Stereo"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic",
+     "Funk / Soul"
+    ],
+    "styles": [
+     "Dance-pop",
+     "Freestyle",
+     "Electro"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/Q5g_o5kvRlP3ogSGL9tbR5vlhtwjoYGZafUpzh7QP4w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2NzY2/LTExMzg5MTAzODku/anBlZw.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/utLuhd9gwrNsolwYq-5RqPjPpNBwZOg4aUCztvD9Jmc/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2NzY2/LTExODA3NzkwNDAu/anBlZw.jpeg",
+      "w": 599,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/x7mtwogYNW3Y7g9PBUfTeHwFMiCZvdyx_iwS1uyzQXs/rs:fit/g:sm/q:90/h:588/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2NzY2/LTEyMzcwOTE2Mzku/anBlZw.jpeg",
+      "w": 599,
+      "h": 588,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A",
+      "title": "Let The Music Play",
+      "dur": "5:49"
+     },
+     {
+      "pos": "B",
+      "title": "Let The Music Play (Dub Version)",
+      "dur": "6:10"
+     }
+    ]
+   }
+  },
+  {
+   "id": 14907503,
+   "basic": {
+    "id": 14907503,
+    "master_id": 1768651,
+    "master_url": "https://api.discogs.com/masters/1768651",
+    "resource_url": "https://api.discogs.com/releases/14907503",
+    "thumb": "https://i.discogs.com/R7_znjbeBOkbGd1tBtyEunFMZihPEvxDLJ_U8RMEbpk/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0OTA3/NTAzLTE1OTIyNDMx/MjgtNzA3Mi5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/TqgwWamwxEOC1bYLvqJlyvylUsV-e4vWSIwH5eq6HiM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0OTA3/NTAzLTE1OTIyNDMx/MjgtNzA3Mi5qcGVn.jpeg",
+    "title": "Sting Blade EP",
+    "year": 2020,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Metalheadz",
+      "catno": "META084",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 128,
+      "resource_url": "https://api.discogs.com/labels/128"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Nymfo (2)",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 787880,
+      "resource_url": "https://api.discogs.com/artists/787880"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Drum n Bass"
+    ]
+   },
+   "detail": {
+    "title": "Sting Blade EP",
+    "artists": [
+     "Nymfo (2)"
+    ],
+    "labels": [
+     {
+      "name": "Metalheadz",
+      "catno": "META084"
+     }
+    ],
+    "year": 2020,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Drum n Bass"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/TqgwWamwxEOC1bYLvqJlyvylUsV-e4vWSIwH5eq6HiM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0OTA3/NTAzLTE1OTIyNDMx/MjgtNzA3Mi5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/myETpy4o8GB4-pZ9wkkbaVTeaC3f3aG9bUgRmjo6gys/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0OTA3/NTAzLTE1OTIyNDMx/MzgtMzQ1MC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A",
+      "title": "Sting Blade",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "What’s Happening?",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "No Choice",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 19113532,
+   "basic": {
+    "id": 19113532,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/19113532",
+    "thumb": "https://i.discogs.com/sYJzQfvo--lFF9uTUHvlf6nC4IAlbdP9a5U2pYHbFSI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MTEz/NTMyLTE2MjM1MDE5/NjUtNDUzMi5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/rUzj2iehAKAybf3XFEs8doRYltC_LEU55TUwz6ND_2Y/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MTEz/NTMyLTE2MjM1MDE5/NjUtNDUzMi5qcGVn.jpeg",
+    "title": "10 Years of Butter Sessions - Disc Two ",
+    "year": 2021,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "LP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Butter Sessions",
+      "catno": "BSRTEN2",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 613223,
+      "resource_url": "https://api.discogs.com/labels/613223"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Various",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 194,
+      "resource_url": "https://api.discogs.com/artists/194"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno"
+    ]
+   },
+   "detail": {
+    "title": "10 Years of Butter Sessions - Disc Two ",
+    "artists": [
+     "Various"
+    ],
+    "labels": [
+     {
+      "name": "Butter Sessions",
+      "catno": "BSRTEN2"
+     }
+    ],
+    "year": 2021,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "LP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/rUzj2iehAKAybf3XFEs8doRYltC_LEU55TUwz6ND_2Y/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MTEz/NTMyLTE2MjM1MDE5/NjUtNDUzMi5qcGVn.jpeg",
+      "w": 600,
+      "h": 594,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Mania",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Lava Flow",
+      "dur": ""
+     },
+     {
+      "pos": "A3",
+      "title": "You're in Belgium ",
+      "dur": ""
+     },
+     {
+      "pos": "A4",
+      "title": "Satellite",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Clouds",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Divine Obsolescence ",
+      "dur": ""
+     },
+     {
+      "pos": "B3",
+      "title": "Affluent Intelligence ",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 13379295,
+   "basic": {
+    "id": 13379295,
+    "master_id": 2355121,
+    "master_url": "https://api.discogs.com/masters/2355121",
+    "resource_url": "https://api.discogs.com/releases/13379295",
+    "thumb": "https://i.discogs.com/jRUfXKlI4_0WuuNz4oP733IaE-RDxmhBS27N5Suya3U/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMzc5/Mjk1LTE1NTMwOTU1/MTQtODAwMy5wbmc.jpeg",
+    "cover_image": "https://i.discogs.com/3Tz0Q6c9SP3vSzoQ5Ykc1kSGq_HGatmzKgJg6scVpC8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMzc5/Mjk1LTE1NTMwOTU1/MTQtODAwMy5wbmc.jpeg",
+    "title": "Endless Quest",
+    "year": 2019,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "eudemonia",
+      "catno": "eudemonia 003",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 1429918,
+      "resource_url": "https://api.discogs.com/labels/1429918"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Kosh (7)",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 5927130,
+      "resource_url": "https://api.discogs.com/artists/5927130"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Electro",
+     "Techno",
+     "Acid",
+     "Breaks"
+    ]
+   },
+   "detail": {
+    "title": "Endless Quest",
+    "artists": [
+     "Kosh (7)"
+    ],
+    "labels": [
+     {
+      "name": "eudemonia",
+      "catno": "eudemonia 003"
+     }
+    ],
+    "year": 2019,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Electro",
+     "Techno",
+     "Acid",
+     "Breaks"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/3Tz0Q6c9SP3vSzoQ5Ykc1kSGq_HGatmzKgJg6scVpC8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMzc5/Mjk1LTE1NTMwOTU1/MTQtODAwMy5wbmc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/RtmVjFlWXHe8UbPO0bBEewSoEtydEckY43yjBp6mvT8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMzc5/Mjk1LTE2NjQ4ODQ3/NTQtMjEwOS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/tnxwKa1AL5bgV6gUnPKXTmSmg-VD4GfTmEdtbWKCRM0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMzc5/Mjk1LTE2NjQ4ODQ3/NTMtOTA0OS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/PiZJjXnouGfPfqhBIhZARlHt9FqcetVndteo5x6PUhs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMzc5/Mjk1LTE2NjQ4ODQ3/NTItNTI0MC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Endless Quest",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Trespassing",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Damn Frogs",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Benefit Of The Doubt",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 37615983,
+   "basic": {
+    "id": 37615983,
+    "master_id": 4255818,
+    "master_url": "https://api.discogs.com/masters/4255818",
+    "resource_url": "https://api.discogs.com/releases/37615983",
+    "thumb": "https://i.discogs.com/SHUpVpgL16YtkOLqpZN4aYtju1kRKf16OPgXPEFeGNc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjE1/OTgzLTE3ODU0Mzkw/NjAtMjM2MC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/MEyURS_6zJWkNoDpyx4P40T8evUQoUMWR47jILWeJ7U/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjE1/OTgzLTE3ODU0Mzkw/NjAtMjM2MC5qcGVn.jpeg",
+    "title": "Tender Rain",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "LP",
+       "Album"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "The Outer Edge",
+      "catno": "EDGE-043",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 2891075,
+      "resource_url": "https://api.discogs.com/labels/2891075"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Ghia",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 455630,
+      "resource_url": "https://api.discogs.com/artists/455630"
+     }
+    ],
+    "genres": [
+     "Electronic",
+     "Jazz",
+     "Pop"
+    ],
+    "styles": [
+     "Contemporary Jazz",
+     "Downtempo",
+     "Trip Hop",
+     "Dream Pop",
+     "Synth-pop",
+     "Ambient"
+    ]
+   },
+   "detail": {
+    "title": "Tender Rain",
+    "artists": [
+     "Ghia"
+    ],
+    "labels": [
+     {
+      "name": "The Outer Edge",
+      "catno": "EDGE-043"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "LP",
+       "Album"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic",
+     "Jazz",
+     "Pop"
+    ],
+    "styles": [
+     "Contemporary Jazz",
+     "Downtempo",
+     "Trip Hop",
+     "Dream Pop",
+     "Synth-pop",
+     "Ambient"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/MEyURS_6zJWkNoDpyx4P40T8evUQoUMWR47jILWeJ7U/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjE1/OTgzLTE3ODU0Mzkw/NjAtMjM2MC5qcGVn.jpeg",
+      "w": 600,
+      "h": 591,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/-VyacNHEekpvGvBKPGn8mAkFDUE280rY_4-tAMnPRT0/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjE1/OTgzLTE3ODE4ODc2/MjctOTk2MS5qcGVn.jpeg",
+      "w": 600,
+      "h": 584,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/5t_dxyeR1FSoHCnlUDKas_lY0LlIgndqnbB945sgRQg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NjE1/OTgzLTE3ODU0Mzkw/NjItMjM5Ni5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Tender Rain",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Auf Unserm Grünen Sofa",
+      "dur": ""
+     },
+     {
+      "pos": "A3",
+      "title": "Teardrops In Your Eyes",
+      "dur": ""
+     },
+     {
+      "pos": "A4",
+      "title": "Reise Bei Nacht",
+      "dur": ""
+     },
+     {
+      "pos": "A5",
+      "title": "Change Your Sex",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "... Und Recken Ihre Schlanken Glieder",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "New Love",
+      "dur": ""
+     },
+     {
+      "pos": "B3",
+      "title": "Was Ich Dir Noch Sagen Wollte",
+      "dur": ""
+     },
+     {
+      "pos": "B4",
+      "title": "What’s Your Voodoo? (Dark Spirits Mix)",
+      "dur": ""
+     },
+     {
+      "pos": "B5",
+      "title": "Letzter Tanz",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 12559749,
+   "basic": {
+    "id": 12559749,
+    "master_id": 1454000,
+    "master_url": "https://api.discogs.com/masters/1454000",
+    "resource_url": "https://api.discogs.com/releases/12559749",
+    "thumb": "https://i.discogs.com/yn4J0dGcSudgY2NBWvYPCsbB_xFx3H910_DoObsS0Uo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTU5/NzQ5LTE1NjE5NDM4/MjAtNzE4NS5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/xKPgNIxlWzYx-R01w6nsxDxwc78S9_ioniK78yiowUc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTU5/NzQ5LTE1NjE5NDM4/MjAtNzE4NS5qcGVn.jpeg",
+    "title": "Enchiridion EP",
+    "year": 2018,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP",
+       "Stereo"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "1985 Music",
+      "catno": "ONEF012",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 1031619,
+      "resource_url": "https://api.discogs.com/labels/1031619"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Alix Perez",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 335067,
+      "resource_url": "https://api.discogs.com/artists/335067"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Drum n Bass"
+    ]
+   },
+   "detail": {
+    "title": "Enchiridion EP",
+    "artists": [
+     "Alix Perez"
+    ],
+    "labels": [
+     {
+      "name": "1985 Music",
+      "catno": "ONEF012"
+     }
+    ],
+    "year": 2018,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP",
+       "Stereo"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Drum n Bass"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/xKPgNIxlWzYx-R01w6nsxDxwc78S9_ioniK78yiowUc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTU5/NzQ5LTE1NjE5NDM4/MjAtNzE4NS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/MdjMBuoTVCl440gSSXH8dDyQQxeIEq3qNsa28tWItWA/rs:fit/g:sm/q:90/h:600/w:475/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTU5/NzQ5LTE1Mzc2MjEy/ODItNDU1NC5qcGVn.jpeg",
+      "w": 475,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "BXL",
+      "dur": "5:04"
+     },
+     {
+      "pos": "A2",
+      "title": "Caligo",
+      "dur": "4:29"
+     },
+     {
+      "pos": "B1",
+      "title": "Live With It",
+      "dur": "4:32"
+     },
+     {
+      "pos": "B2",
+      "title": "Slink",
+      "dur": "4:56"
+     }
+    ]
+   }
+  },
+  {
+   "id": 12571297,
+   "basic": {
+    "id": 12571297,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/12571297",
+    "thumb": "https://i.discogs.com/qtb7EIYp-3eJzVOEH9WVfxUCB4m_ULs7zy3vxBCiqMY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTcx/Mjk3LTE1Mzc5NDM1/OTAtMTAzMy5wbmc.jpeg",
+    "cover_image": "https://i.discogs.com/XJzFIAu39trYktwqxdxmO2lpy2SiHYofGOzBR44EtWI/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTcx/Mjk3LTE1Mzc5NDM1/OTAtMTAzMy5wbmc.jpeg",
+    "title": "Bias Jams - 3 Munich Edition",
+    "year": 2018,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Ilian Tape",
+      "catno": "IT038",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 97715,
+      "resource_url": "https://api.discogs.com/labels/97715"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Various",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 194,
+      "resource_url": "https://api.discogs.com/artists/194"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno"
+    ]
+   },
+   "detail": {
+    "title": "Bias Jams - 3 Munich Edition",
+    "artists": [
+     "Various"
+    ],
+    "labels": [
+     {
+      "name": "Ilian Tape",
+      "catno": "IT038"
+     }
+    ],
+    "year": 2018,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Techno"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/XJzFIAu39trYktwqxdxmO2lpy2SiHYofGOzBR44EtWI/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTcx/Mjk3LTE1Mzc5NDM1/OTAtMTAzMy5wbmc.jpeg",
+      "w": 500,
+      "h": 500,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/1_OWYaBlhNIt8XYZPnh-jKctI-VgJVIMQM6bK0t66vw/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTcx/Mjk3LTE1Mzc5NDM1/ODQtNzYxOC5wbmc.jpeg",
+      "w": 500,
+      "h": 500,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Eros 404",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "CEJ",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "CWS",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Imcon",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 34164481,
+   "basic": {
+    "id": 34164481,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/34164481",
+    "thumb": "https://i.discogs.com/9FuEYV177Y8gTebqMG14ti4iC7m9zlXvBsodXP_eH1E/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MTY0/NDgxLTE3NDg5NjE2/NjMtNDY3Ny5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/OF20Qx4dNEOOHePFLBMst0oPCY3nIXosMUcYywt66Zc/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MTY0/NDgxLTE3NDg5NjE2/NjMtNDY3Ny5qcGVn.jpeg",
+    "title": "Bermuda ",
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "LP",
+       "Album",
+       "Limited Edition",
+       "Stereo"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Home Room",
+      "catno": "HRM-INT-001",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 874779,
+      "resource_url": "https://api.discogs.com/labels/874779"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Pax (16)",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 4032956,
+      "resource_url": "https://api.discogs.com/artists/4032956"
+     }
+    ],
+    "genres": [
+     "Funk / Soul",
+     "Pop"
+    ],
+    "styles": [
+     "Disco"
+    ]
+   },
+   "detail": {
+    "title": "Bermuda ",
+    "artists": [
+     "Pax (16)"
+    ],
+    "labels": [
+     {
+      "name": "Home Room",
+      "catno": "HRM-INT-001"
+     }
+    ],
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "LP",
+       "Album",
+       "Limited Edition",
+       "Stereo"
+      ]
+     }
+    ],
+    "genres": [
+     "Funk / Soul",
+     "Pop"
+    ],
+    "styles": [
+     "Disco"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/OF20Qx4dNEOOHePFLBMst0oPCY3nIXosMUcYywt66Zc/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MTY0/NDgxLTE3NDg5NjE2/NjMtNDY3Ny5qcGVn.jpeg",
+      "w": 599,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/7L0MAiA7cbONYZwZ6rs0jRp7rchwtxni0nVm-VSP54Q/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MTY0/NDgxLTE3NDg5NjE2/NTItNDg2MS5qcGVn.jpeg",
+      "w": 600,
+      "h": 599,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/QR9wlOnqE7NJc0dHoPHFiKg2hkN_w1tt7ZvPKxTlSjs/rs:fit/g:sm/q:90/h:600/w:537/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MTY0/NDgxLTE3NDg5NjE2/NjItODc3MC5qcGVn.jpeg",
+      "w": 537,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Cairo",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "San Francisco Disco",
+      "dur": ""
+     },
+     {
+      "pos": "A3",
+      "title": "Bermuda",
+      "dur": ""
+     },
+     {
+      "pos": "A4",
+      "title": "Hard 2 Believe ",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Domino",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Kung Fu Girl",
+      "dur": ""
+     },
+     {
+      "pos": "B3",
+      "title": "Da Boogie Mane ",
+      "dur": ""
+     },
+     {
+      "pos": "B4",
+      "title": "P-Noi Step ",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 16515459,
+   "basic": {
+    "id": 16515459,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/16515459",
+    "thumb": "https://i.discogs.com/5DLr7yqEywr1iH-9jK0BoBNYJHmGEjSGpls8v_aQUs8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTE1/NDU5LTE2MDgyMjMx/MDEtNDk5OS5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/mQjIDPkn-13gbF8YgO4RVUMM-56yeirDYnJXKc1wrHw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTE1/NDU5LTE2MDgyMjMx/MDEtNDk5OS5qcGVn.jpeg",
+    "title": "Walk EP",
+    "year": 2020,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "text": "yellow",
+      "descriptions": [
+       "12\""
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Deep Medi Musik",
+      "catno": "MEDI118",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 69832,
+      "resource_url": "https://api.discogs.com/labels/69832"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Quasar (36)",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 6931634,
+      "resource_url": "https://api.discogs.com/artists/6931634"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Dubstep"
+    ]
+   },
+   "detail": {
+    "title": "Walk EP",
+    "artists": [
+     "Quasar (36)"
+    ],
+    "labels": [
+     {
+      "name": "Deep Medi Musik",
+      "catno": "MEDI118"
+     }
+    ],
+    "year": 2020,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\""
+      ],
+      "text": "yellow"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Dubstep"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/mQjIDPkn-13gbF8YgO4RVUMM-56yeirDYnJXKc1wrHw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTE1/NDU5LTE2MDgyMjMx/MDEtNDk5OS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/QznhMQM2UFWVzy3RveC2CCQTRybRJ6eH-cSfGRwFfo4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTE1/NDU5LTE2NzYxOTQ2/MTQtMTM0MS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/K7Ew36m3NVOJkGOHShMp2RoVdn1SOecZc6qz_a1TGd4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTE1/NDU5LTE2MDkzNTQw/MzktNDcwNS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/7nXJ9DT3YvbAA6o516DOQdGHTldw3i1Uy2tcriuVqbA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTE1/NDU5LTE2MDkzNTQw/MzktNzcwMS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Walk",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Inutile",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Ambivalent",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "External Signal Processor",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 7958622,
+   "basic": {
+    "id": 7958622,
+    "master_id": 51121,
+    "master_url": "https://api.discogs.com/masters/51121",
+    "resource_url": "https://api.discogs.com/releases/7958622",
+    "thumb": "https://i.discogs.com/B0ea9CGvfBWAwo3KcWqFuxGR4rcC9LDo7lp-wUI7Bos/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAy/Ny01MzY2LmpwZWc.jpeg",
+    "cover_image": "https://i.discogs.com/tg5rsa353YCJRrIxmqaQnlklys5vaTmQP_JIPN7Ux1k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAy/Ny01MzY2LmpwZWc.jpeg",
+    "title": "Born Like This",
+    "year": 2016,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "2",
+      "descriptions": [
+       "LP",
+       "Album",
+       "Limited Edition",
+       "Reissue",
+       "Repress"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Lex Records",
+      "catno": "LEX069LP",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 4227,
+      "resource_url": "https://api.discogs.com/labels/4227"
+     }
+    ],
+    "artists": [
+     {
+      "name": "MF Doom",
+      "anv": "DOOM",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 25058,
+      "resource_url": "https://api.discogs.com/artists/25058"
+     }
+    ],
+    "genres": [
+     "Hip Hop"
+    ],
+    "styles": [
+     "Conscious"
+    ]
+   },
+   "detail": {
+    "title": "Born Like This",
+    "artists": [
+     "MF Doom"
+    ],
+    "labels": [
+     {
+      "name": "Lex Records",
+      "catno": "LEX069LP"
+     }
+    ],
+    "year": 2016,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "2",
+      "descriptions": [
+       "LP",
+       "Album",
+       "Limited Edition",
+       "Reissue",
+       "Repress"
+      ]
+     }
+    ],
+    "genres": [
+     "Hip Hop"
+    ],
+    "styles": [
+     "Conscious"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/tg5rsa353YCJRrIxmqaQnlklys5vaTmQP_JIPN7Ux1k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAy/Ny01MzY2LmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/W3WveGgkj_DDksR1yitnEe1SLYIclO0za_T9twpCKow/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAy/OS0yMTk1LmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/yimTfO3hwX0NKio6QKKg4s6HtlelWTYS0MLc6CxKz-c/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTA0/OC0yODI3LmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/2mmliXLpGGaQ1577ceFN-yfLfTQcvSlC-6-8fp6KhKU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTA0/NC01MDMzLmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/oJJfHQD5h90fsJF8tdOkEnpn7qiaaxl2p0z2uvNqFTw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTA0/My05MzIxLmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/RXM0AO6wr6HyS4HgckH54FWI_5hjC6vOzsVjBKFsXf8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTA0/NS02NjgzLmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/fpSFCPVaYhuBFdtisaa6G1V3nNjujiAOGHNC9R_yPZA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAz/NC0yNDM0LmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/0HEmVPwB6v8uNLRCKgxyH4I8eesfupJUbX4iOXCtlYg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAz/MC03MDkzLmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/RjLp7grqKjq0CAPRDPrTJjAy16jPv6YQ7CXwxikzs58/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTA0/NS0zMDQyLmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/kXSmohMeWLoBD7sVj3LYpIA1oP-8H4JIh8O507AxiAQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAz/OC04NDY0LmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/oaB2OABJhFZL8Ji0rz1BjvfPWiTvBSwgBRZIh_8_5CI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAx/OC04MjIyLmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/MQlX6goG0-Gxa3NAf4abGGGKIinPmZjX8dv9M6hsKXs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAz/Mi05ODE0LmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/h0AkjV1KyxnKZeloZXLtUDvj4HpTFycUnJ5cIwTYC0c/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAy/Mi02Njc5LmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/t3WpCqCOFLnzut5T2l7n_SX4d6w3cNCOo55USO3p92o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1Mjk0MTAy/OC0yMTk5LmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/N0zRQGDNSwa3PLM5aecncNBW-b0RSbXBDz1fcqEW5dE/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTQ1NTY3NTc0/Mi0yODA0LmpwZWc.jpeg",
+      "w": 600,
+      "h": 593,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/DiSL-_C4iLisFo83hX01oJ8qpDVP2ZdJBfkMutSfRcQ/rs:fit/g:sm/q:90/h:600/w:418/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTY1NzM1MjY2/NS00NTQyLmpwZWc.jpeg",
+      "w": 418,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/y3u2xMAvxNDrFX4IwVIBr556H36LUaXTAd84RjZQGos/rs:fit/g:sm/q:90/h:600/w:420/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NTg2/MjItMTY1NzM1MjY2/NS02MjI4LmpwZWc.jpeg",
+      "w": 420,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Supervillain Intro",
+      "dur": "0:55"
+     },
+     {
+      "pos": "A2",
+      "title": "Gazzillion Ear",
+      "dur": "4:12"
+     },
+     {
+      "pos": "A3",
+      "title": "Ballskin",
+      "dur": "1:30"
+     },
+     {
+      "pos": "A4",
+      "title": "Yessir!",
+      "dur": "2:34"
+     },
+     {
+      "pos": "A5",
+      "title": "Absolutely",
+      "dur": "2:43"
+     },
+     {
+      "pos": "A6",
+      "title": "Rap Ambush",
+      "dur": "1:28"
+     },
+     {
+      "pos": "B7",
+      "title": "Lightworks",
+      "dur": "1:53"
+     },
+     {
+      "pos": "B8",
+      "title": "Batty Boyz",
+      "dur": "3:16"
+     },
+     {
+      "pos": "B9",
+      "title": "Angelz",
+      "dur": "3:06"
+     },
+     {
+      "pos": "C10",
+      "title": "Cellz",
+      "dur": "4:21"
+     },
+     {
+      "pos": "C11",
+      "title": "Still Dope",
+      "dur": "2:40"
+     },
+     {
+      "pos": "C12",
+      "title": "Microwave Mayo",
+      "dur": "2:26"
+     },
+     {
+      "pos": "D13",
+      "title": "More Rhymin'",
+      "dur": "1:39"
+     },
+     {
+      "pos": "D14",
+      "title": "That's That",
+      "dur": "2:15"
+     },
+     {
+      "pos": "D15",
+      "title": "Supervillainz",
+      "dur": "2:49"
+     },
+     {
+      "pos": "D16",
+      "title": "Bumpy's Message",
+      "dur": "1:36"
+     },
+     {
+      "pos": "D17",
+      "title": "Thank Yah",
+      "dur": "1:15"
+     }
+    ]
+   }
+  },
+  {
+   "id": 33572292,
+   "basic": {
+    "id": 33572292,
+    "master_id": 3880861,
+    "master_url": "https://api.discogs.com/masters/3880861",
+    "resource_url": "https://api.discogs.com/releases/33572292",
+    "thumb": "https://i.discogs.com/d-FXXsrQ-cOqWR6xvbxjKjE5hrCx1dzGiA1awSRjhr0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNTcy/MjkyLTE3NDM0OTIy/NzEtNTE3NC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/XqDt_hxBeUbmbAACnDiXztsYhSRL4vau1lyCYurbTao/rs:fit/g:sm/q:90/h:568/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNTcy/MjkyLTE3NDM0OTIy/NzEtNTE3NC5qcGVn.jpeg",
+    "title": "Elvers Pass",
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "Album"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Wisdom Teeth",
+      "catno": "WSDM028",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 739381,
+      "resource_url": "https://api.discogs.com/labels/739381"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Jorg Kuning",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 3800180,
+      "resource_url": "https://api.discogs.com/artists/3800180"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Bouncy Techno"
+    ]
+   },
+   "detail": {
+    "title": "Elvers Pass",
+    "artists": [
+     "Jorg Kuning"
+    ],
+    "labels": [
+     {
+      "name": "Wisdom Teeth",
+      "catno": "WSDM028"
+     }
+    ],
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "Album"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Bouncy Techno"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/XqDt_hxBeUbmbAACnDiXztsYhSRL4vau1lyCYurbTao/rs:fit/g:sm/q:90/h:568/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNTcy/MjkyLTE3NDM0OTIy/NzEtNTE3NC5qcGVn.jpeg",
+      "w": 600,
+      "h": 568,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/Pxdi6l3-zWzycWo_CMeU-V2ViM7GTDat7ev8iiLccJw/rs:fit/g:sm/q:90/h:573/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNTcy/MjkyLTE3NDM0OTIy/NzQtMjQ4MS5qcGVn.jpeg",
+      "w": 600,
+      "h": 573,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Mercedes",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Synthetic Squashies",
+      "dur": ""
+     },
+     {
+      "pos": "A3",
+      "title": "Skudde",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Squidwards Viola",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Teen Frogue",
+      "dur": ""
+     },
+     {
+      "pos": "B3",
+      "title": "Ainsliens",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 27109038,
+   "basic": {
+    "id": 27109038,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/27109038",
+    "thumb": "https://i.discogs.com/DPvnMuV3RxXIHrwRARo-haQgGLIDy02yp03WX7S-hW4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MTA5/MDM4LTE2ODQzNDY2/MzUtNzcxNi5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/rlqZHdXySfwcymAj_19MbOwQ8aPyT1MuD4pmo-TgLBI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MTA5/MDM4LTE2ODQzNDY2/MzUtNzcxNi5qcGVn.jpeg",
+    "title": "ALTGR",
+    "year": 2023,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "45 RPM",
+       "EP",
+       "Stereo"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Ilian Tape",
+      "catno": "IT056",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 97715,
+      "resource_url": "https://api.discogs.com/labels/97715"
+     }
+    ],
+    "artists": [
+     {
+      "name": "KW (8)",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 15552729,
+      "resource_url": "https://api.discogs.com/artists/15552729"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Breakbeat",
+     "Leftfield"
+    ]
+   },
+   "detail": {
+    "title": "ALTGR",
+    "artists": [
+     "KW (8)"
+    ],
+    "labels": [
+     {
+      "name": "Ilian Tape",
+      "catno": "IT056"
+     }
+    ],
+    "year": 2023,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "45 RPM",
+       "EP",
+       "Stereo"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Breakbeat",
+     "Leftfield"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/rlqZHdXySfwcymAj_19MbOwQ8aPyT1MuD4pmo-TgLBI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MTA5/MDM4LTE2ODQzNDY2/MzUtNzcxNi5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/l0GUqCYS6aH9q08YfszC6I4BaAU1jm4PQwK7w5xaCkY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MTA5/MDM4LTE2ODQzNDY2/MzYtNDMyMS5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/UY8DlF6ymndM5LX_hjdquRCgtvwYOClH5uyWYwACPDo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MTA5/MDM4LTE2ODQzNDY2/MzYtODM4OC5qcGVn.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Midnight Run",
+      "dur": "4:36"
+     },
+     {
+      "pos": "A2",
+      "title": "Paste",
+      "dur": "4:20"
+     },
+     {
+      "pos": "B1",
+      "title": "Copy",
+      "dur": "4:36"
+     },
+     {
+      "pos": "B2",
+      "title": "Lastmin_Res",
+      "dur": "4:26"
+     }
+    ]
+   }
+  },
+  {
+   "id": 3369053,
+   "basic": {
+    "id": 3369053,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/3369053",
+    "thumb": "https://i.discogs.com/GmxxX2F8E2ziEbKYwGxf1wxsNNfIPBeNcN6DqrCN738/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNjkw/NTMtMTMyNzY2NTA1/NC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/vDs9VZgJID8TviJziNASXPEO5sqMSGjCetsEAw6M44k/rs:fit/g:sm/q:90/h:333/w:333/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNjkw/NTMtMTMyNzY2NTA1/NC5qcGVn.jpeg",
+    "title": "The Shutdown EP",
+    "year": 2012,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "New World Audio",
+      "catno": "NWA003",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 237225,
+      "resource_url": "https://api.discogs.com/labels/237225"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Squarewave (3)",
+      "anv": "DJ Squarewave",
+      "join": "/",
+      "role": "",
+      "tracks": "",
+      "id": 2215310,
+      "resource_url": "https://api.discogs.com/artists/2215310"
+     },
+     {
+      "name": "Sukh Knight",
+      "anv": "",
+      "join": "/",
+      "role": "",
+      "tracks": "",
+      "id": 1119834,
+      "resource_url": "https://api.discogs.com/artists/1119834"
+     },
+     {
+      "name": "Shandy (5)",
+      "anv": "",
+      "join": "/",
+      "role": "",
+      "tracks": "",
+      "id": 1628426,
+      "resource_url": "https://api.discogs.com/artists/1628426"
+     },
+     {
+      "name": "Trex",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 35768,
+      "resource_url": "https://api.discogs.com/artists/35768"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Dubstep"
+    ]
+   },
+   "detail": {
+    "title": "The Shutdown EP",
+    "artists": [
+     "Squarewave (3)",
+     "Sukh Knight",
+     "Shandy (5)",
+     "Trex"
+    ],
+    "labels": [
+     {
+      "name": "New World Audio",
+      "catno": "NWA003"
+     }
+    ],
+    "year": 2012,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Dubstep"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/vDs9VZgJID8TviJziNASXPEO5sqMSGjCetsEAw6M44k/rs:fit/g:sm/q:90/h:333/w:333/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMzNjkw/NTMtMTMyNzY2NTA1/NC5qcGVn.jpeg",
+      "w": 333,
+      "h": 333,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Emotions",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Shutdown",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Jogi",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Mad Mother Dub",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 35596456,
+   "basic": {
+    "id": 35596456,
+    "master_id": 4255065,
+    "master_url": "https://api.discogs.com/masters/4255065",
+    "resource_url": "https://api.discogs.com/releases/35596456",
+    "thumb": "https://i.discogs.com/13Lv8R6kAdhKUGtGZynWQUG8fgDovDEaPEq7v1AOwMI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NTk2/NDU2LTE3NzQyMTU0/NzctNjgxNi5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/9A1-Qsjxy4U-_ZVYefSvvELZugHnW3gEwQbvOGpee-0/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NTk2/NDU2LTE3NzQyMTU0/NzctNjgxNi5qcGVn.jpeg",
+    "title": "Paper Cuts EP",
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP",
+       "Stereo"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Rawax",
+      "catno": "RWX028",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 260689,
+      "resource_url": "https://api.discogs.com/labels/260689"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Art Department (2)",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 1927726,
+      "resource_url": "https://api.discogs.com/artists/1927726"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "House"
+    ]
+   },
+   "detail": {
+    "title": "Paper Cuts EP",
+    "artists": [
+     "Art Department (2)"
+    ],
+    "labels": [
+     {
+      "name": "Rawax",
+      "catno": "RWX028"
+     }
+    ],
+    "year": 2025,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "EP",
+       "Stereo"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "House"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/9A1-Qsjxy4U-_ZVYefSvvELZugHnW3gEwQbvOGpee-0/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NTk2/NDU2LTE3NzQyMTU0/NzctNjgxNi5qcGVn.jpeg",
+      "w": 600,
+      "h": 592,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/DGDPpJ4Sm8As1Fw154eMIyzdJ3SHoCYbgIuHXwnhTfM/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NTk2/NDU2LTE3NzQyMTUz/MTMtNDI5NC5qcGVn.jpeg",
+      "w": 600,
+      "h": 593,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/mVu9J6C63KSs7HPnrS2He1xiF1VJcemEabrmANkdzis/rs:fit/g:sm/q:90/h:600/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NTk2/NDU2LTE3NzQyMTUz/MTMtMzIyNS5qcGVn.jpeg",
+      "w": 450,
+      "h": 600,
+      "type": "secondary"
+     },
+     {
+      "uri": "https://i.discogs.com/TJYrPP-_DCeI6MlX0PwL9UF48uuDNCNJ3UtbXipTrqA/rs:fit/g:sm/q:90/h:600/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NTk2/NDU2LTE3NzQyMTUz/MTMtODQwNy5qcGVn.jpeg",
+      "w": 450,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Walk With Me",
+      "dur": ""
+     },
+     {
+      "pos": "A2",
+      "title": "Jonny's Inferno",
+      "dur": ""
+     },
+     {
+      "pos": "B1",
+      "title": "Paper Cuts",
+      "dur": ""
+     },
+     {
+      "pos": "B2",
+      "title": "Jazz Hours",
+      "dur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": 13611699,
+   "basic": {
+    "id": 13611699,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/13611699",
+    "thumb": "https://i.discogs.com/M3Am26OFTsE5ecoACI5w5Re6Z2SNvV4MZU2TqDTeFT8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNjEx/Njk5LTE1NTkxMzUw/MDYtNzI0Mi5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/ezl_qDUrl_i8pAC17_NCz924UYh3L0uSHXj3TKIchDU/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNjEx/Njk5LTE1NTkxMzUw/MDYtNzI0Mi5qcGVn.jpeg",
+    "title": "Rock Wit U",
+    "year": 2019,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "7\"",
+       "45 RPM"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Alim Music",
+      "catno": "ALIM004",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 1457906,
+      "resource_url": "https://api.discogs.com/labels/1457906"
+     }
+    ],
+    "artists": [
+     {
+      "name": "DJ Jazzy Jeff",
+      "anv": "",
+      "join": "Feat.",
+      "role": "",
+      "tracks": "",
+      "id": 59176,
+      "resource_url": "https://api.discogs.com/artists/59176"
+     },
+     {
+      "name": "Erro",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 5827,
+      "resource_url": "https://api.discogs.com/artists/5827"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "House",
+     "Deep House"
+    ]
+   },
+   "detail": {
+    "title": "Rock Wit U",
+    "artists": [
+     "DJ Jazzy Jeff",
+     "Erro"
+    ],
+    "labels": [
+     {
+      "name": "Alim Music",
+      "catno": "ALIM004"
+     }
+    ],
+    "year": 2019,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "7\"",
+       "45 RPM"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "House",
+     "Deep House"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/ezl_qDUrl_i8pAC17_NCz924UYh3L0uSHXj3TKIchDU/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNjEx/Njk5LTE1NTkxMzUw/MDYtNzI0Mi5qcGVn.jpeg",
+      "w": 600,
+      "h": 598,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/uvNPtfmiI0vDMA0kQp-f63XlULqlbJSxkrtatnMpvnw/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNjEx/Njk5LTE1NTkxMzUw/MDgtMjUzMS5qcGVn.jpeg",
+      "w": 600,
+      "h": 598,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A",
+      "title": "Rock Wit U (Yoruba Soul Mix - Edit)",
+      "dur": "3:49"
+     },
+     {
+      "pos": "B",
+      "title": "Rock Wit U (Yoruba Soul Dub Mix - Edit)",
+      "dur": "3:50"
+     }
+    ]
+   }
+  },
+  {
+   "id": 5598886,
+   "basic": {
+    "id": 5598886,
+    "master_id": 168592,
+    "master_url": "https://api.discogs.com/masters/168592",
+    "resource_url": "https://api.discogs.com/releases/5598886",
+    "thumb": "https://i.discogs.com/Py1a0v_hhQS5tffU42yI3xlbMarbIXIez8w_hUrFF70/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1OTg4/ODYtMTM5ODIxMjky/My05MDAxLmpwZWc.jpeg",
+    "cover_image": "https://i.discogs.com/jLveZRbfMCVCeaXjV2iRuXqKVKV4kDuXUwCUKrO1Ma4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1OTg4/ODYtMTM5ODIxMjky/My05MDAxLmpwZWc.jpeg",
+    "title": "Do It Your Way ",
+    "year": 2014,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "45 RPM",
+       "Reissue",
+       "Remastered"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Groove On",
+      "catno": "GO-42",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 2021,
+      "resource_url": "https://api.discogs.com/labels/2021"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Mood II Swing",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 8,
+      "resource_url": "https://api.discogs.com/artists/8"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "House",
+     "Deep House"
+    ]
+   },
+   "detail": {
+    "title": "Do It Your Way ",
+    "artists": [
+     "Mood II Swing"
+    ],
+    "labels": [
+     {
+      "name": "Groove On",
+      "catno": "GO-42"
+     }
+    ],
+    "year": 2014,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "45 RPM",
+       "Reissue",
+       "Remastered"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "House",
+     "Deep House"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/jLveZRbfMCVCeaXjV2iRuXqKVKV4kDuXUwCUKrO1Ma4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1OTg4/ODYtMTM5ODIxMjky/My05MDAxLmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/Sl0j0VVrsU1j5Yv1okdePnITBMZbUmOvk8YFNRthbxA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1OTg4/ODYtMTM5ODIxMjk0/NS0xNTUzLmpwZWc.jpeg",
+      "w": 600,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A",
+      "title": "Do It Your Way ",
+      "dur": "9:36"
+     },
+     {
+      "pos": "B1",
+      "title": "All Night Long",
+      "dur": "8:13"
+     },
+     {
+      "pos": "B2",
+      "title": "I Like It",
+      "dur": "6:20"
+     }
+    ]
+   }
+  },
+  {
+   "id": 37322478,
+   "basic": {
+    "id": 37322478,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/37322478",
+    "thumb": "https://i.discogs.com/1m-qUQBZH2Dfhsj9uX5dYENGY4OKfRuZ7yW25p93kM4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3MzIy/NDc4LTE3Nzk1MzA1/NzAtNTA2Ny5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/ejeNyTQ2yvkC5q_VsW_SiEY0i_xxBjvbCrXZhradsfU/rs:fit/g:sm/q:90/h:479/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3MzIy/NDc4LTE3Nzk1MzA1/NzAtNTA2Ny5qcGVn.jpeg",
+    "title": "Choices EP Vol.1",
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Wolf Music Recordings",
+      "catno": "WOLFEP086",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 156026,
+      "resource_url": "https://api.discogs.com/labels/156026"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Malik Kassim",
+      "anv": "",
+      "join": "AKA",
+      "role": "",
+      "tracks": "",
+      "id": 8302138,
+      "resource_url": "https://api.discogs.com/artists/8302138"
+     },
+     {
+      "name": "Retromigration",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 7621676,
+      "resource_url": "https://api.discogs.com/artists/7621676"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Deep House"
+    ]
+   },
+   "detail": {
+    "title": "Choices EP Vol.1",
+    "artists": [
+     "Malik Kassim",
+     "Retromigration"
+    ],
+    "labels": [
+     {
+      "name": "Wolf Music Recordings",
+      "catno": "WOLFEP086"
+     }
+    ],
+    "year": 2026,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Deep House"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/ejeNyTQ2yvkC5q_VsW_SiEY0i_xxBjvbCrXZhradsfU/rs:fit/g:sm/q:90/h:479/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3MzIy/NDc4LTE3Nzk1MzA1/NzAtNTA2Ny5qcGVn.jpeg",
+      "w": 600,
+      "h": 479,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/_IFikvMowgiQ8gPm9sf5hbziTRTr7pHo2NLZbkHxNY4/rs:fit/g:sm/q:90/h:487/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3MzIy/NDc4LTE3Nzk1MzA1/NzAtODExNy5qcGVn.jpeg",
+      "w": 600,
+      "h": 487,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Choices",
+      "dur": "6:20"
+     },
+     {
+      "pos": "A2",
+      "title": "Hot Sauce",
+      "dur": "6:48"
+     },
+     {
+      "pos": "B1",
+      "title": "Flu",
+      "dur": "6:20"
+     },
+     {
+      "pos": "B2",
+      "title": "Gumo",
+      "dur": "6:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": 31530265,
+   "basic": {
+    "id": 31530265,
+    "master_id": 0,
+    "master_url": null,
+    "resource_url": "https://api.discogs.com/releases/31530265",
+    "thumb": "https://i.discogs.com/sPdz6287a3S8gWUPvNvl1M_th4I72BD8bJPQG5gvywc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNTMw/MjY1LTE3MjQ0MzA3/MzUtNDQwMC5qcGVn.jpeg",
+    "cover_image": "https://i.discogs.com/Jxt5ZsZLATgZWmQAYFZFenGou9-JUh3qEECqzuhW6nY/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNTMw/MjY1LTE3MjQ0MzA3/MzUtNDQwMC5qcGVn.jpeg",
+    "title": "Deceltica",
+    "year": 2024,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "name": "Young (5)",
+      "catno": "YO370T",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 2175451,
+      "resource_url": "https://api.discogs.com/labels/2175451"
+     }
+    ],
+    "artists": [
+     {
+      "name": "Koreless",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 1571967,
+      "resource_url": "https://api.discogs.com/artists/1571967"
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Leftfield"
+    ]
+   },
+   "detail": {
+    "title": "Deceltica",
+    "artists": [
+     "Koreless"
+    ],
+    "labels": [
+     {
+      "name": "Young (5)",
+      "catno": "YO370T"
+     }
+    ],
+    "year": 2024,
+    "formats": [
+     {
+      "name": "Vinyl",
+      "qty": "1",
+      "descriptions": [
+       "12\"",
+       "33 ⅓ RPM",
+       "EP"
+      ]
+     }
+    ],
+    "genres": [
+     "Electronic"
+    ],
+    "styles": [
+     "Leftfield"
+    ],
+    "images": [
+     {
+      "uri": "https://i.discogs.com/Jxt5ZsZLATgZWmQAYFZFenGou9-JUh3qEECqzuhW6nY/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNTMw/MjY1LTE3MjQ0MzA3/MzUtNDQwMC5qcGVn.jpeg",
+      "w": 592,
+      "h": 600,
+      "type": "primary"
+     },
+     {
+      "uri": "https://i.discogs.com/aAZ_DZy43vLPdFzAaB_a2IX-rHMMTho66HZXNEoZF1w/rs:fit/g:sm/q:90/h:600/w:587/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNTMw/MjY1LTE3MjQ0MzA3/MzYtMzkzNS5qcGVn.jpeg",
+      "w": 587,
+      "h": 600,
+      "type": "secondary"
+     }
+    ],
+    "tracklist": [
+     {
+      "pos": "A1",
+      "title": "Seven",
+      "dur": "5:55"
+     },
+     {
+      "pos": "A2",
+      "title": "Deceltica",
+      "dur": "4:58"
+     },
+     {
+      "pos": "B1",
+      "title": "Seven (Jorg Kuning Bicton Barns Mix)",
+      "dur": "6:35"
+     },
+     {
+      "pos": "B2",
+      "title": "Drumhell (Extended)",
+      "dur": "6:04"
+     }
+    ]
+   }
+  }
+ ]
+}

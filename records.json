@@ -1,0 +1,1932 @@
+{
+ "site": {
+  "base_url": "https://vinyl.bonkdj.com",
+  "title": "Records",
+  "owner": "interfluve"
+ },
+ "records": [
+  {
+   "id": "38978342",
+   "artist": "Arkajo",
+   "title": "Fourier Dust",
+   "label": "Upstairs//Downstairs",
+   "cat": "U/D002",
+   "year": 2026,
+   "format": "Vinyl · 12\", EP, Stereo",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/38978342",
+    "bandcamp": "https://arkajomusic.bandcamp.com/album/fourier-dust"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Fourier Dust",
+      "bpm": 132.0,
+      "key": 2,
+      "mode": "A",
+      "openkey": "2m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Illusion",
+      "bpm": 135.0,
+      "key": 9,
+      "mode": "A",
+      "openkey": "9m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Chasm",
+      "bpm": 138.0,
+      "key": 1,
+      "mode": "B",
+      "openkey": "1d",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Chasm (Pugilist Remix)",
+      "bpm": 138.0,
+      "key": 4,
+      "mode": "A",
+      "openkey": "4m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/38978342.jpg",
+   "slug": "arkajo-fourier-dust"
+  },
+  {
+   "id": "39028739",
+   "artist": "Isaac Kniveton",
+   "title": "Daydreaming",
+   "label": "can you feel the sun",
+   "cat": "MOONANDSUN",
+   "year": 2026,
+   "format": "Vinyl · 12\", 33 ⅓ RPM, EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/39028739",
+    "bandcamp": "https://isaac-kniveton.bandcamp.com/album/daydreaming-ep"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Flutter",
+      "bpm": 128.0,
+      "key": 11,
+      "mode": "A",
+      "openkey": "11m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Love Groove",
+      "bpm": 128.0,
+      "key": 7,
+      "mode": "A",
+      "openkey": "7m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Symmetry",
+      "bpm": 130.0,
+      "key": 11,
+      "mode": "A",
+      "openkey": "11m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Molecule",
+      "bpm": 132.0,
+      "key": 4,
+      "mode": "A",
+      "openkey": "4m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/39028739.jpg",
+   "slug": "isaac-kniveton-daydreaming"
+  },
+  {
+   "id": "37845186",
+   "artist": "Pugilist",
+   "title": "Triads",
+   "label": "Samurai Music",
+   "cat": "SMDE58",
+   "year": 2026,
+   "format": "Vinyl · 12\", EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/37845186",
+    "bandcamp": "https://pugilist.bandcamp.com/album/triads"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Rune",
+      "bpm": 162.0,
+      "key": 6,
+      "mode": "A",
+      "openkey": "6m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Pyre",
+      "bpm": 85.0,
+      "key": 1,
+      "mode": "A",
+      "openkey": "1m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Woven",
+      "bpm": 170.0,
+      "key": 11,
+      "mode": "B",
+      "openkey": "11d",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Machiavellian",
+      "bpm": 85.0,
+      "key": 4,
+      "mode": "A",
+      "openkey": "4m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/37845186.jpg",
+   "slug": "pugilist-triads"
+  },
+  {
+   "id": "38582463",
+   "artist": "Aedis",
+   "title": "Salt Echoes",
+   "label": "down2earth.world",
+   "cat": "d2e006",
+   "year": 2026,
+   "format": "Vinyl · 12\"",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/38582463",
+    "bandcamp": "https://aedis.bandcamp.com/album/salt-echoes"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Dr. Willis"
+     },
+     {
+      "n": "A2",
+      "title": "Lapse"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "City Fiction"
+     },
+     {
+      "n": "B2",
+      "title": "Salt Echoes"
+     }
+    ]
+   },
+   "art": "art/38582463.jpg",
+   "slug": "aedis-salt-echoes"
+  },
+  {
+   "id": "37887738",
+   "artist": "Mor Elian",
+   "title": "Built In Waves",
+   "label": "Fever AM",
+   "cat": "FAM18",
+   "year": 2026,
+   "format": "Vinyl · 12\"",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/37887738",
+    "bandcamp": "https://morelian.bandcamp.com/album/built-in-waves-2"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Built In Waves",
+      "bpm": 132.0,
+      "key": 1,
+      "mode": "A",
+      "openkey": "1m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Bionic Alter",
+      "bpm": 128.0,
+      "key": 10,
+      "mode": "A",
+      "openkey": "10m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Get Ready With Me",
+      "bpm": 136.0,
+      "key": 11,
+      "mode": "A",
+      "openkey": "11m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Ondulations",
+      "bpm": 128.0,
+      "key": 4,
+      "mode": "A",
+      "openkey": "4m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/37887738.jpg",
+   "slug": "mor-elian-built-in-waves"
+  },
+  {
+   "id": "36434113",
+   "artist": "Silat Beksi",
+   "title": "Mad Riz",
+   "label": "raru",
+   "cat": "RU004",
+   "year": 2024,
+   "format": "Vinyl · 12\"",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/36434113"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Mad Riz",
+      "bpm": 124.96,
+      "key": 8,
+      "mode": "A",
+      "openkey": "8m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Request Line",
+      "bpm": 126.0,
+      "key": 6,
+      "mode": "A",
+      "openkey": "6m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Rockin You' Eternally",
+      "bpm": 126.0,
+      "key": 8,
+      "mode": "A",
+      "openkey": "8m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/36434113.jpg",
+   "slug": "silat-beksi-mad-riz"
+  },
+  {
+   "id": "29268583",
+   "artist": "Rhyw",
+   "title": "Mister Melt",
+   "label": "Fever AM",
+   "cat": "FAM12",
+   "year": 2023,
+   "format": "Vinyl · 12\", 33 ⅓ RPM, EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/29268583",
+    "bandcamp": "https://rhyw.bandcamp.com/album/mister-melt"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Engine Track"
+     },
+     {
+      "n": "A2",
+      "title": "Mister Melt"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Spritz"
+     },
+     {
+      "n": "B2",
+      "title": "Wolf Town"
+     }
+    ]
+   },
+   "art": "art/29268583.jpg",
+   "slug": "rhyw-mister-melt"
+  },
+  {
+   "id": "29895958",
+   "artist": "Allen Wootton",
+   "title": "River Songs",
+   "label": "Trule",
+   "cat": "TRULE025",
+   "year": 2024,
+   "format": "Vinyl · 12\", 45 RPM, EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/29895958"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Xana",
+      "bpm": 137.0,
+      "key": 3,
+      "mode": "A",
+      "openkey": "3m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Tone Circle",
+      "bpm": 125.0,
+      "key": 6,
+      "mode": "A",
+      "openkey": "6m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "River Song",
+      "bpm": 117.0,
+      "key": 8,
+      "mode": "A",
+      "openkey": "8m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Hechicera",
+      "bpm": 126.0,
+      "key": 10,
+      "mode": "A",
+      "openkey": "10m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/29895958.jpg",
+   "slug": "allen-wootton-river-songs"
+  },
+  {
+   "id": "38871885",
+   "artist": "Skee Mask & North Americans",
+   "title": "Final Circle",
+   "label": "City Slang",
+   "cat": "SLANG50626LP",
+   "year": 2026,
+   "format": "Vinyl · 12\", Stereo",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/38871885"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "1",
+      "title": "05012023",
+      "bpm": 90.85,
+      "key": 11,
+      "mode": "B",
+      "openkey": "11d",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "2",
+      "title": "15102021",
+      "bpm": 139.19,
+      "key": 8,
+      "mode": "A",
+      "openkey": "8m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "3",
+      "title": "22122021",
+      "bpm": 154.02,
+      "key": 8,
+      "mode": "B",
+      "openkey": "8d",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "4",
+      "title": "29072025",
+      "bpm": 153.61,
+      "key": 10,
+      "mode": "B",
+      "openkey": "10d",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "5",
+      "title": "30122021",
+      "bpm": 149.95,
+      "key": 2,
+      "mode": "B",
+      "openkey": "2d",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/38871885.jpg",
+   "slug": "skee-mask-north-americans-final-circle"
+  },
+  {
+   "id": "31205668",
+   "artist": "Mosca",
+   "title": "Done Me Wrong / Bax",
+   "label": "Numbers.",
+   "cat": "NMBRS16",
+   "year": 2024,
+   "format": "Vinyl · 12\", EP, Repress",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/31205668",
+    "bandcamp": "https://nmbrs.bandcamp.com/album/done-me-wrong-bax"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Done Me Wrong",
+      "bpm": 128.0,
+      "key": 5,
+      "mode": "A",
+      "openkey": "5m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Bax",
+      "bpm": 134.0,
+      "key": 8,
+      "mode": "A",
+      "openkey": "8m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/31205668.jpg",
+   "slug": "mosca-done-me-wrong-bax"
+  },
+  {
+   "id": "34336696",
+   "artist": "Introspekt",
+   "title": "Moving The Center",
+   "label": "Tempa",
+   "cat": "TEMPALP026",
+   "year": 2025,
+   "format": "Vinyl · LP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/34336696",
+    "bandcamp": "https://sageintrospekt.bandcamp.com/album/moving-the-center"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "The Transmission",
+      "dur": "4:43",
+      "bpm": 140.0,
+      "key": 11,
+      "mode": "A",
+      "openkey": "11m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Dilation",
+      "dur": "5:00",
+      "bpm": 134.0,
+      "key": 2,
+      "mode": "A",
+      "openkey": "2m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Afro Bass",
+      "dur": "6:39",
+      "bpm": 140.0,
+      "key": 9,
+      "mode": "A",
+      "openkey": "9m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Fractal",
+      "dur": "4:24",
+      "bpm": 140.0,
+      "key": 6,
+      "mode": "A",
+      "openkey": "6m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "C": [
+     {
+      "n": "C1",
+      "title": "Physicality",
+      "dur": "4:49",
+      "bpm": 137.0,
+      "key": 6,
+      "mode": "A",
+      "openkey": "6m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "C2",
+      "title": "Respect",
+      "dur": "4:56",
+      "bpm": 70.0,
+      "key": 4,
+      "mode": "A",
+      "openkey": "4m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "D": [
+     {
+      "n": "D1",
+      "title": "2 The Front",
+      "dur": "4:41",
+      "bpm": 140.0,
+      "key": 1,
+      "mode": "A",
+      "openkey": "1m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "D2",
+      "title": "Perhaps...",
+      "dur": "5:09",
+      "bpm": 140.0,
+      "key": 3,
+      "mode": "A",
+      "openkey": "3m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/34336696.jpg",
+   "slug": "introspekt-moving-the-center"
+  },
+  {
+   "id": "33717711",
+   "artist": "Various",
+   "title": "SENSE003",
+   "label": "Sense Code",
+   "cat": "SENSE003",
+   "year": 2025,
+   "format": "Vinyl · 12\"",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/33717711",
+    "bandcamp": "https://sensecode.bandcamp.com/album/sense003"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Hallucinated",
+      "bpm": 135.0,
+      "key": 11,
+      "mode": "A",
+      "openkey": "11m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Deep Core",
+      "bpm": 176.01,
+      "key": 4,
+      "mode": "A",
+      "openkey": "4m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Cenotes",
+      "bpm": 130.0,
+      "key": 4,
+      "mode": "A",
+      "openkey": "4m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Forest Blackout",
+      "bpm": 130.0,
+      "key": 7,
+      "mode": "A",
+      "openkey": "7m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/33717711.jpg",
+   "slug": "various-sense003"
+  },
+  {
+   "id": "38308860",
+   "artist": "Various",
+   "title": "uu015",
+   "label": "unknown - untitled",
+   "cat": "uu015",
+   "year": 2026,
+   "format": "Vinyl · 12\", 33 ⅓ RPM",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/38308860"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Give It All",
+      "bpm": 138.1,
+      "key": "1m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 1.42
+     },
+     {
+      "n": "A2",
+      "title": "Confusion"
+     },
+     {
+      "n": "A3",
+      "title": "Connection II",
+      "bpm": 140.0,
+      "key": "10d",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.259
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Fantasy Mode",
+      "bpm": 140.0,
+      "key": "9d",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 1.891
+     },
+     {
+      "n": "B2",
+      "title": "Firework",
+      "bpm": 132.6,
+      "key": "12m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.588,
+      "bpm_note": "half-tempo reading, doubled"
+     },
+     {
+      "n": "B3",
+      "title": "E-Car",
+      "bpm": 138.1,
+      "key": "3m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.217
+     }
+    ],
+    "C": [
+     {
+      "n": "C1",
+      "title": "Profile",
+      "bpm": 135.9,
+      "key": "2m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.144
+     },
+     {
+      "n": "C2",
+      "title": "Spanner In The Works",
+      "bpm": 137.0,
+      "key": "4m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.896
+     },
+     {
+      "n": "C3",
+      "title": "Tornado Two",
+      "bpm": 138.1,
+      "key": "9m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.942
+     }
+    ],
+    "D": [
+     {
+      "n": "D1",
+      "title": "Pressure On",
+      "bpm": 150.1,
+      "key": "2m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 1.968
+     },
+     {
+      "n": "D2",
+      "title": "Ethereal"
+     },
+     {
+      "n": "D3",
+      "title": "Divine Trick",
+      "bpm": 132.0,
+      "key": "12d",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 1.381,
+      "bpm_note": "half-tempo reading, doubled"
+     }
+    ]
+   },
+   "art": "art/38308860.jpg",
+   "slug": "various-uu015"
+  },
+  {
+   "id": "37624881",
+   "artist": "not even noticed",
+   "title": "Space Beyond Noise",
+   "label": "Tartelet Records",
+   "cat": "TARTALB029",
+   "year": 2026,
+   "format": "Vinyl · LP, Album, Limited Edition",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/37624881",
+    "bandcamp": "https://notevennoticed.bandcamp.com/album/space-beyond-noise"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Asben",
+      "dur": "2:01"
+     },
+     {
+      "n": "A2",
+      "title": "Plune",
+      "dur": "3:28"
+     },
+     {
+      "n": "A3",
+      "title": "Laguna",
+      "dur": "3:01"
+     },
+     {
+      "n": "A4",
+      "title": "New Life",
+      "dur": "3:21"
+     },
+     {
+      "n": "A5",
+      "title": "Diras",
+      "dur": "4:31",
+      "bpm": 128.0,
+      "key": "10m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.726
+     },
+     {
+      "n": "A6",
+      "title": "Chrone",
+      "dur": "3:06"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Adam",
+      "dur": "4:27",
+      "bpm": 130.0,
+      "key": "5m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.441
+     },
+     {
+      "n": "B2",
+      "title": "Skum",
+      "dur": "1:58"
+     },
+     {
+      "n": "B3",
+      "title": "Inside",
+      "dur": "3:48",
+      "bpm": 110.0,
+      "key": "4d",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 1.831
+     },
+     {
+      "n": "B4",
+      "title": "Cobbler",
+      "dur": "3:04"
+     },
+     {
+      "n": "B5",
+      "title": "Bowed",
+      "dur": "3:37"
+     },
+     {
+      "n": "B6",
+      "title": "Placid",
+      "dur": "2:00"
+     }
+    ]
+   },
+   "art": "art/37624881.jpg",
+   "slug": "not-even-noticed-space-beyond-noise"
+  },
+  {
+   "id": "36466501",
+   "artist": "Various",
+   "title": "Coalescence",
+   "label": "The Third Room",
+   "cat": "T3R019",
+   "year": 2026,
+   "format": "Vinyl · 12\", 33 ⅓ RPM, EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/36466501",
+    "bandcamp": "https://labelaffairerecords.bandcamp.com/album/coalescence"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Anjos"
+     },
+     {
+      "n": "A2",
+      "title": "Anjos (Nørbak Remix)"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Onirica"
+     },
+     {
+      "n": "B2",
+      "title": "Onirica (Markus Suckut Remix)"
+     }
+    ]
+   },
+   "art": "art/36466501.jpg",
+   "slug": "various-coalescence"
+  },
+  {
+   "id": "66766",
+   "artist": "Shannon",
+   "title": "Let The Music Play",
+   "label": "Emergency Records",
+   "cat": "EMDS 6540",
+   "year": 1983,
+   "format": "Vinyl · 12\", 33 ⅓ RPM, Stereo",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/66766",
+    "bandcamp": "https://nightclubnights.bandcamp.com/album/let-the-music-play"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A",
+      "title": "Let The Music Play",
+      "dur": "5:49",
+      "bpm": 114.73,
+      "key": 5,
+      "mode": "A",
+      "openkey": "5m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B",
+      "title": "Let The Music Play (Dub Version)",
+      "dur": "6:10",
+      "bpm": 114.7,
+      "key": "1m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.426
+     }
+    ]
+   },
+   "art": "art/66766.jpg",
+   "slug": "shannon-let-the-music-play"
+  },
+  {
+   "id": "14907503",
+   "artist": "Nymfo",
+   "title": "Sting Blade EP",
+   "label": "Metalheadz",
+   "cat": "META084",
+   "year": 2020,
+   "format": "Vinyl · 12\", EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/14907503",
+    "bandcamp": "https://nymfo.bandcamp.com/album/meta084-sting-blade-ep"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A",
+      "title": "Sting Blade"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "What’s Happening?"
+     },
+     {
+      "n": "B2",
+      "title": "No Choice"
+     }
+    ]
+   },
+   "art": "art/14907503.jpg",
+   "slug": "nymfo-sting-blade-ep"
+  },
+  {
+   "id": "19113532",
+   "artist": "Various",
+   "title": "10 Years of Butter Sessions - Disc Two",
+   "label": "Butter Sessions",
+   "cat": "BSRTEN2",
+   "year": 2021,
+   "format": "Vinyl · LP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/19113532"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Mania"
+     },
+     {
+      "n": "A2",
+      "title": "Lava Flow"
+     },
+     {
+      "n": "A3",
+      "title": "You're in Belgium"
+     },
+     {
+      "n": "A4",
+      "title": "Satellite",
+      "bpm": 118.6,
+      "key": "7d",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.475
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Clouds"
+     },
+     {
+      "n": "B2",
+      "title": "Divine Obsolescence"
+     },
+     {
+      "n": "B3",
+      "title": "Affluent Intelligence"
+     }
+    ]
+   },
+   "art": "art/19113532.jpg",
+   "slug": "various-10-years-of-butter-sessions-disc-two"
+  },
+  {
+   "id": "13379295",
+   "artist": "Kosh",
+   "title": "Endless Quest",
+   "label": "eudemonia",
+   "cat": "eudemonia 003",
+   "year": 2019,
+   "format": "Vinyl · 12\", 33 ⅓ RPM",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/13379295",
+    "bandcamp": "https://kosh212.bandcamp.com/album/endless-quest"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Endless Quest",
+      "bpm": 134.0,
+      "key": 6,
+      "mode": "A",
+      "openkey": "6m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Trespassing",
+      "bpm": 134.0,
+      "key": 5,
+      "mode": "A",
+      "openkey": "5m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Damn Frogs",
+      "bpm": 136.0,
+      "key": 6,
+      "mode": "A",
+      "openkey": "6m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Benefit Of The Doubt",
+      "bpm": 126.0,
+      "key": 6,
+      "mode": "A",
+      "openkey": "6m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/13379295.jpg",
+   "slug": "kosh-endless-quest"
+  },
+  {
+   "id": "37615983",
+   "artist": "Ghia",
+   "title": "Tender Rain",
+   "label": "The Outer Edge",
+   "cat": "EDGE-043",
+   "year": 2026,
+   "format": "Vinyl · LP, Album",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/37615983",
+    "bandcamp": "https://ghia-music.bandcamp.com/album/tender-rain"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Tender Rain",
+      "bpm": 92.0,
+      "key": 7,
+      "mode": "A",
+      "openkey": "7m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Auf Unserm Grünen Sofa"
+     },
+     {
+      "n": "A3",
+      "title": "Teardrops In Your Eyes"
+     },
+     {
+      "n": "A4",
+      "title": "Reise Bei Nacht"
+     },
+     {
+      "n": "A5",
+      "title": "Change Your Sex"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "... Und Recken Ihre Schlanken Glieder"
+     },
+     {
+      "n": "B2",
+      "title": "New Love"
+     },
+     {
+      "n": "B3",
+      "title": "Was Ich Dir Noch Sagen Wollte"
+     },
+     {
+      "n": "B4",
+      "title": "What’s Your Voodoo? (Dark Spirits Mix)",
+      "bpm": 149.6,
+      "key": "4m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.611
+     },
+     {
+      "n": "B5",
+      "title": "Letzter Tanz"
+     }
+    ]
+   },
+   "art": "art/37615983.jpg",
+   "slug": "ghia-tender-rain"
+  },
+  {
+   "id": "12559749",
+   "artist": "Alix Perez",
+   "title": "Enchiridion EP",
+   "label": "1985 Music",
+   "cat": "ONEF012",
+   "year": 2018,
+   "format": "Vinyl · 12\", 33 ⅓ RPM, EP, Stereo",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/12559749",
+    "bandcamp": "https://alixperez.bandcamp.com/album/onef-012-enchiridion-ep"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "BXL",
+      "dur": "5:04"
+     },
+     {
+      "n": "A2",
+      "title": "Caligo",
+      "dur": "4:29"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Live With It",
+      "dur": "4:32"
+     },
+     {
+      "n": "B2",
+      "title": "Slink",
+      "dur": "4:56"
+     }
+    ]
+   },
+   "art": "art/12559749.jpg",
+   "slug": "alix-perez-enchiridion-ep"
+  },
+  {
+   "id": "12571297",
+   "artist": "Various",
+   "title": "Bias Jams - 3 Munich Edition",
+   "label": "Ilian Tape",
+   "cat": "IT038",
+   "year": 2018,
+   "format": "Vinyl · 12\", EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/12571297",
+    "bandcamp": "https://iliantape.bandcamp.com/album/it038-bias-jams-3-munich-edition"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Eros 404",
+      "bpm": 137.0,
+      "key": 8,
+      "mode": "B",
+      "openkey": "8d",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "CEJ",
+      "bpm": 146.0,
+      "key": 1,
+      "mode": "A",
+      "openkey": "1m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "CWS",
+      "bpm": 133.0,
+      "key": 9,
+      "mode": "B",
+      "openkey": "9d",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Imcon",
+      "bpm": 128.0,
+      "key": 11,
+      "mode": "A",
+      "openkey": "11m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ]
+   },
+   "art": "art/12571297.jpg",
+   "slug": "various-bias-jams-3-munich-edition"
+  },
+  {
+   "id": "34164481",
+   "artist": "Pax",
+   "title": "Bermuda",
+   "label": "Home Room",
+   "cat": "HRM-INT-001",
+   "year": 2025,
+   "format": "Vinyl · LP, Album, Limited Edition, Stereo",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/34164481",
+    "bandcamp": "https://pictochat.bandcamp.com/album/bermuda"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Cairo",
+      "bpm": 120.0,
+      "key": "3m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.317
+     },
+     {
+      "n": "A2",
+      "title": "San Francisco Disco",
+      "bpm": 120.0,
+      "key": "4m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.96
+     },
+     {
+      "n": "A3",
+      "title": "Bermuda",
+      "bpm": 120.0,
+      "key": "3m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.317
+     },
+     {
+      "n": "A4",
+      "title": "Hard 2 Believe"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Domino",
+      "bpm": 126.0,
+      "key": "4m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.834
+     },
+     {
+      "n": "B2",
+      "title": "Kung Fu Girl"
+     },
+     {
+      "n": "B3",
+      "title": "Da Boogie Mane"
+     },
+     {
+      "n": "B4",
+      "title": "P-Noi Step",
+      "bpm": 120.0,
+      "key": "3m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.448
+     }
+    ]
+   },
+   "art": "art/34164481.jpg",
+   "slug": "pax-bermuda"
+  },
+  {
+   "id": "16515459",
+   "artist": "Quasar",
+   "title": "Walk EP",
+   "label": "Deep Medi Musik",
+   "cat": "MEDI118",
+   "year": 2020,
+   "format": "Vinyl · 12\"",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/16515459",
+    "bandcamp": "https://quasar-dub.bandcamp.com/album/walk-ep"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Walk"
+     },
+     {
+      "n": "A2",
+      "title": "Inutile"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Ambivalent"
+     },
+     {
+      "n": "B2",
+      "title": "External Signal Processor"
+     }
+    ]
+   },
+   "art": "art/16515459.jpg",
+   "slug": "quasar-walk-ep"
+  },
+  {
+   "id": "7958622",
+   "artist": "MF Doom",
+   "title": "Born Like This",
+   "label": "Lex Records",
+   "cat": "LEX069LP",
+   "year": 2016,
+   "format": "Vinyl · LP, Album, Limited Edition, Reissue, Repress",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/7958622",
+    "bandcamp": "https://mfdoom.bandcamp.com/album/doom-born-like-this-2"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Supervillain Intro",
+      "dur": "0:55"
+     },
+     {
+      "n": "A2",
+      "title": "Gazzillion Ear",
+      "dur": "4:12"
+     },
+     {
+      "n": "A3",
+      "title": "Ballskin",
+      "dur": "1:30"
+     },
+     {
+      "n": "A4",
+      "title": "Yessir!",
+      "dur": "2:34"
+     },
+     {
+      "n": "A5",
+      "title": "Absolutely",
+      "dur": "2:43"
+     },
+     {
+      "n": "A6",
+      "title": "Rap Ambush",
+      "dur": "1:28"
+     }
+    ],
+    "B": [
+     {
+      "n": "B7",
+      "title": "Lightworks",
+      "dur": "1:53"
+     },
+     {
+      "n": "B8",
+      "title": "Batty Boyz",
+      "dur": "3:16"
+     },
+     {
+      "n": "B9",
+      "title": "Angelz",
+      "dur": "3:06"
+     }
+    ],
+    "C": [
+     {
+      "n": "C10",
+      "title": "Cellz",
+      "dur": "4:21"
+     },
+     {
+      "n": "C11",
+      "title": "Still Dope",
+      "dur": "2:40"
+     },
+     {
+      "n": "C12",
+      "title": "Microwave Mayo",
+      "dur": "2:26"
+     }
+    ],
+    "D": [
+     {
+      "n": "D13",
+      "title": "More Rhymin'",
+      "dur": "1:39"
+     },
+     {
+      "n": "D14",
+      "title": "That's That",
+      "dur": "2:15"
+     },
+     {
+      "n": "D15",
+      "title": "Supervillainz",
+      "dur": "2:49"
+     },
+     {
+      "n": "D16",
+      "title": "Bumpy's Message",
+      "dur": "1:36"
+     },
+     {
+      "n": "D17",
+      "title": "Thank Yah",
+      "dur": "1:15"
+     }
+    ]
+   },
+   "art": "art/7958622.jpg",
+   "slug": "mf-doom-born-like-this"
+  },
+  {
+   "id": "33572292",
+   "artist": "Jorg Kuning",
+   "title": "Elvers Pass",
+   "label": "Wisdom Teeth",
+   "cat": "WSDM028",
+   "year": 2025,
+   "format": "Vinyl · 12\", Album",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/33572292",
+    "bandcamp": "https://jorgkuning.bandcamp.com/album/elvers-pass"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Mercedes"
+     },
+     {
+      "n": "A2",
+      "title": "Synthetic Squashies"
+     },
+     {
+      "n": "A3",
+      "title": "Skudde"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Squidwards Viola"
+     },
+     {
+      "n": "B2",
+      "title": "Teen Frogue"
+     },
+     {
+      "n": "B3",
+      "title": "Ainsliens"
+     }
+    ]
+   },
+   "art": "art/33572292.jpg",
+   "slug": "jorg-kuning-elvers-pass"
+  },
+  {
+   "id": "27109038",
+   "artist": "KW",
+   "title": "ALTGR",
+   "label": "Ilian Tape",
+   "cat": "IT056",
+   "year": 2023,
+   "format": "Vinyl · 12\", 45 RPM, EP, Stereo",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/27109038",
+    "bandcamp": "https://iliantape.bandcamp.com/album/it056-altgr"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Midnight Run",
+      "dur": "4:36"
+     },
+     {
+      "n": "A2",
+      "title": "Paste",
+      "dur": "4:20"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Copy",
+      "dur": "4:36"
+     },
+     {
+      "n": "B2",
+      "title": "Lastmin_Res",
+      "dur": "4:26"
+     }
+    ]
+   },
+   "art": "art/27109038.jpg",
+   "slug": "kw-altgr"
+  },
+  {
+   "id": "3369053",
+   "artist": "Squarewave & Sukh Knight et al.",
+   "title": "The Shutdown EP",
+   "label": "New World Audio",
+   "cat": "NWA003",
+   "year": 2012,
+   "format": "Vinyl · 12\", 33 ⅓ RPM, EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/3369053"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Emotions",
+      "bpm": 150.9,
+      "key": "5m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.471
+     },
+     {
+      "n": "A2",
+      "title": "Shutdown",
+      "bpm": 140.0,
+      "key": 8,
+      "mode": "A",
+      "openkey": "8m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Jogi"
+     },
+     {
+      "n": "B2",
+      "title": "Mad Mother Dub"
+     }
+    ]
+   },
+   "art": "art/3369053.jpg",
+   "slug": "squarewave-sukh-knight-et-al-the-shutdown-ep"
+  },
+  {
+   "id": "35596456",
+   "artist": "Art Department",
+   "title": "Paper Cuts EP",
+   "label": "Rawax",
+   "cat": "RWX028",
+   "year": 2025,
+   "format": "Vinyl · 12\", EP, Stereo",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/35596456"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Walk With Me"
+     },
+     {
+      "n": "A2",
+      "title": "Jonny's Inferno"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Paper Cuts"
+     },
+     {
+      "n": "B2",
+      "title": "Jazz Hours"
+     }
+    ]
+   },
+   "art": "art/35596456.jpg",
+   "slug": "art-department-paper-cuts-ep"
+  },
+  {
+   "id": "13611699",
+   "artist": "DJ Jazzy Jeff & Erro",
+   "title": "Rock Wit U",
+   "label": "Alim Music",
+   "cat": "ALIM004",
+   "year": 2019,
+   "format": "Vinyl · 7\", 45 RPM",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/13611699"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A",
+      "title": "Rock Wit U (Yoruba Soul Mix - Edit)",
+      "dur": "3:49"
+     }
+    ],
+    "B": [
+     {
+      "n": "B",
+      "title": "Rock Wit U (Yoruba Soul Dub Mix - Edit)",
+      "dur": "3:50"
+     }
+    ]
+   },
+   "art": "art/13611699.jpg",
+   "slug": "dj-jazzy-jeff-erro-rock-wit-u"
+  },
+  {
+   "id": "5598886",
+   "artist": "Mood II Swing",
+   "title": "Do It Your Way",
+   "label": "Groove On",
+   "cat": "GO-42",
+   "year": 2014,
+   "format": "Vinyl · 12\", 33 ⅓ RPM, 45 RPM, Reissue, Remastered",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/5598886",
+    "bandcamp": "https://deephouseselects.bandcamp.com/album/do-it-your-way"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A",
+      "title": "Do It Your Way",
+      "dur": "9:36"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "All Night Long",
+      "dur": "8:13"
+     },
+     {
+      "n": "B2",
+      "title": "I Like It",
+      "dur": "6:20"
+     }
+    ]
+   },
+   "art": "art/5598886.jpg",
+   "slug": "mood-ii-swing-do-it-your-way"
+  },
+  {
+   "id": "37322478",
+   "artist": "Malik Kassim & Retromigration",
+   "title": "Choices EP Vol.1",
+   "label": "Wolf Music Recordings",
+   "cat": "WOLFEP086",
+   "year": 2026,
+   "format": "Vinyl · 12\", 33 ⅓ RPM, EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/37322478"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Choices",
+      "dur": "6:20"
+     },
+     {
+      "n": "A2",
+      "title": "Hot Sauce",
+      "dur": "6:48"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Flu",
+      "dur": "6:20"
+     },
+     {
+      "n": "B2",
+      "title": "Gumo",
+      "dur": "6:00"
+     }
+    ]
+   },
+   "art": "art/37322478.jpg",
+   "slug": "malik-kassim-retromigration-choices-ep-vol-1"
+  },
+  {
+   "id": "31530265",
+   "artist": "Koreless",
+   "title": "Deceltica",
+   "label": "Young",
+   "cat": "YO370T",
+   "year": 2024,
+   "format": "Vinyl · 12\", 33 ⅓ RPM, EP",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/31530265",
+    "bandcamp": "https://koreless.bandcamp.com/album/deceltica"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "Seven",
+      "dur": "5:55",
+      "bpm": 137.0,
+      "key": 4,
+      "mode": "A",
+      "openkey": "4m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "A2",
+      "title": "Deceltica",
+      "dur": "4:58",
+      "bpm": 137.0,
+      "key": "12m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.331,
+      "bpm_note": "half-tempo reading, doubled"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Seven (Jorg Kuning Bicton Barns Mix)",
+      "dur": "6:35",
+      "bpm": 137.0,
+      "key": 4,
+      "mode": "A",
+      "openkey": "4m",
+      "bpm_source": "rekordbox",
+      "key_source": "rekordbox"
+     },
+     {
+      "n": "B2",
+      "title": "Drumhell (Extended)",
+      "dur": "6:04"
+     }
+    ]
+   },
+   "art": "art/31530265.jpg",
+   "slug": "koreless-deceltica"
+  }
+ ]
+}
