@@ -383,7 +383,13 @@
 
       /* median of exactly the windows that agreed: pulling in older samples
          lets startup garbage back into the number */
-      const candidate = agree[Math.floor(agree.length / 2)];
+      let candidate = agree[Math.floor(agree.length / 2)];
+      /* A confident reading within a rounding hair of a whole BPM IS that tempo:
+         records are not mastered at 139.94. Snapping here keeps the frozen value
+         consistent with what is shown, rather than rounding at paint time. */
+      if (conf >= 0.75 && Math.abs(candidate - Math.round(candidate)) <= 0.25) {
+        candidate = Math.round(candidate);
+      }
       lockedAlt = alt || null;
       if (lastVal !== null && Math.abs(candidate - lastVal) <= 6) {
         /* resume: same tempo, keep the number and the time already banked */
