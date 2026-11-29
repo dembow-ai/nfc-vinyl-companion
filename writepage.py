@@ -43,13 +43,21 @@ body{
 .hint{margin:12px 0 0;color:var(--ink3);font-size:12px}
 .spacer{flex:1;min-height:16px}
 .acts{display:flex;gap:10px}
+.acts2{display:flex;gap:10px;margin-top:10px}
 button{font:600 13px/1 -apple-system,sans-serif;letter-spacing:.02em;
   border:0;border-radius:13px;padding:17px 14px;flex:1;cursor:pointer;
   background:var(--panel);color:var(--ink)}
 button.primary{background:var(--ink);color:#111110;flex:2}
+button.ghost{background:transparent;color:var(--ink3);font-weight:500;
+  border:1px solid var(--line);padding:13px 14px;font-size:12px}
 button:active{transform:scale(.985)}
+button[disabled]{opacity:.45}
 .tiny{flex:0 0 46px;font-size:16px;color:var(--ink2)}
 .done{color:var(--done)}
+.status{margin:10px 0 0;font:500 11px/1.4 ui-monospace,monospace;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink3);min-height:15px}
+.status.ok{color:var(--done)}
+.status.err{color:#ff8a7a}
 </style></head>
 <body>
 <div class="bar"><span>write <b id="count">–</b></span><span id="prog">–</span></div>
@@ -62,17 +70,30 @@ button:active{transform:scale(.985)}
 <p class="hint" id="hint">NFC Tools → Write → Add a Record → URL → paste → Write → hold to tag.</p>
 
 <div class="spacer"></div>
+<p class="status" id="status"></p>
 <div class="acts">
   <button class="tiny" id="prev" aria-label="previous">‹</button>
   <button class="primary" id="copy">Copy URL</button>
   <button id="next">Wrote it ✓</button>
 </div>
+<div class="acts2">
+  <button class="ghost" id="read">Read a tag</button>
+  <button class="ghost" id="copyghost" hidden>Copy URL</button>
+  <button class="ghost" id="stop" hidden>Stop reading</button>
+</div>
 
 <script>
 const KEY = 'vinyl.written.v1';
-let tags = [], i = 0, written = new Set();
+const HAS_NFC = 'NDEFReader' in window;
+let tags = [], i = 0, written = new Set(), scanCtl = null;
 
 const $ = id => document.getElementById(id);
+
+function setStatus(msg, kind) {
+  const el = $('status');
+  el.textContent = msg || '';
+  el.className = 'status' + (kind ? ' ' + kind : '');
+}
 
 function load() {
   try { written = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
@@ -99,8 +120,91 @@ function render() {
   $('count').textContent = (i + 1) + '/' + tags.length;
   $('prog').textContent = written.size + ' written';
   $('prog').className = written.size === tags.length ? 'done' : '';
-  $('next').textContent = isDone ? 'Wrote it ✓' : 'Wrote it ✓';
+  $('next').textContent = isDone ? 'Written ✓' : 'Wrote it ✓';
   $('next').className = isDone ? 'done' : '';
+}
+
+function markWritten(t) {
+  written.add(String(t.id));
+  save();
+  const k = tags.findIndex(x => !written.has(String(x.id)));
+  if (k !== -1) i = k;
+  render();
+}
+
+function nfcError(e) {
+  switch (e && e.name) {
+    case 'NotAllowedError':  return 'nfc permission denied — allow nfc for this site';
+    case 'NotSupportedError': return 'no nfc hardware or browser support';
+    case 'NotReadableError':  return 'tag slipped — hold still and retry';
+    case 'NetworkError':      return 'tag is read-only or not ndef formatted';
+    case 'TimeoutError':
+    case 'AbortError':        return 'no tag detected — tap again';
+    case 'InvalidStateError': return 'another nfc scan is running — stop it first';
+    default:                  return 'nfc failed: ' + ((e && e.name) || 'unknown');
+  }
+}
+
+async function writeTag(t) {
+  if (!t) return;
+  if (!HAS_NFC) return copy(t.url);
+  setStatus('hold the top of the phone to the sticker…');
+  try {
+    const ndef = new NDEFReader();
+    await ndef.write(
+      { records: [{ recordType: 'url', data: t.url }] },
+      { signal: AbortSignal.timeout(20000) }
+    );
+    setStatus('written ✓ ' + (t.artist || '') + ' — ' + (t.title || ''), 'ok');
+    markWritten(t);
+  } catch (e) {
+    setStatus(nfcError(e), 'err');
+  }
+}
+
+function stopRead() {
+  if (scanCtl) { try { scanCtl.abort(); } catch (e) {} scanCtl = null; }
+  $('read').hidden = false;
+  $('stop').hidden = true;
+}
+
+async function startRead() {
+  if (!HAS_NFC) { setStatus('this browser has no web nfc', 'err'); return; }
+  stopRead();
+  scanCtl = new AbortController();
+  try {
+    const ndef = new NDEFReader();
+    await ndef.scan({ signal: scanCtl.signal });
+    $('read').hidden = true;
+    $('stop').hidden = false;
+    setStatus('hold a tag to the phone…');
+    ndef.addEventListener('reading', ({ message, serialNumber }) => {
+      let out = [], url = null;
+      for (const rec of message.records) {
+        if (rec.recordType === 'url') {
+          url = new TextDecoder().decode(rec.data);
+          out.push(url);
+        } else {
+          out.push(rec.recordType);
+        }
+      }
+      const match = url && tags.find(t => t.url === url);
+      if (match) { i = tags.indexOf(match); render(); }
+      setStatus(
+        (serialNumber ? serialNumber + ' → ' : '') +
+        (match ? (match.artist || '') + ' — ' + (match.title || '') : (out.join(' · ') || 'empty tag')),
+        'ok'
+      );
+      stopRead();
+    });
+    ndef.addEventListener('readingerror', () => {
+      setStatus('could not read that tag — try again', 'err');
+      stopRead();
+    });
+  } catch (e) {
+    setStatus(nfcError(e), 'err');
+    stopRead();
+  }
 }
 
 async function copy(text) {
@@ -113,23 +217,40 @@ async function copy(text) {
   }
 }
 
-$('copy').onclick = async () => {
+$('copy').onclick = () => {
+  const t = tags[i]; if (!t) return;
+  writeTag(t);
+};
+
+$('copyghost').onclick = async () => {
   const t = tags[i]; if (!t) return;
   const ok = await copy(t.url);
-  $('copy').textContent = ok ? 'Copied' : 'Copy failed';
-  setTimeout(() => { $('copy').textContent = 'Copy URL'; }, 1300);
+  setStatus(ok ? 'url copied' : 'copy failed', ok ? 'ok' : 'err');
 };
 
 $('next').onclick = () => {
   const t = tags[i]; if (!t) return;
-  written.add(String(t.id)); save();
-  const k = tags.findIndex(x => !written.has(String(x.id)));
-  i = k === -1 ? i : k;
-  render();
+  markWritten(t);
 };
 
 $('prev').onclick = () => { i = (i - 1 + tags.length) % tags.length; render(); };
+$('read').onclick = startRead;
+$('stop').onclick = () => { stopRead(); setStatus('stopped'); };
 
+function setPlatform() {
+  if (HAS_NFC) {
+    $('copy').textContent = 'Write to tag';
+    $('copyghost').hidden = false;
+    $('hint').textContent = 'Hold the top of the phone flat to the sticker. Android Chrome only — iOS has no Web NFC.';
+    setStatus('web nfc ready');
+  } else {
+    $('read').hidden = true;
+    $('hint').textContent = 'No Web NFC here (iOS has none). NFC Tools → Write → Add a Record → URL → paste → Write.';
+    setStatus('copy mode — use nfc tools');
+  }
+}
+
+setPlatform();
 fetch('/tags.json').then(r => r.json()).then(d => {
   tags = d; load(); i = firstUnwritten(); render();
 }).catch(() => { $('who').textContent = 'could not load tags'; });
