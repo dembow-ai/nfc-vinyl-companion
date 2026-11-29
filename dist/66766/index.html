@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08080b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Shannon — Let The Music Play</title>
+<meta property="og:title" content="Shannon — Let The Music Play">
+<meta property="og:description" content="Emergency Records · 1983 · 114.7–114.7 BPM">
+<meta property="og:image" content="https://vinyl.bonkdj.com/art/66766.jpg">
+<style>
+  :root{
+    --bg:#08080b; --card:#0c0c11;
+    --ink:#f3f1eb; --ink2:rgba(243,241,235,.62); --ink3:rgba(243,241,235,.30);
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+    --pad:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--ink)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    min-height:100dvh;display:flex;justify-content:center;
+    padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  }
+  .page{width:100%;max-width:430px;background:var(--card);position:relative;
+        display:flex;flex-direction:column}
+  @media (min-width:520px){
+    body{padding:28px 16px;align-items:flex-start}
+    .page{border-radius:26px;overflow:hidden;box-shadow:0 40px 100px -40px #000,0 0 0 1px rgba(255,255,255,.06)}
+  }
+
+  /* full-bleed art */
+  .art{position:relative;aspect-ratio:1/.92;overflow:hidden;isolation:isolate;background:#131318}
+  .art .layer{position:absolute;inset:0;background-size:cover;background-position:center}
+  .art .scrim{position:absolute;left:0;right:0;bottom:0;height:64%;pointer-events:none;
+    background:linear-gradient(to top,rgba(6,6,9,.96) 0%,rgba(6,6,9,.70) 34%,rgba(6,6,9,0) 100%)}
+  .art .scrimtop{position:absolute;left:0;right:0;top:0;height:88px;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(6,6,9,.68),rgba(6,6,9,0))}
+  .art .grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* inset identity, used when the source art is below 1000px */
+  .identity{display:none;gap:14px;padding:16px var(--pad) 8px;align-items:center}
+  .thumb{width:92px;height:92px;border-radius:8px;flex:none;background-size:cover;
+         background-position:center;box-shadow:0 14px 26px -14px #000,0 0 0 1px rgba(255,255,255,.08)}
+  .idtext{min-width:0}
+  .idtext .artist{color:var(--ink3);margin-bottom:7px}
+  .idtext .title{color:var(--ink);text-shadow:none}
+  .idtext .lb{font:500 8.5px/1 var(--mono);letter-spacing:.12em;color:var(--ink3);margin-top:9px}
+
+  .page[data-mode="inset"] .art{display:none}
+  .page[data-mode="inset"] .identity{display:flex}
+
+  .topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;
+    justify-content:space-between;padding:12px 15px;z-index:3}
+  .tagid{font:500 9px/1 var(--mono);letter-spacing:.13em;color:rgba(255,255,255,.72);
+    display:flex;align-items:center;gap:5px}
+  .tagid::before{content:"";width:5px;height:5px;border-radius:50%;background:#6de3a8;
+    box-shadow:0 0 7px rgba(109,227,168,.9)}
+  .sides{display:flex;gap:4px;margin:14px var(--pad) 0;padding:4px;border-radius:13px;
+    background:rgba(255,255,255,.055)}
+  .sides button{flex:1;appearance:none;border:0;background:transparent;cursor:pointer;
+    min-height:44px;padding:0 10px;border-radius:9px;
+    font:500 10px/1 var(--mono);letter-spacing:.1em;color:rgba(243,241,235,.55);
+    transition:color .14s,background .14s,transform .1s}
+  .sides button[aria-selected="true"]{color:#08080b;background:rgba(243,241,235,.92)}
+  .sides button:active{transform:scale(.98)}
+
+  .headline{position:absolute;left:var(--pad);right:var(--pad);bottom:13px;z-index:3}
+  .artist{font:500 9.5px/1 var(--mono);letter-spacing:.19em;text-transform:uppercase;
+    color:rgba(255,255,255,.68);margin-bottom:6px}
+  .title{font-size:24px;line-height:1.05;font-weight:600;letter-spacing:-.028em;color:#fff;
+    text-shadow:0 1px 14px rgba(0,0,0,.45)}
+  .title em{font-style:italic;font-weight:400}
+
+  .sub{padding:11px var(--pad) 8px;display:flex;justify-content:space-between;
+    align-items:baseline;gap:12px;
+    font:500 9px/1 var(--mono);letter-spacing:.13em;color:var(--ink2)}
+  .sub b{color:var(--ink);font-weight:500}
+
+  .th,.row{display:grid;grid-template-columns:26px minmax(0,1fr) 54px 66px;
+    align-items:center;gap:12px;padding-left:var(--pad);padding-right:var(--pad)}
+  .th{font:500 8px/1 var(--mono);letter-spacing:.12em;color:rgba(243,241,235,.22);
+    padding-top:22px;padding-bottom:9px}
+  .th .r{text-align:right}
+  .th span:nth-child(4){text-align:right}
+  .row{padding-top:11px;padding-bottom:11px;transition:background .15s}
+  .row:hover{background:rgba(255,255,255,.045)}
+  .trk{font:500 9.5px/1 var(--mono);letter-spacing:.06em;color:var(--ink3)}
+  .ttl{font-size:13.5px;font-weight:450;letter-spacing:-.005em;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .bpm{font:500 19px/1 var(--mono);font-variant-numeric:tabular-nums;text-align:right;
+    letter-spacing:-.045em}
+  .bpm.empty{color:rgba(243,241,235,.22)}
+  .ok{font:600 12.5px/1 var(--mono);text-align:right;color:var(--ink2);
+    display:flex;align-items:center;justify-content:flex-end;gap:6px;
+    position:relative;cursor:pointer;pointer-events:auto !important;
+    padding:4px 0 4px 6px;margin:-4px 0}
+  .ok.empty{color:rgba(243,241,235,.22)}
+  .ok i{width:6px;height:6px;border-radius:50%;flex:none;
+    background:hsl(var(--h) var(--s) var(--l));
+    box-shadow:0 0 0 3px hsl(var(--h) var(--s) var(--l) / .14)}
+
+  .links{display:flex;gap:8px;padding:20px var(--pad) 16px}
+  .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:38px;border-radius:10px;text-decoration:none;
+    background:rgba(255,255,255,.055);color:rgba(243,241,235,.74);
+    font:500 9px/1 var(--mono);letter-spacing:.15em;transition:background .16s,color .16s}
+  .btn:hover{background:rgba(255,255,255,.11);color:#fff}
+  .btn svg{width:9px;height:9px;opacity:.6}
+
+  .foot{margin-top:auto;display:grid;grid-template-columns:1fr auto 1fr;
+    align-items:center;gap:10px;
+    padding:16px var(--pad) 15px;border-top:1px solid rgba(255,255,255,.055);
+    font:500 8.5px/1.4 var(--mono);letter-spacing:.11em;color:var(--ink3)}
+  .foot > :first-child{justify-self:start}
+  .foot > :last-child{justify-self:end}
+
+  /* ---- swipe deck ---- */
+  .swipe{position:relative;overflow:hidden;touch-action:pan-y;padding-bottom:4px}
+  #tracks{will-change:transform}
+  .swipe.anim #tracks{transition:transform .26s cubic-bezier(.22,1,.36,1)}
+  .swipe .row{cursor:pointer;position:relative}
+  .swipe .row:active{background:rgba(255,255,255,.07)}
+  .swipe .row .trk,.swipe .row .ttl,.swipe .row .bpm,.swipe .row .ok{pointer-events:none}
+
+  /* edge arrows hint a second side exists */
+  .edge{position:absolute;top:50%;translate:0 -50%;width:15px;height:34px;z-index:2;
+    display:flex;align-items:center;justify-content:center;pointer-events:none;
+    color:rgba(243,241,235,.34);opacity:0;transition:opacity .3s}
+  .edge svg{width:11px;height:11px}
+  .swipe[data-hint="1"] .edge{opacity:1}
+  .edge.l{left:1px}
+  .edge.r{right:1px}
+
+  .swipehint{margin:2px var(--pad) 8px;display:flex;align-items:center;gap:7px;
+    font:500 8px/1 var(--mono);letter-spacing:.15em;color:rgba(243,241,235,.42);
+    opacity:0;transform:translateY(3px);transition:opacity .35s,transform .35s;pointer-events:none}
+  .swipehint.on{opacity:1;transform:none}
+  .swipehint .dot{width:4px;height:4px;border-radius:50%;background:rgba(243,241,235,.4)}
+  .swipehint .dot.on{background:#6de3a8;box-shadow:0 0 6px rgba(109,227,168,.8)}
+
+  .foot .mid{color:var(--ink2)}
+  .idmeta{font:500 8.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;
+    color:var(--ink3);padding:12px var(--pad) 0}
+  .page[data-mode="inset"] .idmeta{padding-top:10px}
+  .tagline{display:flex;justify-content:flex-end;padding:8px var(--pad) 14px}
+  .tagline .tagid{opacity:.42}
+
+  /* open-key sheet */
+  .keysheet{position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:rgba(14,14,18,.97);backdrop-filter:blur(14px);
+    border-top:1px solid rgba(255,255,255,.09);
+    padding:18px var(--pad) calc(22px + env(safe-area-inset-bottom));
+    translate:0 100%;transition:translate .28s cubic-bezier(.22,1,.36,1)}
+  .keysheet.on{translate:0 0}
+  .keysheet .kh{display:flex;justify-content:space-between;align-items:baseline;
+    font:500 8.5px/1 var(--mono);letter-spacing:.16em;color:var(--ink3);
+    text-transform:uppercase;margin-bottom:14px}
+  .keysheet .kh b{color:var(--ink);font-size:11px;letter-spacing:.1em}
+  .kchips{display:flex;gap:8px;flex-wrap:wrap}
+  .kchip{flex:1;min-width:64px;appearance:none;border:0;cursor:pointer;
+    background:rgba(255,255,255,.07);color:var(--ink);border-radius:10px;
+    padding:13px 0;font:500 14px/1 var(--mono);letter-spacing:-.02em;
+    transition:background .15s,transform .1s}
+  .kchip:active{transform:scale(.97)}
+  .kchip small{display:block;font:500 7.5px/1 var(--mono);letter-spacing:.1em;
+    color:var(--ink3);margin-top:7px}
+  .kscrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;
+    pointer-events:none;transition:opacity .25s}
+  .kscrim.on{opacity:1;pointer-events:auto}
+
+  .tempoBtn{appearance:none;cursor:pointer;color:var(--ink2);
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(243,241,235,.16);border-radius:9px;
+    font:500 8.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:6px;padding:8px 13px;
+    justify-self:center;
+    transition:border-color .18s,color .18s,background .18s,transform .1s}
+  .tempoBtn svg{width:11px;height:11px;opacity:.75}
+  .tempoBtn:hover{border-color:rgba(243,241,235,.34);color:var(--ink)}
+  .tempoBtn:active{transform:scale(.97)}
+  .tempoBtn.on{border-color:rgba(109,227,168,.55);color:#6de3a8;
+    background:rgba(109,227,168,.08)}
+  .tempoBtn.on svg{opacity:1}
+
+  .tscrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;opacity:0;
+    pointer-events:none;transition:opacity .25s}
+  .tscrim.on{opacity:1;pointer-events:auto}
+  .tsheet{position:fixed;left:0;right:0;bottom:0;z-index:75;
+    background:rgba(12,12,16,.98);backdrop-filter:blur(16px);
+    border-top:1px solid rgba(255,255,255,.1);
+    padding:18px var(--pad) calc(24px + env(safe-area-inset-bottom));
+    translate:0 100%;transition:translate .3s cubic-bezier(.22,1,.36,1)}
+  .tsheet.on{translate:0 0}
+  .thead{display:flex;justify-content:space-between;align-items:baseline;
+    font:500 8.5px/1 var(--mono);letter-spacing:.16em;color:var(--ink3);text-transform:uppercase}
+  .thead .tx{appearance:none;border:0;background:none;color:var(--ink3);cursor:pointer;
+    font:500 8.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:4px 0}
+  .tread{display:flex;align-items:baseline;gap:9px;margin:18px 0 8px}
+  .tnum{font:600 54px/.85 var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+  .tnum.dim{color:rgba(243,241,235,.2)}
+  .tunit{font:500 10px/1 var(--mono);letter-spacing:.18em;color:var(--ink3)}
+  .tpct{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink3);
+    margin-left:auto;font-variant-numeric:tabular-nums;transition:color .2s}
+  .tpct.good{color:#6de3a8}
+  .tpct.mid{color:#e3a86d}
+  .tpct.low{color:rgba(243,241,235,.34)}
+  .tconf{height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+  .tconf i{display:block;height:100%;width:0%;background:#6de3a8;transition:width .25s,background .25s}
+  .tconf.scanning i{width:100%!important;background:linear-gradient(90deg,
+    rgba(243,241,235,0) 0%, rgba(243,241,235,.35) 45%, rgba(243,241,235,.5) 50%,
+    rgba(243,241,235,.35) 55%, rgba(243,241,235,0) 100%);
+    background-size:220% 100%;animation:scan 1.15s linear infinite}
+  @keyframes scan{from{background-position:120% 0}to{background-position:-120% 0}}
+  .tfrac{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+  .tfrac #tlocknote{font:500 8.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;
+    color:var(--ink3)}
+  .trbtns{display:flex;gap:6px}
+  .tfact{appearance:none;border:1px solid rgba(243,241,235,.16);background:none;cursor:pointer;
+    color:var(--ink2);border-radius:8px;padding:7px 11px;
+    font:500 9px/1 var(--mono);letter-spacing:.1em}
+  .tfact.on{border-color:rgba(109,227,168,.55);color:#6de3a8}
+  .tnum.locked{color:#6de3a8}
+  .tnum.prov{color:#e3a86d}
+  .talt{font:500 .42em/1 var(--mono);letter-spacing:-.02em;color:rgba(243,241,235,.42);
+    margin-left:.06em;font-variant-numeric:tabular-nums}
+  .tstate.locked{color:#6de3a8}
+  .tstate{margin-top:10px;font:500 8.5px/1.6 var(--mono);letter-spacing:.11em;
+    color:var(--ink3);text-transform:uppercase;min-height:26px}
+  .tacts{display:flex;gap:9px;margin-top:16px}
+  .tact{flex:1;min-height:46px;appearance:none;border:0;border-radius:12px;cursor:pointer;
+    font:500 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+    transition:background .15s,color .15s,transform .1s}
+  .tact:active{transform:scale(.985)}
+  .tact.primary{background:rgba(243,241,235,.94);color:#08080b}
+  .tact.primary.on{background:#6de3a8;color:#06120c}
+  .tact.ghost{background:rgba(255,255,255,.07);color:var(--ink2)}
+
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    translate:-50% 12px;opacity:0;background:rgba(243,241,235,.94);color:#08080b;
+    font:500 10px/1 var(--mono);letter-spacing:.09em;padding:9px 15px;border-radius:999px;
+    transition:opacity .2s,translate .2s;pointer-events:none;z-index:50;white-space:nowrap}
+  .toast.on{opacity:1;translate:-50% 0}
+
+</style>
+</head>
+<body>
+<div class="page" id="page" data-mode="full">
+
+  <div class="art" id="art">
+    <div class="layer" id="layerLqip"></div>
+    <div class="layer" id="layerFull"></div>
+    <div class="scrimtop"></div><div class="scrim"></div><div class="grain"></div>
+    <div class="headline">
+      <div class="artist" id="artist"></div>
+      <h1 class="title" id="title"></h1>
+    </div>
+  </div>
+
+  <div class="identity">
+    <div class="thumb" id="thumb"></div>
+    <div class="idtext">
+      <div class="artist" id="iArtist"></div>
+      <div class="title" id="iTitle"></div>
+      <div class="lb" id="iLabel"></div>
+    </div>
+  </div>
+
+  <div class="idmeta" id="sideRange"></div>
+
+  <div class="sides" id="sides" role="tablist" aria-label="Side"></div>
+  <div class="th"><span>TRK</span><span>CUT</span><span class="r">BPM</span><span class="r">OPEN KEY</span></div>
+  <div class="swipe" id="swipe" data-hint="1">
+    <div id="tracks"></div>
+    <span class="edge l"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2L4 6l4 4"/></svg></span>
+    <span class="edge r"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2l4 4-4 4"/></svg></span>
+  </div>
+  <div class="swipehint" id="swipehint"><span class="dot" id="hintDot"></span><span id="hintText">SWIPE FOR SIDE B</span></div>
+  <div class="links" id="links"></div>
+  <div class="foot"><span id="crate"></span>
+    <button class="tempoBtn" id="tempoBtn" aria-label="Measure tempo from microphone">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 7v-2M4.5 9V3M7 10V2M9.5 8V4"/></svg>
+      <span>tempo</span>
+    </button><span id="analysed"></span></div>
+  <div class="tagline"><span class="tagid" id="tagid"></span></div>
+</div>
+<div class="kscrim" id="kscrim"></div>
+<div class="keysheet" id="keysheet" role="dialog" aria-label="Harmonic matches">
+  <div class="kh"><span>open key <b id="kNow">2m</b></span><span>tap to copy</span></div>
+  <div class="kchips" id="kchips"></div>
+</div>
+<div class="tscrim" id="tscrim"></div>
+<div class="tsheet" id="tsheet" role="dialog" aria-label="Tempo from microphone">
+  <div class="thead"><span>tempo · microphone</span>
+    <button class="tx" id="tclose" aria-label="Close">close</button></div>
+  <div class="tread"><span class="tnum" id="tnum">—<span class="talt" id="talt"></span></span><span class="tunit">BPM</span><span class="tpct" id="tpct">—</span></div>
+  <div class="tconf"><i id="tconf"></i></div>
+  <div class="tstate" id="tstate">hold the phone toward the speaker, then listen</div>
+  <div class="tacts">
+    <button class="tact primary" id="tlisten">Listen</button>
+    <button class="tact ghost" id="ttap">Tap the beat</button>
+  </div>
+  <div class="tfrac"><span id="tlocknote"></span>
+    <span class="trbtns">
+      <button class="tfact" id="thalf" data-f="0.5">× ½</button>
+      <button class="tfact" id="tdouble" data-f="2">× 2</button>
+    </span>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="/tempo.js"></script>
+<script>
+const rec = {"id": "66766", "artist": "Shannon", "title": "Let The Music Play", "label": "Emergency Records", "cat": "EMDS 6540", "year": 1983, "format": "Vinyl · 12\", 33 ⅓ RPM, Stereo", "crate": "", "links": {"discogs": "https://www.discogs.com/release/66766", "bandcamp": "https://nightclubnights.bandcamp.com/album/let-the-music-play"}, "sides": {"A": [{"n": "A", "title": "Let The Music Play", "dur": "5:49", "bpm": 114.73, "key": 5, "mode": "A", "openkey": "5m", "bpm_source": "rekordbox", "key_source": "rekordbox"}], "B": [{"n": "B", "title": "Let The Music Play (Dub Version)", "dur": "6:10", "bpm": 114.7, "key": "1m", "bpm_source": "essentia", "key_source": "essentia", "bpm_conf": 3.426}]}, "art": "art/66766.jpg", "slug": "shannon-let-the-music-play"};
+const LQIP = "/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAABMAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIABMAFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDAAICAgICAgMCAgMFAwMDBQYFBQUFBggGBgYGBggKCAgICAgICgoKCgoKCgoMDAwMDAwODg4ODg8PDw8PDw8PDw//2wBDAQICAgQEBAcEBAcQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/3QAEAAL/2gAMAwEAAhEDEQA/APVnt72WDWpbKA293LtF7p64Ctwd00RIIYnIOO341jXVnZmysc3k8miKR5c4fL2s2c7XG3co7cGlk1/TY0t9Gn1YSWjESWN+jDzrdx0SYddtUf8AhIrYXF5eRT2yagi7LuDePs17H/fTnAfFfuUYy7f1t/XbZ3Wp/PTlF9f63/rvutdDzK4s7O7uJJjqkunrnCxiLz+APvbzt6nPGKh/sqx/6GKb/wABB/8AFVjvfRzOxT5QpK4I9Kb9oX+8K+iUWuv5f5Hzrmv6uf/Q8peaVCsiOQwIOfcVtv4j11U3i+l3Hvu9qwJfurUsv+qr+ga2trn8103y/DoUZ7mff97+VQ/aZ/79JP8A6yoafO+41Tj2P//Z";
+const ART_URL = "../../art/66766.jpg";
+
+/* deterministic fallback art — same ID, same sleeve, forever */
+function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function gradient(seed){
+  const h1=seed%360, h2=(h1+40+((seed>>7)%150))%360, h3=(h1+185+((seed>>13)%60))%360;
+  const x=15+((seed>>3)%45);
+  return `radial-gradient(105% 85% at ${x}% ${5+((seed>>11)%30)}%,hsl(${h1} 62% 46%) 0%,transparent 58%),`+
+    `radial-gradient(80% 70% at ${100-x+10}% ${25+(seed>>5)%35}%,hsl(${h2} 58% 40%) 0%,transparent 55%),`+
+    `radial-gradient(120% 110% at 50% 115%,hsl(${h3} 45% 22%) 42%,transparent 78%),`+
+    `linear-gradient(${(seed%70)+145}deg,hsl(${h1} 30% 12%),hsl(${h2} 34% 8%))`;
+}
+const fallback = gradient(fnv(rec.id));
+const lqipEl = document.getElementById("layerLqip");
+const fullEl = document.getElementById("layerFull");
+
+if (ART_URL) {
+  lqipEl.style.backgroundImage = `url("data:image/jpeg;base64,${LQIP}")`;
+  fullEl.style.backgroundImage = `url("${ART_URL}")`;
+} else {
+  lqipEl.style.background = fallback;
+  fullEl.style.background = fallback;
+}
+document.getElementById("thumb").style.backgroundImage =
+  ART_URL ? `url("${ART_URL}")` : fallback;
+
+document.getElementById("tagid").textContent = "NFC · " + rec.id;
+document.getElementById("artist").textContent = rec.artist;
+document.getElementById("title").innerHTML = rec.title;
+document.getElementById("iArtist").textContent = rec.artist;
+document.getElementById("iTitle").innerHTML = rec.title;
+document.getElementById("iLabel").textContent =
+  [rec.cat, rec.year, rec.label].filter(Boolean).join(" · ").toUpperCase();
+document.getElementById("crate").textContent = rec.crate || "";
+
+const sidesEl = document.getElementById("sides");
+const tracksEl = document.getElementById("tracks");
+const sideRangeEl = document.getElementById("sideRange");
+const order = Object.keys(rec.sides);
+
+order.forEach((side, i) => {
+  const b = document.createElement("button");
+  b.textContent = "SIDE " + side;
+  b.setAttribute("role", "tab");
+  b.setAttribute("aria-selected", i === 0);
+  b.onclick = () => render(side);
+  sidesEl.appendChild(b);
+});
+
+/* Open Key: d = major, m = minor — same numbers as Camelot */
+const openKey = (n, m) => n + (m === "B" ? "d" : "m");
+const fmt = b => Number.isInteger(b) ? b.toFixed(0) : b.toFixed(1);
+
+function render(side){
+  current = side;
+  [...sidesEl.children].forEach(b =>
+    b.setAttribute("aria-selected", b.textContent === "SIDE " + side));
+  const list = rec.sides[side] || [];
+  const bpms = list.map(t => t.bpm).filter(Boolean);
+  const done = list.filter(t => t.bpm).length;
+  const range = bpms.length
+    ? (new Set(bpms).size === 1 ? fmt(bpms[0]) + " BPM"
+       : fmt(Math.min(...bpms)) + "–" + fmt(Math.max(...bpms)) + " BPM")
+    : null;
+  sideRangeEl.textContent = range
+    ? `${list.length} CUTS · ${range}`
+    : `${list.length} CUTS · NOT ANALYSED`;
+  document.getElementById("analysed").textContent = `${done}/${list.length} ANALYSED`;
+
+  tracksEl.innerHTML = "";
+  list.forEach(t => {
+    const row = document.createElement("div");
+    row.className = "row";
+    if (t.bpm) row.dataset.copy = `${fmt(t.bpm)} BPM · ${openKey(t.key, t.mode)}`;
+    if (t.bpm) {
+      const major = t.mode === "B";
+      row.innerHTML = `
+        <span class="trk">${t.n}</span>
+        <span class="ttl">${t.title}</span>
+        <span class="bpm">${fmt(t.bpm)}</span>
+        <span class="ok" data-key="${openKey(t.key, t.mode)}" data-mode="${t.mode}"
+              style="--h:${(t.key-1)*30};--s:${major?78:52}%;--l:${major?64:56}%">
+          <i></i>${openKey(t.key, t.mode)}
+        </span>`;
+    } else {
+      row.innerHTML = `
+        <span class="trk">${t.n}</span>
+        <span class="ttl">${t.title}</span>
+        <span class="bpm empty">—</span>
+        <span class="ok empty">—</span>`;
+    }
+    tracksEl.appendChild(row);
+  });
+}
+let current = order[0];
+render(current);
+
+/* ---------------- swipe deck ---------------- */
+const swipeEl = document.getElementById("swipe");
+const toastEl = document.getElementById("toast");
+const hintEl = document.getElementById("swipehint");
+const hintText = document.getElementById("hintText");
+const hintDot = document.getElementById("hintDot");
+
+const idx = () => order.indexOf(current);
+const sideAt = d => order[Math.min(order.length - 1, Math.max(0, idx() + d))];
+
+function settle(){
+  swipeEl.classList.add("anim");
+  tracksEl.style.transform = "translateX(0)";
+}
+function goTo(side, dir){
+  if (!side || side === current){ settle(); return; }
+  render(side);
+  swipeEl.dataset.hint = "0";
+  if (navigator.vibrate) navigator.vibrate(8);
+  tracksEl.style.transform = `translateX(${dir > 0 ? 30 : -30}px)`;
+  requestAnimationFrame(() => {
+    swipeEl.classList.add("anim");
+    tracksEl.style.transform = "translateX(0)";
+  });
+  updateHint();
+  try { history.replaceState(null, "", "#" + side); } catch(_) {}
+}
+function updateHint(){
+  const next = order[idx() + 1];
+  hintText.textContent = next ? `SWIPE FOR SIDE ${next}` : `SIDE ${current} · LAST`;
+  hintDot.classList.toggle("on", !!next);
+  hintEl.classList.add("on");
+}
+
+let sx = 0, sy = 0, dx = 0, dragging = false, vertical = false;
+swipeEl.addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  dragging = true; vertical = false; sx = e.clientX; sy = e.clientY; dx = 0;
+  swipeEl.classList.remove("anim");
+  try { swipeEl.setPointerCapture(e.pointerId); } catch(_) {}
+});
+swipeEl.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  dx = e.clientX - sx;
+  const dy = e.clientY - sy;
+  if (!vertical && Math.abs(dy) > Math.abs(dx) + 7){ dragging = false; settle(); return; }
+  if (vertical) return;
+  const atEnd = (dx < 0 && idx() === order.length - 1) || (dx > 0 && idx() === 0);
+  tracksEl.style.transform = `translateX(${atEnd ? dx * 0.26 : dx}px)`;
+  if (Math.abs(dx) > 12) swipeEl.dataset.hint = "0";
+});
+function endDrag(){
+  if (!dragging) return;
+  dragging = false;
+  const threshold = Math.max(46, (swipeEl.clientWidth || 320) * 0.18);
+  if (Math.abs(dx) > threshold) goTo(sideAt(dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  else settle();
+  dx = 0;
+}
+swipeEl.addEventListener("pointerup", endDrag);
+swipeEl.addEventListener("pointercancel", () => { dragging = false; settle(); });
+
+/* tap a cut to copy its bpm + open key */
+function copy(text){
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(()=>{});
+  toastEl.textContent = text;
+  toastEl.classList.add("on");
+  clearTimeout(copy._t);
+  copy._t = setTimeout(() => toastEl.classList.remove("on"), 1400);
+  if (navigator.vibrate) navigator.vibrate(6);
+}
+swipeEl.addEventListener("click", e => {
+  if (Math.abs(dx) > 8) return;
+  const row = e.target.closest(".row");
+  if (!row || !row.dataset.copy) return;
+  copy(row.dataset.copy);
+});
+
+/* ---- open key: harmonic neighbours ---- */
+const kscrim = document.getElementById("kscrim");
+const ksheet = document.getElementById("keysheet");
+const kchips = document.getElementById("kchips");
+const kNow = document.getElementById("kNow");
+
+function neighbours(ok){
+  const n = parseInt(ok, 10), m = ok.slice(-1);
+  const wrap = v => ((v - 1 + 12) % 12) + 1;
+  return [
+    [ok, "same"],
+    [wrap(n - 1) + m, "−1"],
+    [wrap(n + 1) + m, "+1"],
+    [n + (m === "m" ? "d" : "m"), "relative"],
+  ];
+}
+function openKeys(ok){
+  kNow.textContent = ok;
+  kchips.innerHTML = neighbours(ok).map(([k, why]) =>
+    `<button class="kchip" data-k="${k}">${k}<small>${why}</small></button>`).join("");
+  ksheet.classList.add("on"); kscrim.classList.add("on");
+}
+function closeKeys(){ ksheet.classList.remove("on"); kscrim.classList.remove("on"); }
+kscrim.addEventListener("click", closeKeys);
+kchips.addEventListener("click", e => {
+  const b = e.target.closest(".kchip"); if (!b) return;
+  copy(b.dataset.k); closeKeys();
+});
+swipeEl.addEventListener("click", e => {
+  const ok = e.target.closest(".ok[data-key]");
+  if (!ok || Math.abs(dx) > 8) return;
+  e.stopPropagation();
+  openKeys(ok.dataset.key);
+}, true);
+addEventListener("keydown", e => { if (e.key === "Escape") closeKeys(); });
+
+/* keyboard + first-visit hint */
+addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") goTo(sideAt(1), 1);
+  if (e.key === "ArrowLeft") goTo(sideAt(-1), -1);
+});
+updateHint();
+swipeEl.addEventListener("pointerdown", () => {
+  try { localStorage.setItem("vinyl-swiped", "1"); } catch(_) {}
+}, { once: true });
+setTimeout(() => {
+  let seen = false;
+  try { seen = !!localStorage.getItem("vinyl-swiped"); } catch(_) {}
+  if (!seen && order.length > 1) hintEl.classList.add("on");
+}, 800);
+/* deep link: #B opens that side */
+const hash = (location.hash || "").replace("#", "").toUpperCase();
+if (hash && rec.sides[hash]) render(hash);
+
+/* ---------------- tempo from microphone ---------------- */
+const tempoBtn = document.getElementById("tempoBtn");
+const tsheet = document.getElementById("tsheet");
+const tscrim = document.getElementById("tscrim");
+const tnum = document.getElementById("tnum");
+const tconf = document.getElementById("tconf");
+const tstate = document.getElementById("tstate");
+const tlisten = document.getElementById("tlisten");
+const ttap = document.getElementById("ttap");
+const halfBtn = document.getElementById("thalf");
+const dblBtn = document.getElementById("tdouble");
+const tlocknote = document.getElementById("tlocknote");
+const tpct = document.getElementById("tpct");
+const talt = document.getElementById("talt");
+
+let pending = true;
+function tempoPaint(kind, bpm, conf, extra){
+  const isLocked = kind === "locked";
+  const isProv = kind === "provisional";
+  const isTap = kind === "tap";
+  const settled = isLocked || isTap;
+
+  tnum.classList.toggle("locked", isLocked);
+  tstate.classList.toggle("locked", isLocked);
+
+  /* Digits are a promise. Until the reading has settled, show nothing rather
+     than a number that is about to change — a shimmer says "working" without
+     saying "126", which is the only thing that stops it looking confused. */
+  if ((settled || isProv) && bpm != null && isFinite(bpm)){
+    const alt = (extra && typeof extra === "object") ? extra.alt : null;
+    tnum.firstChild.nodeValue = (Math.round(bpm * 10) / 10).toFixed(1);
+    talt.textContent = alt ? "/" + alt.toFixed(1) : "";
+    tnum.classList.remove("dim");
+    tnum.classList.toggle("prov", isProv);
+  } else {
+    tnum.firstChild.nodeValue = "—";
+    talt.textContent = "";
+    tnum.classList.add("dim");
+  }
+
+  tconf.classList.toggle("scanning", !settled && kind !== "stopped" && kind !== "error");
+  if (settled){
+    tconf.style.width = Math.round(Math.min(1, conf) * 100) + "%";
+    tconf.style.background = "#6de3a8";
+  } else {
+    tconf.style.width = "0%";
+    tconf.style.background = "";
+  }
+
+  /* the percentage is part of the promise, so it only appears with a number */
+  if ((settled || isProv) && typeof conf === "number" && isFinite(conf)){
+    const pct = Math.round(conf * 100);
+    tpct.textContent = pct + "%";
+    tpct.className = "tpct " + (isProv ? "mid" : pct >= 80 ? "good" : pct >= 55 ? "mid" : "low");
+  } else {
+    tpct.textContent = "—"; tpct.className = "tpct";
+  }
+
+  if (kind === "listening") tstate.textContent = "listening… hold still";
+  else if (kind === "provisional") tstate.textContent = "two candidates · best guess";
+  else if (kind === "settling") tstate.textContent = "finding the beat…";
+  else if (kind === "locked") tstate.textContent = "locked";
+  else if (kind === "unlocked") tstate.textContent = "confidence fell · re-listening";
+  else if (kind === "weak") tstate.textContent = "weak signal · keep it playing";
+  else if (kind === "tap") tstate.textContent = (extra === 1 || extra === undefined) ? "tap again" : "tap";
+  else if (kind === "stopped") tstate.textContent = "stopped";
+  else if (kind === "error") tstate.textContent = extra || "microphone blocked";
+
+  const f = (typeof mic !== "undefined" && mic) ? mic.factor : 1;
+  halfBtn.classList.toggle("on", f === 0.5);
+  dblBtn.classList.toggle("on", f === 2);
+  const margin = (extra && typeof extra === "object") ? extra.margin : undefined;
+  tlocknote.textContent = f === 2 ? "double time"
+    : f === 0.5 ? "half time"
+    : (isLocked && margin !== undefined && margin < 0.25 ? "half/double unclear" : "");
+}
+const mic = Tempo.mountMic({ onState: tempoPaint });
+const tap = Tempo.mountTap({ onState: tempoPaint });
+
+function openTempo(){
+  tsheet.classList.add("on"); tscrim.classList.add("on"); tempoBtn.classList.add("on");
+  tnum.firstChild.nodeValue = "—"; talt.textContent = ""; tnum.classList.add("dim");
+  tconf.style.width = "0%"; tap.reset();
+  tstate.textContent = "hold the phone toward the speaker, then listen";
+  tlocknote.textContent = "";
+  mic.setFactor(1);
+  halfBtn.classList.remove("on"); dblBtn.classList.remove("on");
+  tnum.classList.remove("locked"); tstate.classList.remove("locked");
+  tpct.textContent = "—"; tpct.className = "tpct";
+}
+function closeTempo(){
+  tsheet.classList.remove("on"); tscrim.classList.remove("on"); tempoBtn.classList.remove("on");
+  if (mic.listening) mic.stop();
+  tlisten.textContent = "Listen"; tlisten.classList.remove("on");
+}
+tempoBtn.addEventListener("click", openTempo);
+tclose.addEventListener("click", closeTempo);
+tscrim.addEventListener("click", closeTempo);
+tlisten.addEventListener("click", async () => {
+  if (mic.listening){ mic.stop(); tlisten.textContent = "Listen"; tlisten.classList.remove("on"); return; }
+  tstate.textContent = "requesting microphone…";
+  try {
+    await mic.start();
+    tlisten.textContent = "Stop"; tlisten.classList.add("on");
+  } catch (err) {
+    const why = err && err.name === "ReferenceError" ? ("ref: " + err.message).slice(0, 60)
+              : err && err.name === "NotAllowedError" ? "blocked · allow microphone in settings"
+               : err && err.name === "NotFoundError"  ? "no microphone found"
+               : (err && err.name ? err.name : "microphone blocked");
+    tempoPaint("error", null, 0, why);
+  }
+});
+ttap.addEventListener("click", () => tap.tap());
+halfBtn.addEventListener("click", () => mic.setFactor(mic.factor === 0.5 ? 1 : 0.5));
+dblBtn.addEventListener("click", () => mic.setFactor(mic.factor === 2 ? 1 : 2));
+addEventListener("keydown", e => { if (e.key === "Escape") closeTempo(); });
+
+/* outbound links */
+const ARROW = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9L9 3M9 3H4.2M9 3V7.8"/></svg>';
+const linksEl = document.getElementById("links");
+let any = false;
+for (const [name, url] of Object.entries(rec.links || {})) {
+  if (!url) continue;
+  any = true;
+  const a = document.createElement("a");
+  a.className = "btn";
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.innerHTML = name.toUpperCase() + ARROW;
+  linksEl.appendChild(a);
+}
+if (!any) linksEl.style.display = "none";
+</script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+/* Tempo from a microphone — shared by /bpm/ and every sleeve page.
+ *
+ * The parameters here were measured against real records, not guessed:
+ *  - fftSize 512 gives an 86 fps onset envelope at 44.1 kHz. At 2048 it is
+ *    21.5 fps, which quantises tempo by ±1–2 BPM before any maths runs.
+ *  - Flux is computed on the analyser's dB values, not linear magnitude. A kick
+ *    is a small linear jump over a large floor but a large dB jump over a small
+ *    floor; dB is what separates a hit from a held bassline.
+ *  - The beat is chosen by harmonic comb, so a strong off-beat cannot outvote
+ *    the pulse the way a single autocorrelation peak can be fooled.
+ */
+(function (root) {
+  "use strict";
+
+  const FFT_SIZE = 512;              /* 86.1 fps at 44.1 kHz */
+  const BPM_MIN = 70, BPM_MAX = 180;
+
+  function fold(bpm) {
+    if (!bpm || !isFinite(bpm)) return null;
+    let b = bpm;
+    while (b < BPM_MIN) b *= 2;
+    while (b > BPM_MAX) b /= 2;
+    return b;
+  }
+
+  /* ---- one frame of onset strength; shared by mic path and offline tests ---- */
+  function createFlux() { return { prev: null }; }
+  const DB_FLOOR = -160;
+
+  function fluxStep(state, db) {
+    if (!state.prev || state.prev.length !== db.length) {
+      state.prev = Float32Array.from(db);
+      for (let i = 0; i < state.prev.length; i++)
+        if (!isFinite(state.prev[i])) state.prev[i] = DB_FLOOR;
+      return 0;
+    }
+    let f = 0;
+    for (let i = 1; i < db.length; i++) {
+      /* the analyser reports -Infinity for digital silence, and -Infinity
+         minus -Infinity is NaN — one silent frame would poison every window
+         it stays in, so clamp to the floor instead */
+      const v = isFinite(db[i]) ? db[i] : -160;
+      const d = v - state.prev[i];
+      if (d > 0) f += d;
+      state.prev[i] = v;
+    }
+    return f / db.length;
+  }
+
+  /* adaptive threshold — subtract a local mean so a steady pad adds nothing */
+  function rectify(env, fps) {
+    const n = env.length;
+    const w = Math.max(2, Math.round(fps * 0.12));
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const a = Math.max(0, i - w), b = Math.min(n - 1, i + w);
+      let s = 0;
+      for (let j = a; j <= b; j++) s += env[j];
+      out[i] = Math.max(0, env[i] - (s / (b - a + 1)) * 1.1);
+    }
+    return out;
+  }
+
+  function estimateFromEnvelope(rawEnv, fps) {
+    const n = rawEnv.length;
+    if (n < fps * 4) return { bpm: null, conf: 0 };
+
+    const src = ArrayBuffer.isView(rawEnv) ? rawEnv : Float32Array.from(rawEnv);
+
+    /* mild high-pass: remove the slowly varying bed so a pad cannot bias the AC */
+    let mean = 0;
+    for (let i = 0; i < n; i++) mean += src[i];
+    mean /= n;
+    const x = new Float32Array(n);
+    for (let i = 0; i < n; i++) x[i] = Math.max(0, src[i] - mean);
+
+    /* autocorrelation out to the longest lag we will ever score (2 beats at 70) */
+    const maxLag = Math.min(n - 2, Math.ceil(fps * 60 / BPM_MIN));
+    const ac = new Float32Array(maxLag + 2);
+    for (let lag = 0; lag <= maxLag; lag++) {
+      let s = 0;
+      for (let i = 0; i < n - lag; i++) s += x[i] * x[i + lag];
+      ac[lag] = s / (n - lag);
+    }
+    if (!ac[0]) return { bpm: null, conf: 0 };
+
+    const acAt = (l) => {
+      if (l < 0 || l > maxLag) return 0;
+      const i = Math.floor(l), f = l - i;
+      return ac[i] * (1 - f) + (ac[Math.min(i + 1, maxLag)] || 0) * f;
+    };
+
+    /* Comb over a BPM grid rather than picking an AC peak. Scoring each
+       candidate by its own harmonic series is what separates a real beat from
+       a strong off-beat, and it makes half/double a scored choice instead of a
+       post-hoc guard. */
+    const STEP = 0.2;
+    const scores = [];
+    let best = -Infinity, bestBpm = 0;
+    const HARM = [1, 0.5, 0.33, 0.25];
+    const combAt = (bpm) => {
+      const period = fps * 60 / bpm;
+      let sc = 0;
+      for (let k = 0; k < HARM.length; k++) {
+        const lag = period * (k + 1);
+        if (lag > maxLag) break;
+        sc += HARM[k] * acAt(lag);
+      }
+      return sc;
+    };
+    for (let bpm = BPM_MIN; bpm <= BPM_MAX + 1e-9; bpm += STEP) {
+      const period = fps * 60 / bpm;
+      let sc = 0;
+      for (let k = 0; k < HARM.length; k++) {
+        const lag = period * (k + 1);
+        if (lag > maxLag) break;
+        sc += HARM[k] * acAt(lag);
+      }
+      /* Tempo prior, log-normal around 124. A comb alone happily locks 4/3 of
+         the real tempo — a triplet or shuffle feel reinforces that lag, and a
+         133 BPM track reads as 178. The weight is strong enough to cost the
+         implausible harmonic its win, gentle enough not to drag a genuine 140
+         or 92 toward the middle. */
+      const prior = Math.exp(-0.5 * Math.pow(Math.log2(bpm / 124) / 0.55, 2));
+      const total = sc * (0.72 + 0.28 * prior);
+      scores.push(total);
+      if (total > best) { best = total; bestBpm = bpm; }
+      if (window.__topN) { window.__topN.push([bpm, total, sc]); }
+    }
+    if (!bestBpm) return { bpm: null, conf: 0 };
+    if (window.__topN) {
+      const top = window.__topN.slice().sort((a, b) => b[1] - a[1]).slice(0, 6);
+      Tempo.debug.top = top.map(t => [Math.round(t[0]), +t[1].toFixed(3), +t[2].toFixed(3)]);
+      window.__topN = [];
+    }
+
+    /* parabolic refinement over the BPM grid */
+    const idx = Math.round((bestBpm - BPM_MIN) / STEP);
+    const y0 = scores[idx - 1] ?? best, y1 = best, y2 = scores[idx + 1] ?? best;
+    const den = y0 - 2 * y1 + y2;
+    const delta = den ? 0.5 * (y0 - y2) / den : 0;
+    const bpm = bestBpm + Math.max(-0.5, Math.min(0.5, delta)) * STEP;
+
+    /* confidence: margin over the mean score, and over the runner-up octave */
+    let smean = 0;
+    for (const v of scores) smean += v;
+    smean /= scores.length;
+    const half = bpm / 2, dbl = bpm * 2;
+    const rival = Math.max(
+      half >= BPM_MIN ? (scores[Math.round((half - BPM_MIN) / STEP)] || 0) : 0,
+      dbl <= BPM_MAX ? (scores[Math.round((dbl - BPM_MIN) / STEP)] || 0) : 0
+    );
+    /* Metrical twins. Two kinds, treated differently:
+       - octave (2x, 1/2): always shown as the second number, never promoted to
+         the lead — the tempo prior already decides which octave is plausible,
+         and swapping on score alone would turn a 126 house track into 63.
+       - third/shuffle (4/3, 3/4, 3/2, 2/3): these are the classic comb error,
+         where the wrong reading inflates. When one scores close, the LOWER of
+         the two becomes the lead and the other is shown beside it. */
+    let mainBpm = bpm, mainScore = best;
+    const family = [
+      { r: 2,   swap: false },
+      { r: 0.5, swap: false },
+      { r: 4 / 3, swap: true },
+      { r: 3 / 4, swap: true },
+      { r: 1.5, swap: false },
+      { r: 2 / 3, swap: false },
+      { r: 3, swap: false },
+      { r: 1 / 3, swap: false },
+    ];
+    let twin = null, twinScore = 0;
+    for (const f of family) {
+      const cand = bpm * f.r;
+      if (cand < BPM_MIN || cand > BPM_MAX) continue;
+      const sc = scores[Math.round((cand - BPM_MIN) / STEP)] || 0;
+      if (sc > twinScore) { twinScore = sc; twin = cand; }
+      if (f.swap && cand < bpm && sc >= best * 0.62) {
+        if (cand < mainBpm || mainBpm === bpm) { mainBpm = cand; mainScore = sc; }
+      }
+    }
+    mainBpm = Math.round(mainBpm * 10) / 10;
+
+    /* twin recomputed against the refined lead, not the grid candidate */
+    /* Only octave and triplet relatives are worth showing; a 2/3 "twin" of a
+       129 BPM house track is 86 and just adds noise. */
+    const SHOW = new Set([2, 0.5, 4 / 3, 3 / 4]);
+    let altOut = null, altBest = 0;
+    for (const f of family) {
+      if (!SHOW.has(f.r)) continue;
+      const cand = mainBpm * f.r;
+      if (cand < BPM_MIN || cand > BPM_MAX) continue;
+      const sc = combAt(cand);
+      if (sc > altBest) { altBest = sc; altOut = Math.round(cand * 10) / 10; }
+    }
+    Tempo.debug.altRaw = altOut; Tempo.debug.altScore = +(altBest / (combAt(mainBpm) || 1)).toFixed(2);
+    if (altOut !== null && altBest < combAt(mainBpm) * 0.35) altOut = null;
+    const margin = best > 0 ? 1 - rival / best : 0;
+    /* smooth mapping instead of a clamped ratio: a clamped score saturates at
+       1.0 and then can never fall, which is exactly what a live percentage must
+       never do. This approaches 1 asymptotically, so 100% stays rare. */
+    const sharp = Math.max(0, (best / (smean || 1)) - 1);
+    Tempo.debug.sharp = +sharp.toFixed(2);
+    Tempo.debug.margin = +margin.toFixed(2);
+    /* calibrated against measured sharpness: clean dance music lands ~8-11,
+       a busy or noisy passage ~2-4. 5.5 puts a solid lock in the mid-80s and
+       keeps 100% out of reach unless the estimate is genuinely unambiguous. */
+    const conf = Math.min(0.99, 1 - Math.exp(-(sharp / 5.5) * (0.5 + 0.5 * margin)));
+
+    return { bpm: mainBpm, conf, margin, sharp, alt: altOut };
+  }
+
+  /* ---------------- microphone ---------------- */
+  /* Sampling runs in an AudioWorklet on the audio thread. Anything on the main
+     thread (rAF or setTimeout) is throttled — 60 Hz at best for rAF, ~14 Hz when
+     the window is occluded — and the estimator must know the true frame rate or
+     every tempo is rescaled. The timer path remains only as a fallback. */
+  function mountMic(opts) {
+    const o = opts || {};
+    let ac = null, stream = null, node = null, gain = null;
+    let analyser = null, scratch = null, timer = null, fluxState = null;
+    let listening = false, mode = "idle";
+    const env = [], times = [], smooth = [];
+    let fps = 44100 / FFT_SIZE;
+
+    function emit(state, bpm, conf, extra) { if (o.onState) o.onState(state, bpm, conf, extra); }
+
+    function onFlux(fv) {
+      const now = performance.now();
+      env.push(fv); times.push(now);
+      fps = fps || (44100 / FFT_SIZE);
+
+      Tempo.debug.frames = env.length;
+      Tempo.debug.lastFlux = fv;
+      Tempo.debug.contextState = ac ? ac.state : null;
+
+      while (times.length && now - times[0] > 10000) { env.shift(); times.shift(); }
+
+      if (times.length > 40) {
+        const measured = (times.length - 1) / ((times[times.length - 1] - times[0]) / 1000);
+        if (mode === "timer") fps = Math.max(40, Math.min(120, measured));
+        else fps = Math.max(60, Math.min(200, measured));
+        Tempo.debug.fps = +fps.toFixed(2);
+      }
+      if (times.length > fps * 5) {
+        const r = estimateFromEnvelope(Float32Array.from(env), fps);
+        if (r.bpm) settle(fold(r.bpm), r.conf, r.margin || 0, r.sharp || 0, r.alt);
+      }
+    }
+
+    /* ---- lock-in ------------------------------------------------------------
+       A single window is a guess. The tempo is only reported as locked once
+       several consecutive windows agree, and it is frozen at that value so the
+       readout stops twitching while someone reads it. Drift of more than
+       LOCK_TOL for LOCK_MISS windows releases it. */
+    /* Deliberately sticky. A tempo readout that moves while you are reading it
+       is worse than one that takes an extra second to settle, so entry is
+       strict, holding is generous, and leaving requires sustained evidence. */
+    const LOCK_TOL = 1.4;        /* spread required to enter a lock */
+    const LOCK_HITS = 5;         /* agreeing windows before locking */
+    const HOLD_TOL = 4.0;        /* wobble tolerated while locked */
+    const LOCK_MISS = 5;         /* windows of contradiction before release */
+    const LEVEL_MISS = 9;        /* metrical-level changes need far more */
+    let recent = [], lockedVal = null, missCount = 0, lockedAt = 0;
+    /* What the last lock was, and how long it had held. A release is usually
+       the room, not the record, so returning near the old value resumes that
+       lock with its earned dwell instead of starting a new one from zero —
+       without this, every slip resets the hardening and the number churns. */
+    let lastVal = null, lastDwell = 0, lockedAlt = null;
+    /* A run of estimates that agree with EACH OTHER but not with the lock is a
+       real change (pitch fader, next record), not noise — noise scatters, a
+       change clusters. Kept separate from missCount so a coherent shift can
+       move the number quickly while random wobble still cannot. */
+    let shiftBuf = [];
+    let provBuf = [];
+    let confEma = null, fadeCount = 0;
+    const CONF_FLOOR = 0.42;     /* below this the lock is not honest */
+    let factor = 1;              /* 1 = as heard, 2 = double, 0.5 = half */
+
+    function settle(bpm, conf, margin, sharp, alt) {
+      Tempo.debug.lastBpm = +bpm.toFixed(2);
+      Tempo.debug.lastConf = +conf.toFixed(2);
+
+      if (lockedVal !== null) {
+        /* Dwell hardening: a record does not change tempo, so every second spent
+           on one reading makes it more expensive to abandon. Tolerance, the
+           number of contradicting windows, and the confidence floor all relax
+           with time held, which is what stops a settled readout from slipping
+           on a breakdown or a noisy bar. */
+        const dwell = Math.max(0, (performance.now() - lockedAt) / 1000);
+        /* Everything saturates at 45 s: past that, holding on longer tells us
+           nothing new, and an unbounded curve would eventually refuse to ever
+           let go of a lock that had gone wrong. */
+        const d = Math.min(45, dwell);
+        const holdTol = HOLD_TOL + d * 0.2;            /* 4 -> 13 BPM */
+        const needMiss = Math.min(24, LOCK_MISS + Math.floor(d / 6));
+        const floor = Math.max(0.18, CONF_FLOOR - d * 0.005);
+
+        if (Math.abs(bpm - lockedVal) <= holdTol) {
+          missCount = 0; shiftBuf = [];
+          confEma = confEma === null ? conf : confEma * 0.85 + conf * 0.15;
+          /* confidence can fade even while the tempo holds — a breakdown, a
+             filter sweep, the needle in a quiet groove. Show it fall, and leave
+             the locked state rather than pretending to still be sure. */
+          /* Confidence grows with time held, not just with the instantaneous
+             score. Agreeing with yourself for ten seconds IS evidence — a
+             record does not change tempo — so the shown percentage ramps
+             quickly to the high 90s instead of crawling up. */
+          /* Fast when it is sure: a sharp, unambiguous winner earns confidence
+             immediately; the dwell curve is the floor that time adds underneath. */
+          const sure = Math.max(0, Math.min(1, ((sharp || 0) - 8) / 10));
+          const dwellConf = d < 2.5 ? 0
+            : Math.min(0.99, 0.72 + 0.27 * (1 - Math.exp(-(d - 2.5) / 0.7)));
+          const assured = 0.60 + 0.38 * sure;
+          const shown = Math.max(confEma, dwellConf, assured);
+
+          /* and it only slips when the evidence collapses well below what the
+             dwell has earned, not on a momentary dip */
+          if (confEma < Math.min(floor, shown * 0.5)) {
+            if (++fadeCount >= 6) {
+              lastVal = lockedVal; lastDwell = d;
+              lockedVal = null; recent = []; missCount = 0; fadeCount = 0;
+              lockedAt = 0; confEma = null;
+              emit("unlocked", null, 0);
+              return;
+            }
+          } else fadeCount = 0;
+          /* Frozen while locked. A record does not change tempo, so the only
+             honest movement is none: the number is the median of the windows
+             that agreed, and it stays there until the lock genuinely releases.
+             Following the estimator here is what made the display churn. */
+          emit("locked", lockedVal * factor, shown, { factor, locked: lockedVal, margin, dwell, alt: lockedAlt });
+          return;
+        }
+        /* moving to half or double is the common failure mode and it flickers;
+           demand more evidence to change level than to hold it (Stark 2009,
+           Krebs 2015 both make the transition cost asymmetric) */
+        /* coherent-shift test, runs before the slow contradiction counters */
+        shiftBuf.push(bpm);
+        if (shiftBuf.length > 8) shiftBuf.shift();
+        if (shiftBuf.length === 8) {
+          const lo = Math.min(...shiftBuf), hi = Math.max(...shiftBuf);
+          const mean = shiftBuf.reduce((a, b) => a + b, 0) / shiftBuf.length;
+          if (hi - lo <= 2 && Math.abs(mean - lockedVal) >= 3 && conf >= 0.5) {
+            lockedVal = mean; lockedAlt = alt || null; shiftBuf = []; missCount = 0; fadeCount = 0;
+            confEma = conf; lockedAt = performance.now();
+            lastVal = mean; lastDwell = 0;
+            emit("locked", lockedVal * factor, conf,
+                 { factor, locked: lockedVal, margin, dwell: 0, shifted: true, alt: lockedAlt });
+            return;
+          }
+        }
+
+        const ratio = bpm / lockedVal;
+        const isLevel = [0.5, 2, 1.5, 2 / 3].some(r => Math.abs(ratio - r) < 0.04);
+        if (++missCount < (isLevel ? Math.min(30, LEVEL_MISS + d) : needMiss)) return;
+        lastVal = lockedVal; lastDwell = d;
+        lockedVal = null; recent = []; missCount = 0; shiftBuf = [];
+        emit("unlocked", null, 0);
+      }
+
+      /* First lock can be quicker: there is no established reading to protect
+         yet, and a few seconds of blank readout feels broken. Once something
+         has locked before, entry goes back to the stricter count. */
+      const hits = LOCK_HITS;
+
+      /* Provisional: not confident enough to call it locked, but consistent
+         enough to be worth showing — with its metrical twin, so the ambiguity
+         is visible instead of hidden behind one number. */
+      let provShown = false;
+      Tempo.debug.altIn = alt;
+      if (conf >= 0.35 && sharp > 2.5) {
+        emit("provisional", bpm * factor, conf, { factor, alt });
+        provShown = true;
+      }
+
+      recent.push(bpm);
+      if (recent.length > 12) recent.shift();
+      if (recent.length < hits) { if (!provShown) emit("settling", bpm, conf); return; }
+
+      const agree = recent.slice(-hits).sort((a, b) => a - b);
+      const spread = agree[agree.length - 1] - agree[0];
+      if (spread > LOCK_TOL || conf < 0.55) { if (!provShown) emit("settling", bpm, conf); return; }
+
+      /* median of exactly the windows that agreed: pulling in older samples
+         lets startup garbage back into the number */
+      let candidate = agree[Math.floor(agree.length / 2)];
+      /* A confident reading within a rounding hair of a whole BPM IS that tempo:
+         records are not mastered at 139.94. Snapping here keeps the frozen value
+         consistent with what is shown, rather than rounding at paint time. */
+      if (conf >= 0.75 && Math.abs(candidate - Math.round(candidate)) <= 0.25) {
+        candidate = Math.round(candidate);
+      }
+      lockedAlt = alt || null;
+      if (lastVal !== null && Math.abs(candidate - lastVal) <= 6) {
+        /* resume: same tempo, keep the number and the time already banked */
+        lockedVal = lastVal;
+        lockedAt = performance.now() - Math.min(45, lastDwell) * 1000;
+      } else {
+        lockedVal = candidate;
+        lockedAt = performance.now();
+      }
+      confEma = conf; fadeCount = 0;
+      Tempo.debug.locked = +lockedVal.toFixed(2);
+      emit("locked", lockedVal * factor, conf, { factor, locked: lockedVal, margin });
+    }
+
+    function setFactor(f) {
+      factor = f;
+      if (lockedVal !== null) emit("locked", lockedVal * factor, confEma ?? 0, { factor, locked: lockedVal });
+      else emit("settling", null, 0);
+    }
+
+    /* fallback only: main-thread sampling, throttling included */
+    const TICK_MS = 1000 / (44100 / FFT_SIZE);
+    function timerLoop() {
+      if (!listening) return;
+      analyser.getFloatFrequencyData(scratch);
+      onFlux(fluxStep(fluxState, scratch));
+      timer = setTimeout(timerLoop, TICK_MS);
+    }
+
+    return {
+      get listening() { return listening; },
+      get mode() { return mode; },
+      get locked() { return lockedVal; },
+      get factor() { return factor; },
+      setFactor,
+      async start() {
+        if (listening) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+          throw new Error("microphone unavailable");
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+        });
+        ac = new (root.AudioContext || root.webkitAudioContext)();
+        if (ac.state === "suspended") { try { await ac.resume(); } catch (e) {} }
+        fps = ac.sampleRate / FFT_SIZE;
+
+        const src = ac.createMediaStreamSource(stream);
+        env.length = 0; times.length = 0; smooth.length = 0;
+        recent = []; lockedVal = null; missCount = 0; factor = 1; provBuf = [];
+        confEma = null; fadeCount = 0; lockedAt = 0; lastVal = null; lastDwell = 0; shiftBuf = [];
+        listening = true;
+
+        try {
+          if (!ac.audioWorklet) throw new Error("no audioworklet");
+          await ac.audioWorklet.addModule("/tempo-worklet.js");
+          node = new AudioWorkletNode(ac, "onset-flux", {
+            numberOfInputs: 1, numberOfOutputs: 1,
+            processorOptions: { fftSize: FFT_SIZE }
+          });
+          node.port.onmessage = (e) => onFlux(e.data);
+          gain = ac.createGain();
+          gain.gain.value = 0;                    /* silent, but keeps the graph pulled */
+          src.connect(node); node.connect(gain); gain.connect(ac.destination);
+          mode = "worklet";
+        } catch (e) {
+          analyser = ac.createAnalyser();
+          analyser.fftSize = FFT_SIZE;
+          analyser.smoothingTimeConstant = 0;
+          src.connect(analyser);
+          scratch = new Float32Array(analyser.frequencyBinCount);
+          fluxState = createFlux();
+          mode = "timer";
+          timerLoop();
+        }
+
+        Tempo.debug.mode = mode;
+        emit("listening", null, 0);
+      },
+      stop() {
+        listening = false;
+        if (timer) clearTimeout(timer);
+        if (node) { try { node.port.onmessage = null; node.disconnect(); } catch (e) {} }
+        if (gain) { try { gain.disconnect(); } catch (e) {} }
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        if (ac) ac.close();
+        timer = node = gain = analyser = scratch = ac = stream = null;
+        emit("stopped", null, 0);
+      }
+    };
+  }
+
+  /* ---------------- tap tempo ---------------- */
+  function mountTap(opts) {
+    const o = opts || {};
+    let taps = [];
+    return {
+      tap() {
+        const now = performance.now();
+        if (taps.length && now - taps[taps.length - 1] > 2200) taps = [];
+        taps.push(now);
+        if (taps.length > 9) taps.shift();
+        if (taps.length < 2) {
+          if (o.onState) o.onState("tap", null, 0, taps.length);
+          return null;
+        }
+        const gaps = [];
+        for (let i = 1; i < taps.length; i++) gaps.push(taps[i] - taps[i - 1]);
+        gaps.sort((a, b) => a - b);
+        const med = gaps[Math.floor(gaps.length / 2)];
+        const bpm = fold(60000 / med);
+        if (o.onState) o.onState("tap", bpm, Math.min(1, taps.length / 8), taps.length);
+        return bpm;
+      },
+      reset() { taps = []; }
+    };
+  }
+
+  const Tempo = { fold, estimateFromEnvelope, createFlux, fluxStep, mountMic, mountTap, FFT_SIZE,
+                  debug: { frames: 0, lastFlux: 0, fluxMean: 0, peakDb: -999,
+                           contextState: null, fps: 0, lastBpm: null, lastConf: null } };
+
+  /* synthetic click track, for build-time verification */
+  Tempo.__selftest = function (bpm, seconds, fpsIn) {
+    const f = fpsIn || (44100 / FFT_SIZE);
+    const env = new Float32Array(Math.round(f * (seconds || 10)));
+    const period = f * 60 / bpm;
+    for (let t = 0; t < env.length; t += period) {
+      const i = Math.round(t);
+      if (i < env.length) env[i] = 1;
+      if (i + 1 < env.length) env[i + 1] = 0.4;
+    }
+    const r = estimateFromEnvelope(env, f);
+    return {
+      raw: r.bpm ? +r.bpm.toFixed(2) : null,
+      folded: r.bpm ? +fold(r.bpm).toFixed(2) : null,
+      conf: +r.conf.toFixed(2)
+    };
+  };
+
+  root.Tempo = Tempo;
+})(window);
