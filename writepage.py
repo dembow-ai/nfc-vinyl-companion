@@ -236,14 +236,29 @@ function helperWrite(t) {
 $('copy').onclick = () => {
   const t = tags[i]; if (!t) return;
   if (HAS_NFC) return writeTag(t);
-  if (IS_IOS) return helperWrite(t);
-  return copy(t.url);
+  return copyUrl(t);
 };
 
-$('copyghost').onclick = async () => {
-  const t = tags[i]; if (!t) return;
+async function copyUrl(t) {
   const ok = await copy(t.url);
-  setStatus(ok ? 'url copied' : 'copy failed', ok ? 'ok' : 'err');
+  if (ok) {
+    setStatus('url copied — nfc tools → write → add a record → url', 'ok');
+    return;
+  }
+  // clipboard blocked: select the url so a long-press copies it
+  try {
+    const r = document.createRange();
+    r.selectNodeContents($('url'));
+    const sel = window.getSelection();
+    sel.removeAllRanges(); sel.addRange(r);
+  } catch (e) {}
+  setStatus('copy blocked — url is selected, long-press it', 'err');
+}
+
+$('copyghost').onclick = () => {
+  const t = tags[i]; if (!t) return;
+  if (IS_IOS) return helperWrite(t);
+  copyUrl(t);
 };
 
 $('next').onclick = () => {
@@ -262,11 +277,11 @@ function setPlatform() {
     $('hint').textContent = 'Hold the top of the phone flat to the sticker. Android Chrome only — iOS needs the helper app.';
     setStatus('web nfc ready');
   } else if (IS_IOS) {
-    $('copy').textContent = 'Write to tag';
     $('copyghost').hidden = false;
+    $('copyghost').textContent = 'Open in nfc helper';
     $('read').hidden = true;
-    $('hint').textContent = 'Opens NFC Helper (free) with this URL filled in — then hold the sticker to the top edge. No app: use Copy URL with NFC Tools.';
-    setStatus('ios — nfc helper handoff');
+    $('hint').textContent = 'Copy URL → NFC Tools → Write → Add a record → URL → paste → Write → hold to the top edge. Never lock the tag.';
+    setStatus('ios — copy url, write in nfc tools');
   } else {
     $('read').hidden = true;
     $('hint').textContent = 'No Web NFC here. Copy the URL and write it from NFC Tools or NFC Helper on a phone.';
