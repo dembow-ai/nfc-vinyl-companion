@@ -261,7 +261,7 @@ def main():
                for rec in records]
     with open(os.path.join(DIST, "tags.json"), "w") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
-    writepage.build(DIST)
+    writepage.build(DIST, payload)
     tempo.build(DIST)
     for rec in records[:3]:
         print(f"  {base}/{rec['id']}/")

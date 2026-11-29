@@ -85,6 +85,10 @@ button[disabled]{opacity:.45}
 <script>
 const KEY = 'vinyl.written.v1';
 const HAS_NFC = 'NDEFReader' in window;
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+/* free App Store app that registers nfchelper://write?url=&callback= */
+const HELPER = 'nfchelper://write';
 let tags = [], i = 0, written = new Set(), scanCtl = null;
 
 const $ = id => document.getElementById(id);
@@ -217,9 +221,23 @@ async function copy(text) {
   }
 }
 
+function helperUrl(t) {
+  const cb = location.origin + '/write/done/' + t.id + '/';
+  return HELPER
+    + '?url=' + encodeURIComponent(t.url)
+    + '&callback=' + encodeURIComponent(cb);
+}
+
+function helperWrite(t) {
+  setStatus('opening nfc helper — hold the tag to the top edge', 'ok');
+  location.href = helperUrl(t);
+}
+
 $('copy').onclick = () => {
   const t = tags[i]; if (!t) return;
-  writeTag(t);
+  if (HAS_NFC) return writeTag(t);
+  if (IS_IOS) return helperWrite(t);
+  return copy(t.url);
 };
 
 $('copyghost').onclick = async () => {
@@ -241,27 +259,75 @@ function setPlatform() {
   if (HAS_NFC) {
     $('copy').textContent = 'Write to tag';
     $('copyghost').hidden = false;
-    $('hint').textContent = 'Hold the top of the phone flat to the sticker. Android Chrome only — iOS has no Web NFC.';
+    $('hint').textContent = 'Hold the top of the phone flat to the sticker. Android Chrome only — iOS needs the helper app.';
     setStatus('web nfc ready');
+  } else if (IS_IOS) {
+    $('copy').textContent = 'Write to tag';
+    $('copyghost').hidden = false;
+    $('read').hidden = true;
+    $('hint').textContent = 'Opens NFC Helper (free) with this URL filled in — then hold the sticker to the top edge. No app: use Copy URL with NFC Tools.';
+    setStatus('ios — nfc helper handoff');
   } else {
     $('read').hidden = true;
-    $('hint').textContent = 'No Web NFC here (iOS has none). NFC Tools → Write → Add a Record → URL → paste → Write.';
-    setStatus('copy mode — use nfc tools');
+    $('hint').textContent = 'No Web NFC here. Copy the URL and write it from NFC Tools or NFC Helper on a phone.';
+    setStatus('copy mode');
   }
+}
+
+/* NFC Helper returns to /write/done/<id>/?tagid=… after a successful write */
+function handleCallback() {
+  const q = new URLSearchParams(location.search);
+  const wrote = q.get('wrote');
+  if (!wrote) return;
+  const tagid = q.get('tagid');
+  const t = tags.find(x => String(x.id) === String(wrote));
+  if (!t) return;
+  written.add(String(t.id)); save();
+  const k = tags.findIndex(x => !written.has(String(x.id)));
+  if (k !== -1) i = k;
+  render();
+  setStatus('written ✓ ' + (t.artist || '') + (tagid ? ' · tag ' + tagid : ''), 'ok');
+  history.replaceState(null, '', '/write/');
 }
 
 setPlatform();
 fetch('/tags.json').then(r => r.json()).then(d => {
-  tags = d; load(); i = firstUnwritten(); render();
+  tags = d; load(); i = firstUnwritten(); render(); handleCallback();
 }).catch(() => { $('who').textContent = 'could not load tags'; });
 </script>
 </body></html>
 """
 
 
-def build(dist):
+def build(dist, tags=None):
     import os
     os.makedirs(os.path.join(dist, "write"), exist_ok=True)
     with open(os.path.join(dist, "write", "index.html"), "w") as f:
         f.write(HTML)
+    # /write/done/<id>/ — the landing page NFC Helper opens after a write.
+    # Path-based so the app can append ?tagid=… without colliding with a query.
+    for t in (tags or []):
+        d = os.path.join(dist, "write", "done", str(t["id"]))
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w") as f:
+            f.write(DONE.replace("__ID__", str(t["id"])))
     return os.path.join(dist, "write", "index.html")
+
+
+DONE = """<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>written</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;
+background:#111110;color:#f3f1eb;font:500 13px/1.5 ui-monospace,monospace;
+letter-spacing:.08em;text-transform:uppercase}
+span{color:#5ec98a}</style>
+<script>
+var q = location.search.slice(1);
+location.replace('/write/?wrote=__ID__' + (q ? '&' + q : ''));
+</script>
+</head><body><span>written ✓</span>
+<noscript><a href="/write/?wrote=__ID__" style="color:#5ec98a">back to writer</a></noscript>
+</body></html>
+"""
