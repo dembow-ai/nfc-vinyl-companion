@@ -1927,6 +1927,68 @@
    },
    "art": "art/31530265.jpg",
    "slug": "koreless-deceltica"
+  },
+  {
+   "id": "29202163",
+   "artist": "Model 500",
+   "title": "Classics",
+   "label": "Metroplex",
+   "cat": "MLP-093",
+   "year": 2023,
+   "format": "Vinyl · LP · Compilation · Reissue · Remastered",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/29202163",
+    "bandcamp": "https://model500.bandcamp.com/album/classics"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "A1",
+      "title": "No UFO's (Remix)"
+     },
+     {
+      "n": "A2",
+      "title": "The Chase (Smooth Mix)"
+     }
+    ],
+    "B": [
+     {
+      "n": "B1",
+      "title": "Off To Battle (Remix)"
+     },
+     {
+      "n": "B2",
+      "title": "Night Drive (Time Space Transmat)"
+     }
+    ],
+    "C": [
+     {
+      "n": "C1",
+      "title": "Electric Entourage"
+     },
+     {
+      "n": "C2",
+      "title": "Electronic (Remix)"
+     },
+     {
+      "n": "C3",
+      "title": "Ocean To Ocean (Instrumental)"
+     }
+    ],
+    "D": [
+     {
+      "n": "D1",
+      "title": "Techno Music (M500 Version)"
+     },
+     {
+      "n": "D2",
+      "title": "Sound Of Stereo"
+     }
+    ]
+   },
+   "art": "art/29202163.jpg",
+   "slug": "model-500-classics"
   }
  ]
 }

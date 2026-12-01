@@ -138,7 +138,12 @@ def main():
     json.dump(doc, open(REC, "w"), indent=1, ensure_ascii=False)
     print(f"added: {artist} — {rec['title']} ({len(sum(rec['sides'].values(), []))} cuts)")
 
-    # art, build, deploy
+    # art, build, deploy — unless the caller is batching several imports, in
+    # which case one build and one deploy at the end is far cheaper
+    if "--no-post" in sys.argv:
+        print("  [batched] skipped art/build/deploy")
+        return
+
     for step in (["fetch_art.py"], ["build.py"]):
         r = subprocess.run([sys.executable, *step], cwd=ROOT, capture_output=True, text=True)
         print(f"  {step[0]}: exit {r.returncode} {r.stdout.strip().splitlines()[-1:] or ''}")

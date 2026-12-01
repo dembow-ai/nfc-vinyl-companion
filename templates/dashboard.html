@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crate — pipeline</title>
+<style>
+  :root{
+    --bg:#0d0c0b; --ink:#f3f1eb; --ink2:#a8a29a; --ink3:#8a847b;
+    --line:rgba(243,241,235,.10); --card:#141312; --accent:#6de3a8; --warn:#e3a86d;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:34px 24px 80px}
+
+  .kick{font:500 10px/1 var(--mono);letter-spacing:.22em;color:var(--ink3);
+    text-transform:uppercase}
+  h1{font:600 34px/1.05 -apple-system,sans-serif;letter-spacing:-.03em;margin:10px 0 0}
+  h1 em{font-style:italic;font-weight:400;color:var(--ink2)}
+
+  .stats{display:flex;gap:34px;margin:22px 0 0;flex-wrap:wrap}
+  .stat b{display:block;font:600 26px/1 var(--mono);letter-spacing:-.02em}
+  .stat span{font:500 9px/1 var(--mono);letter-spacing:.18em;color:var(--ink3);
+    text-transform:uppercase;display:block;margin-top:7px}
+  .stat.ok b{color:var(--accent)} .stat.warn b{color:var(--warn)}
+
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;align-items:stretch}
+  button{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);background:var(--card);border:1px solid var(--line);
+    border-radius:9px;padding:16px 18px;cursor:pointer;transition:.16s;
+    display:flex;flex-direction:column;justify-content:center;gap:8px;
+    align-items:flex-start;flex:1 1 0;min-width:132px}
+  button small{font:400 9px/1.3 var(--mono);letter-spacing:.06em;color:var(--ink3);
+    text-transform:none}
+  button:hover:not(:disabled){border-color:rgba(243,241,235,.28);background:#191817}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button.primary{border-color:rgba(109,227,168,.5);color:var(--accent)}
+  button.run{border-color:var(--accent);color:var(--accent)}
+
+  input{background:var(--card);border:1px solid var(--line);border-radius:9px;
+    color:var(--ink);font:400 13px/1 var(--mono);padding:16px;flex:1 1 320px;
+    min-width:240px;min-height:58px}
+  #addBtn{flex:0 0 auto;min-width:170px;align-items:center}
+  input:focus{outline:none;border-color:rgba(243,241,235,.3)}
+
+  .sec{margin-top:40px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .sec-head h2{font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink2);margin:0}
+
+  .empty{color:var(--ink3);font:400 12px/1.6 var(--mono);padding:14px 0}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:400 11px/1 var(--mono);color:var(--ink2);background:var(--card);
+    border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+  .chip:hover{border-color:rgba(243,241,235,.3);color:var(--ink)}
+
+  #log{background:#0a0a09;border:1px solid var(--line);border-radius:10px;
+    padding:16px;height:230px;overflow:auto;font:400 12px/1.7 var(--mono);
+    white-space:pre-wrap;word-break:break-word;color:var(--ink2)}
+  #log .cmd{color:var(--ink)} #log .done{color:var(--accent)}
+  #log .err{color:#e88}
+
+  .foot{margin-top:34px;font:400 10px/1.6 var(--mono);color:var(--ink3);letter-spacing:.04em}
+  .pill{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ink3);display:inline-block}
+  .dot.live{background:var(--accent);box-shadow:0 0 8px rgba(109,227,168,.7)}
+  .dot.down{background:#e88}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">vinyl crate · local pipeline</div>
+  <h1>Crate <em>control</em></h1>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="sec">
+    <div class="sec-head"><h2>Pipeline</h2></div>
+    <div class="row" id="actions"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2>Add a record</h2></div>
+    <div class="row">
+      <input id="ref" placeholder="discogs url or release id — 38978342" autocomplete="off">
+      <button id="addBtn" class="primary">Import<small>adds, fetches art, rebuilds</small></button>
+    </div>
+  </div>
+
+  <div class="sec" id="newSec" hidden>
+    <div class="sec-head"><h2>On discogs, not in crate</h2></div>
+    <div class="chips" id="newList"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2>Log</h2></div>
+    <div id="log"><span class="empty">idle — nothing has run yet</span></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const LABELS = {
+  sync:   ["Sync", "discogs collection"],
+  art:    ["Art", "missing covers"],
+  build:  ["Build", "render dist/"],
+  deploy: ["Deploy", "push live"],
+  full:   ["Full", "sync → art → build"],
+};
+let logCursor = 0, busy = false;
+
+function el(tag, cls, txt){ const e=document.createElement(tag); if(cls)e.className=cls;
+  if(txt!=null)e.textContent=txt; return e; }
+
+async function j(url, opts){
+  const r = await fetch(url, opts);
+  return { ok: r.ok, status: r.status, body: await r.json().catch(()=>({})) };
+}
+
+function stat(value, label, cls){
+  const d = el("div", "stat " + (cls||""));
+  d.append(el("b", null, value), el("span", null, label));
+  return d;
+}
+
+function renderStats(s){
+  const box = document.getElementById("stats");
+  box.replaceChildren(
+    stat(s.records, "records"),
+    stat(s.cuts, "cuts"),
+    stat(s.coverage + "%", "analysed", s.coverage >= 60 ? "ok" : "warn"),
+    stat(s.unimported, "not imported", s.unimported ? "warn" : "ok"),
+    stat(s.missing_art, "missing art", s.missing_art ? "warn" : "ok"),
+  );
+  const foot = document.getElementById("foot");
+  const live = s.live && s.live.ok;
+  const built = s.build_age ? new Date(s.build_age).toLocaleString() : "never";
+  foot.replaceChildren(
+    el("span", "pill"),
+    document.createTextNode(`  build ${built} · `),
+  );
+  const pill = foot.firstChild;
+  pill.append(el("span", "dot " + (live ? "live" : "down")),
+              document.createTextNode(live ? " site live" : " site unreachable"));
+  foot.append(document.createTextNode(
+    `${s.job && s.job.name ? " · job: " + s.job.name + (s.job.finished ? " (done)" : " (running)") : ""}`));
+}
+
+function renderActions(s){
+  const box = document.getElementById("actions");
+  const running = s.job && s.job.started && !s.job.finished;
+  box.replaceChildren();
+  for (const step of s.steps){
+    const [name, sub] = LABELS[step] || [step, ""];
+    const b = el("button", step === "full" ? "primary" : "");
+    b.append(el("span", null, name), el("small", null, sub));
+    b.disabled = !!running;
+    if (running && s.job.step === step) b.classList.add("run");
+    b.onclick = () => run(step);
+    box.append(b);
+  }
+}
+
+async function run(step){
+  if (busy) return;
+  busy = true;
+  const r = await j("/api/run", { method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ step }) });
+  if (!r.ok) flash(r.body.error || r.body.message || "could not start");
+  busy = false; tick();
+}
+
+function flash(msg){
+  const log = document.getElementById("log");
+  const line = el("div", "err", "! " + msg);
+  log.append(line); log.scrollTop = log.scrollHeight;
+}
+
+async function pollLog(){
+  const r = await j("/api/log?since=" + logCursor);
+  if (!r.ok) return;
+  const { base, lines } = r.body;
+  if (!lines.length) return;
+  const log = document.getElementById("log");
+  if (log.querySelector(".empty")) log.replaceChildren();
+  for (const l of lines){
+    const kind = l.kind === "done" ? (/exited 0/.test(l.text) ? "done" : "err") : l.kind;
+    log.append(el("div", kind, l.text));
+  }
+  logCursor = base + lines.length;
+  log.scrollTop = log.scrollHeight;
+}
+
+async function tick(){
+  const r = await j("/api/status");
+  if (!r.ok) return;
+  const s = r.body;
+  renderStats(s); renderActions(s);
+  const sec = document.getElementById("newSec");
+  const list = document.getElementById("newList");
+  if (s.discogs_only && s.discogs_only.length){
+    sec.hidden = false; list.replaceChildren();
+    for (const id of s.discogs_only){
+      const c = el("span", "chip", "discogs " + id);
+      c.title = "click to copy the release id";
+      c.onclick = () => { navigator.clipboard.writeText(id);
+        document.getElementById("ref").value = id; };
+      list.append(c);
+    }
+  } else sec.hidden = true;
+}
+
+document.getElementById("addBtn").onclick = async () => {
+  const ref = document.getElementById("ref").value.trim();
+  if (!ref) return;
+  const r = await j("/api/add", { method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ ref }) });
+  if (!r.ok) flash(r.body.error || "import failed to start");
+  else document.getElementById("ref").value = "";
+  tick();
+};
+document.getElementById("ref").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("addBtn").click();
+});
+
+tick(); setInterval(tick, 3000);
+pollLog(); setInterval(pollLog, 900);
+</script>
+</body>
+</html>
