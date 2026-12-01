@@ -114,6 +114,17 @@ def main():
         sys.exit("no records.json")
     records = data["records"]
 
+    # scope a run to one release so an import can be analysed immediately
+    # instead of waiting for a full-crate pass
+    only = None
+    for i, a in enumerate(sys.argv):
+        if a == "--only" and i + 1 < len(sys.argv):
+            only = str(sys.argv[i + 1])
+    if only:
+        records = [r for r in records if str(r.get("id")) == only]
+        if not records:
+            sys.exit(f"no record with id {only}")
+
     if "--apply" in sys.argv:
         fill = load(OUT, {})
         n = doubled = 0

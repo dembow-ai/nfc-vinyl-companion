@@ -268,7 +268,15 @@
   "url": "https://vinyl.bonkdj.com/29202163/",
   "artist": "Model 500",
   "title": "Classics",
-  "bpm_range": "",
+  "bpm_range": "118.7–133.4 BPM",
   "tracks": 9
+ },
+ {
+  "id": "5562194",
+  "url": "https://vinyl.bonkdj.com/5562194/",
+  "artist": "Hixxy",
+  "title": "Dont Feel Like Love",
+  "bpm_range": "",
+  "tracks": 1
  }
 ]

@@ -30,12 +30,18 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PY = sys.executable or "/usr/bin/python3"
+VENV = os.path.join(ROOT, ".venv", "bin", "python")
+# Essentia only exists in the project venv; analysis degrades to a warning when
+# the venv is missing rather than pretending the step ran.
+ANALYSE_PY = VENV if os.path.exists(VENV) else None
 PORT = int(os.environ.get("DASHBOARD_PORT", "8770"))
 HOST = "127.0.0.1"
 
 STEPS = {
+    "analyse": [ANALYSE_PY or PY, "analyze_gaps.py"],
     "art": [PY, "fetch_art.py"],
     "build": [PY, "build.py"],
+    "apply": [ANALYSE_PY or PY, "analyze_gaps.py", "--apply"],
     "deploy": ["npx", "--yes", "wrangler", "pages", "deploy", "dist",
                "--project-name", "vinyl", "--commit-dirty=true"],
 }
@@ -106,6 +112,26 @@ def sync_worker():
         if proc.returncode != 0:
             code = proc.returncode
             break
+    if new and code == 0 and ANALYSE_PY:
+        for rid in new:
+            JOB["step"] = f"analyse {rid}"
+            with LOG_LOCK:
+                LOG.append((time.time(), "cmd", f"$ {ANALYSE_PY} analyze_gaps.py --only {rid}"))
+            proc = subprocess.Popen([ANALYSE_PY, "analyze_gaps.py", "--only", rid], cwd=ROOT,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                    text=True, bufsize=1)
+            for line in proc.stdout:
+                with LOG_LOCK:
+                    LOG.append((time.time(), "out", line.rstrip()))
+            proc.wait()
+        # merge whatever the analysis found, then rebuild
+        JOB["step"] = "apply"
+        code = run_step("apply")
+    elif new and not ANALYSE_PY:
+        with LOG_LOCK:
+            LOG.append((time.time(), "err",
+                        "no .venv — skipped analysis (Essentia lives there)"))
+
     if new and code == 0:
         for step in ("art", "build"):
             JOB["step"] = step
@@ -251,7 +277,7 @@ def status_payload():
         "records_age": mtime("records.json"),
         "live": live_check(),
         "job": JOB,
-        "steps": list(STEPS) + ["full"],
+        "steps": ["sync", "analyse", "art", "build", "deploy", "full"],
         "log_len": len(LOG),
     }
 

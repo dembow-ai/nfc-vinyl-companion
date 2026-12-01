@@ -1945,50 +1945,118 @@
     "A": [
      {
       "n": "A1",
-      "title": "No UFO's (Remix)"
+      "title": "No UFO's (Remix)",
+      "bpm": 123.8,
+      "key": "3m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.858
      },
      {
       "n": "A2",
-      "title": "The Chase (Smooth Mix)"
+      "title": "The Chase (Smooth Mix)",
+      "bpm": 128.3,
+      "key": "3d",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.456
      }
     ],
     "B": [
      {
       "n": "B1",
-      "title": "Off To Battle (Remix)"
+      "title": "Off To Battle (Remix)",
+      "bpm": 126.5,
+      "key": "5m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 2.29
      },
      {
       "n": "B2",
-      "title": "Night Drive (Time Space Transmat)"
+      "title": "Night Drive (Time Space Transmat)",
+      "bpm": 128.9,
+      "key": "1m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 1.25
      }
     ],
     "C": [
      {
       "n": "C1",
-      "title": "Electric Entourage"
+      "title": "Electric Entourage",
+      "bpm": 133.4,
+      "key": "3d",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.578
      },
      {
       "n": "C2",
-      "title": "Electronic (Remix)"
+      "title": "Electronic (Remix)",
+      "bpm": 128.6,
+      "key": "7m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 1.655
      },
      {
       "n": "C3",
-      "title": "Ocean To Ocean (Instrumental)"
+      "title": "Ocean To Ocean (Instrumental)",
+      "bpm": 124.7,
+      "key": "10m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 1.825
      }
     ],
     "D": [
      {
       "n": "D1",
-      "title": "Techno Music (M500 Version)"
+      "title": "Techno Music (M500 Version)",
+      "bpm": 129.8,
+      "key": "4d",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.579
      },
      {
       "n": "D2",
-      "title": "Sound Of Stereo"
+      "title": "Sound Of Stereo",
+      "bpm": 118.7,
+      "key": "9m",
+      "bpm_source": "essentia",
+      "key_source": "essentia",
+      "bpm_conf": 3.882
      }
     ]
    },
    "art": "art/29202163.jpg",
    "slug": "model-500-classics"
+  },
+  {
+   "id": "5562194",
+   "artist": "Hixxy",
+   "title": "Dont Feel Like Love",
+   "label": "HTID",
+   "cat": "HTID010",
+   "year": 2012,
+   "format": "File · MP3",
+   "crate": "",
+   "links": {
+    "discogs": "https://www.discogs.com/release/5562194"
+   },
+   "sides": {
+    "A": [
+     {
+      "n": "1",
+      "title": "Dont Feel Like Love"
+     }
+    ]
+   },
+   "art": "art/5562194.jpg",
+   "slug": "hixxy-dont-feel-like-love"
   }
  ]
 }

@@ -106,11 +106,12 @@
 
 <script>
 const LABELS = {
-  sync:   ["Sync", "discogs collection"],
-  art:    ["Art", "missing covers"],
-  build:  ["Build", "render dist/"],
-  deploy: ["Deploy", "push live"],
-  full:   ["Full", "sync → art → build"],
+  sync:    ["Resync", "new → analyse → build"],
+  analyse: ["Analyse", "bpm + key, whole crate"],
+  art:     ["Art", "missing covers"],
+  build:   ["Build", "render dist/"],
+  deploy:  ["Deploy", "push live"],
+  full:    ["Full", "resync → analyse → build"],
 };
 let logCursor = 0, busy = false;
 
