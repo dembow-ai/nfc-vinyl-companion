@@ -383,7 +383,8 @@
     "A": [
      {
       "n": "A1",
-      "title": "Engine Track"
+      "title": "Engine Track",
+      "_side": "A"
      },
      {
       "n": "A2",
@@ -399,11 +400,13 @@
     "B": [
      {
       "n": "B1",
-      "title": "Spritz"
+      "title": "Spritz",
+      "_side": "B"
      },
      {
       "n": "B2",
-      "title": "Wolf Town"
+      "title": "Wolf Town",
+      "_side": "B"
      }
     ]
    },
@@ -786,7 +789,8 @@
       "n": "A2",
       "title": "Confusion",
       "key": "9m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "_side": "A"
      },
      {
       "n": "A3",
@@ -879,7 +883,8 @@
       "n": "D2",
       "title": "Ethereal",
       "key": "6m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "_side": "D"
      },
      {
       "n": "D3",
@@ -1062,21 +1067,25 @@
     "A": [
      {
       "n": "A1",
-      "title": "Anjos"
+      "title": "Anjos",
+      "_side": "A"
      },
      {
       "n": "A2",
-      "title": "Anjos (Nørbak Remix)"
+      "title": "Anjos (Nørbak Remix)",
+      "_side": "A"
      }
     ],
     "B": [
      {
       "n": "B1",
-      "title": "Onirica"
+      "title": "Onirica",
+      "_side": "B"
      },
      {
       "n": "B2",
-      "title": "Onirica (Markus Suckut Remix)"
+      "title": "Onirica (Markus Suckut Remix)",
+      "_side": "B"
      }
     ]
    },
@@ -1144,17 +1153,20 @@
     "A": [
      {
       "n": "A",
-      "title": "Sting Blade"
+      "title": "Sting Blade",
+      "_side": "A"
      }
     ],
     "B": [
      {
       "n": "B1",
-      "title": "What’s Happening?"
+      "title": "What’s Happening?",
+      "_side": "B"
      },
      {
       "n": "B2",
-      "title": "No Choice"
+      "title": "No Choice",
+      "_side": "B"
      }
     ]
    },
@@ -1177,15 +1189,18 @@
     "A": [
      {
       "n": "A1",
-      "title": "Mania"
+      "title": "Mania",
+      "_side": "A"
      },
      {
       "n": "A2",
-      "title": "Lava Flow"
+      "title": "Lava Flow",
+      "_side": "A"
      },
      {
       "n": "A3",
-      "title": "You're in Belgium"
+      "title": "You're in Belgium",
+      "_side": "A"
      },
      {
       "n": "A4",
@@ -1201,15 +1216,18 @@
     "B": [
      {
       "n": "B1",
-      "title": "Clouds"
+      "title": "Clouds",
+      "_side": "B"
      },
      {
       "n": "B2",
-      "title": "Divine Obsolescence"
+      "title": "Divine Obsolescence",
+      "_side": "B"
      },
      {
       "n": "B3",
-      "title": "Affluent Intelligence"
+      "title": "Affluent Intelligence",
+      "_side": "B"
      }
     ]
    },
@@ -1575,7 +1593,8 @@
      },
      {
       "n": "A4",
-      "title": "Hard 2 Believe"
+      "title": "Hard 2 Believe",
+      "_side": "A"
      }
     ],
     "B": [
@@ -1593,13 +1612,15 @@
       "n": "B2",
       "title": "Kung Fu Girl",
       "key": "2d",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "_side": "B"
      },
      {
       "n": "B3",
       "title": "Da Boogie Mane",
       "key": "1d",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "_side": "B"
      },
      {
       "n": "B4",
@@ -1657,7 +1678,8 @@
       "n": "B1",
       "title": "Ambivalent",
       "key": "8m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "_side": "B"
      },
      {
       "n": "B2",
@@ -1692,7 +1714,8 @@
      {
       "n": "A1",
       "title": "Supervillain Intro",
-      "dur": "0:55"
+      "dur": "0:55",
+      "_side": "A"
      },
      {
       "n": "A2",
@@ -1708,7 +1731,10 @@
      {
       "n": "A3",
       "title": "Ballskin",
-      "dur": "1:30"
+      "dur": "1:30",
+      "_side": "A",
+      "bpm": 89.0,
+      "bpm_source": "beatport+tunebat"
      },
      {
       "n": "A4",
@@ -1724,19 +1750,22 @@
      {
       "n": "A5",
       "title": "Absolutely",
-      "dur": "2:43"
+      "dur": "2:43",
+      "_side": "A"
      },
      {
       "n": "A6",
       "title": "Rap Ambush",
-      "dur": "1:28"
+      "dur": "1:28",
+      "_side": "A"
      }
     ],
     "B": [
      {
       "n": "B7",
       "title": "Lightworks",
-      "dur": "1:53"
+      "dur": "1:53",
+      "_side": "B"
      },
      {
       "n": "B8",
@@ -1752,14 +1781,16 @@
      {
       "n": "B9",
       "title": "Angelz",
-      "dur": "3:06"
+      "dur": "3:06",
+      "_side": "B"
      }
     ],
     "C": [
      {
       "n": "C10",
       "title": "Cellz",
-      "dur": "4:21"
+      "dur": "4:21",
+      "_side": "C"
      },
      {
       "n": "C11",
@@ -1775,14 +1806,18 @@
      {
       "n": "C12",
       "title": "Microwave Mayo",
-      "dur": "2:26"
+      "dur": "2:26",
+      "_side": "C",
+      "bpm": 87.0,
+      "bpm_source": "beatport+tunebat"
      }
     ],
     "D": [
      {
       "n": "D13",
       "title": "More Rhymin'",
-      "dur": "1:39"
+      "dur": "1:39",
+      "_side": "D"
      },
      {
       "n": "D14",
@@ -1798,17 +1833,22 @@
      {
       "n": "D15",
       "title": "Supervillainz",
-      "dur": "2:49"
+      "dur": "2:49",
+      "_side": "D",
+      "bpm": 120.0,
+      "bpm_source": "beatport+tunebat"
      },
      {
       "n": "D16",
       "title": "Bumpy's Message",
-      "dur": "1:36"
+      "dur": "1:36",
+      "_side": "D"
      },
      {
       "n": "D17",
       "title": "Thank Yah",
-      "dur": "1:15"
+      "dur": "1:15",
+      "_side": "D"
      }
     ]
    },
@@ -1915,24 +1955,28 @@
      {
       "n": "A1",
       "title": "Midnight Run",
-      "dur": "4:36"
+      "dur": "4:36",
+      "_side": "A"
      },
      {
       "n": "A2",
       "title": "Paste",
-      "dur": "4:20"
+      "dur": "4:20",
+      "_side": "A"
      }
     ],
     "B": [
      {
       "n": "B1",
       "title": "Copy",
-      "dur": "4:36"
+      "dur": "4:36",
+      "_side": "B"
      },
      {
       "n": "B2",
       "title": "Lastmin_Res",
-      "dur": "4:26"
+      "dur": "4:26",
+      "_side": "B"
      }
     ]
    },
@@ -1987,7 +2031,8 @@
      },
      {
       "n": "B2",
-      "title": "Mad Mother Dub"
+      "title": "Mad Mother Dub",
+      "_side": "B"
      }
     ]
    },
@@ -2417,7 +2462,8 @@
     "A": [
      {
       "n": "1",
-      "title": "Dont Feel Like Love"
+      "title": "Dont Feel Like Love",
+      "_side": "A"
      }
     ]
    },

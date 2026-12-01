@@ -228,6 +228,10 @@ def exa_track_hit(source, domains, artist, title):
     how a wrong BPM ends up printed on a sleeve."""
     for res in exa(f'{artist} "{title}" BPM key', domains, chars=2600):
         url = res.get("url") or ""
+        # Chart, genre and bestseller pages list many titles; matching one of
+        # them answers with another record's tempo. Only real item pages count.
+        if re.search(r"/(charts?|bestsellers?|top-?\d+|genre|labels?|releases)/", url, re.I):
+            continue
         text = (res.get("text") or "").replace("\n", " ")
         hay = slug_words(url) + " " + norm(text)
         if title_score(title, hay) < 0.6:
