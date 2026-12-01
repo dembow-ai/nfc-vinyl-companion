@@ -39,6 +39,8 @@ HOST = "127.0.0.1"
 
 STEPS = {
     "analyse": [ANALYSE_PY or PY, "analyze_gaps.py"],
+    "verify": [PY, "verify_online.py", "--missing"],
+    "applyonline": [PY, "apply_online.py", "--apply"],
     "art": [PY, "fetch_art.py"],
     "build": [PY, "build.py"],
     "apply": [ANALYSE_PY or PY, "analyze_gaps.py", "--apply"],
@@ -264,7 +266,13 @@ def status_payload():
             return None
         return datetime.fromtimestamp(os.path.getmtime(p), timezone.utc).isoformat()
 
+    conflicts = read_json("results/conflicts.json", []) or []
+    verified = read_json("results/online_verify.json", {}) or {}
+    online_bpm = sum(1 for v in verified.values() if v.get("bpm"))
+
     return {
+        "conflicts": len(conflicts),
+        "online_verified": online_bpm,
         "records": len(records),
         "cuts": len(cuts),
         "analysed": len(analysed),
@@ -277,7 +285,7 @@ def status_payload():
         "records_age": mtime("records.json"),
         "live": live_check(),
         "job": JOB,
-        "steps": ["sync", "analyse", "art", "build", "deploy", "full"],
+        "steps": ["sync", "analyse", "verify", "art", "build", "deploy", "full"],
         "log_len": len(LOG),
     }
 

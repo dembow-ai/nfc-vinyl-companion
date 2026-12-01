@@ -208,21 +208,41 @@
     "A": [
      {
       "n": "A1",
-      "title": "Dr. Willis"
+      "title": "Dr. Willis",
+      "bpm": 129.1,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/aedis-salt-echoes-d2e006/",
+      "key": "4m",
+      "key_source": "yoyaku"
      },
      {
       "n": "A2",
-      "title": "Lapse"
+      "title": "Lapse",
+      "bpm": 128.1,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/aedis-salt-echoes-d2e006/",
+      "key": "1d",
+      "key_source": "yoyaku"
      }
     ],
     "B": [
      {
       "n": "B1",
-      "title": "City Fiction"
+      "title": "City Fiction",
+      "bpm": 128.0,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/aedis-salt-echoes-d2e006/",
+      "key": "7m",
+      "key_source": "yoyaku"
      },
      {
       "n": "B2",
-      "title": "Salt Echoes"
+      "title": "Salt Echoes",
+      "bpm": 128.0,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/aedis-salt-echoes-d2e006/",
+      "key": "2m",
+      "key_source": "yoyaku"
      }
     ]
    },
@@ -363,7 +383,12 @@
      },
      {
       "n": "A2",
-      "title": "Mister Melt"
+      "title": "Mister Melt",
+      "bpm": 142,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/mister-melt/18224941",
+      "key": "F Minor",
+      "key_source": "beatport"
      }
     ],
     "B": [
@@ -871,12 +896,22 @@
      {
       "n": "A1",
       "title": "Asben",
-      "dur": "2:01"
+      "dur": "2:01",
+      "bpm": 84,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/asben/26782249",
+      "key": "Eb Major",
+      "key_source": "beatport"
      },
      {
       "n": "A2",
       "title": "Plune",
-      "dur": "3:28"
+      "dur": "3:28",
+      "bpm": 110,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/plune/26782140",
+      "key": "Ab Minor",
+      "key_source": "beatport"
      },
      {
       "n": "A3",
@@ -901,7 +936,12 @@
      {
       "n": "A6",
       "title": "Chrone",
-      "dur": "3:06"
+      "dur": "3:06",
+      "bpm": 130,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/chrone-original-mix/26782182",
+      "key": "C Major",
+      "key_source": "beatport"
      }
     ],
     "B": [
@@ -918,7 +958,10 @@
      {
       "n": "B2",
       "title": "Skum",
-      "dur": "1:58"
+      "dur": "1:58",
+      "bpm": 130,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/it/track/skum/31010041"
      },
      {
       "n": "B3",
@@ -1208,33 +1251,68 @@
      },
      {
       "n": "A2",
-      "title": "Auf Unserm Grünen Sofa"
+      "title": "Auf Unserm Grünen Sofa",
+      "bpm": 107.6,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
+      "key": "12m",
+      "key_source": "yoyaku"
      },
      {
       "n": "A3",
-      "title": "Teardrops In Your Eyes"
+      "title": "Teardrops In Your Eyes",
+      "bpm": 97.5,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
+      "key": "4m",
+      "key_source": "yoyaku"
      },
      {
       "n": "A4",
-      "title": "Reise Bei Nacht"
+      "title": "Reise Bei Nacht",
+      "bpm": 139.7,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
+      "key": "4m",
+      "key_source": "yoyaku"
      },
      {
       "n": "A5",
-      "title": "Change Your Sex"
+      "title": "Change Your Sex",
+      "bpm": 150.4,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
+      "key": "4m",
+      "key_source": "yoyaku"
      }
     ],
     "B": [
      {
       "n": "B1",
-      "title": "... Und Recken Ihre Schlanken Glieder"
+      "title": "... Und Recken Ihre Schlanken Glieder",
+      "bpm": 91.9,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
+      "key": "1m",
+      "key_source": "yoyaku"
      },
      {
       "n": "B2",
-      "title": "New Love"
+      "title": "New Love",
+      "bpm": 90.1,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
+      "key": "3m",
+      "key_source": "yoyaku"
      },
      {
       "n": "B3",
-      "title": "Was Ich Dir Noch Sagen Wollte"
+      "title": "Was Ich Dir Noch Sagen Wollte",
+      "bpm": 130.1,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
+      "key": "1d",
+      "key_source": "yoyaku"
      },
      {
       "n": "B4",
@@ -1247,7 +1325,12 @@
      },
      {
       "n": "B5",
-      "title": "Letzter Tanz"
+      "title": "Letzter Tanz",
+      "bpm": 80.3,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
+      "key": "4m",
+      "key_source": "yoyaku"
      }
     ]
    },
@@ -1272,24 +1355,44 @@
      {
       "n": "A1",
       "title": "BXL",
-      "dur": "5:04"
+      "dur": "5:04",
+      "bpm": 94,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/bxl-original-mix/10961342",
+      "key": "A Minor",
+      "key_source": "beatport"
      },
      {
       "n": "A2",
       "title": "Caligo",
-      "dur": "4:29"
+      "dur": "4:29",
+      "bpm": 98,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/caligo/10961343",
+      "key": "Ab Minor",
+      "key_source": "beatport"
      }
     ],
     "B": [
      {
       "n": "B1",
       "title": "Live With It",
-      "dur": "4:32"
+      "dur": "4:32",
+      "bpm": 86,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/live-with-it/10961344",
+      "key": "Eb Major",
+      "key_source": "beatport"
      },
      {
       "n": "B2",
       "title": "Slink",
-      "dur": "4:56"
+      "dur": "4:56",
+      "bpm": 87,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/slink/10961345",
+      "key": "E Minor",
+      "key_source": "beatport"
      }
     ]
    },
@@ -1458,7 +1561,12 @@
      },
      {
       "n": "A2",
-      "title": "Inutile"
+      "title": "Inutile",
+      "bpm": 70,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/inutile/14675483",
+      "key": "A Minor",
+      "key_source": "beatport"
      }
     ],
     "B": [
@@ -1468,7 +1576,12 @@
      },
      {
       "n": "B2",
-      "title": "External Signal Processor"
+      "title": "External Signal Processor",
+      "bpm": 140,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/external-signal-processor/14675489",
+      "key": "E Minor",
+      "key_source": "beatport"
      }
     ]
    },
@@ -1498,7 +1611,12 @@
      {
       "n": "A2",
       "title": "Gazzillion Ear",
-      "dur": "4:12"
+      "dur": "4:12",
+      "bpm": 96,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/gazzillion-ear-feat/5139373",
+      "key": "F Major",
+      "key_source": "beatport"
      },
      {
       "n": "A3",
@@ -1530,7 +1648,12 @@
      {
       "n": "B8",
       "title": "Batty Boyz",
-      "dur": "3:16"
+      "dur": "3:16",
+      "bpm": 90,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/batty-boyz/29049070",
+      "key": "Ab Minor",
+      "key_source": "beatport"
      },
      {
       "n": "B9",
@@ -1547,7 +1670,12 @@
      {
       "n": "C11",
       "title": "Still Dope",
-      "dur": "2:40"
+      "dur": "2:40",
+      "bpm": 96,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/still-dope-feat-empress-starhh-original-mix/5123428",
+      "key": "Bb Major",
+      "key_source": "beatport"
      },
      {
       "n": "C12",
@@ -1564,7 +1692,12 @@
      {
       "n": "D14",
       "title": "That's That",
-      "dur": "2:15"
+      "dur": "2:15",
+      "bpm": 95,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/that-s-that-original-mix/5123425",
+      "key": "Eb Minor",
+      "key_source": "beatport"
      },
      {
       "n": "D15",
@@ -1603,29 +1736,59 @@
     "A": [
      {
       "n": "A1",
-      "title": "Mercedes"
+      "title": "Mercedes",
+      "bpm": 132,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/mercedes/20046630",
+      "key": "C Major",
+      "key_source": "beatport"
      },
      {
       "n": "A2",
-      "title": "Synthetic Squashies"
+      "title": "Synthetic Squashies",
+      "bpm": 135,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/synthetic-squashies/20046632",
+      "key": "B Minor",
+      "key_source": "beatport"
      },
      {
       "n": "A3",
-      "title": "Skudde"
+      "title": "Skudde",
+      "bpm": 152,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/johnnys-bong-rip/19459879",
+      "key": "E Minor",
+      "key_source": "beatport"
      }
     ],
     "B": [
      {
       "n": "B1",
-      "title": "Squidwards Viola"
+      "title": "Squidwards Viola",
+      "bpm": 132,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/squidwards-viola/20046636",
+      "key": "E Major",
+      "key_source": "beatport"
      },
      {
       "n": "B2",
-      "title": "Teen Frogue"
+      "title": "Teen Frogue",
+      "bpm": 132,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/teen-frogue/20046639",
+      "key": "Gb Major",
+      "key_source": "beatport"
      },
      {
       "n": "B3",
-      "title": "Ainsliens"
+      "title": "Ainsliens",
+      "bpm": 136,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/ainsliens/20046641",
+      "key": "Gb Minor",
+      "key_source": "beatport"
      }
     ]
    },
@@ -1738,21 +1901,41 @@
     "A": [
      {
       "n": "A1",
-      "title": "Walk With Me"
+      "title": "Walk With Me",
+      "bpm": 126.7,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/art-department-paper-cuts-ep-rwx028g/",
+      "key": "2m",
+      "key_source": "yoyaku"
      },
      {
       "n": "A2",
-      "title": "Jonny's Inferno"
+      "title": "Jonny's Inferno",
+      "bpm": 126.9,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/art-department-paper-cuts-ep-rwx028g/",
+      "key": "12d",
+      "key_source": "yoyaku"
      }
     ],
     "B": [
      {
       "n": "B1",
-      "title": "Paper Cuts"
+      "title": "Paper Cuts",
+      "bpm": 124.0,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/art-department-paper-cuts-ep-rwx028g/",
+      "key": "4m",
+      "key_source": "yoyaku"
      },
      {
       "n": "B2",
-      "title": "Jazz Hours"
+      "title": "Jazz Hours",
+      "bpm": 124.0,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/art-department-paper-cuts-ep-rwx028g/",
+      "key": "4m",
+      "key_source": "yoyaku"
      }
     ]
    },
@@ -1808,19 +1991,34 @@
      {
       "n": "A",
       "title": "Do It Your Way",
-      "dur": "9:36"
+      "dur": "9:36",
+      "bpm": 126.0,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/go42/",
+      "key": "6m",
+      "key_source": "yoyaku"
      }
     ],
     "B": [
      {
       "n": "B1",
       "title": "All Night Long",
-      "dur": "8:13"
+      "dur": "8:13",
+      "bpm": 122.0,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/go42/",
+      "key": "7d",
+      "key_source": "yoyaku"
      },
      {
       "n": "B2",
       "title": "I Like It",
-      "dur": "6:20"
+      "dur": "6:20",
+      "bpm": 123.0,
+      "bpm_source": "yoyaku",
+      "bpm_url": "https://yoyaku.io/release/go42/",
+      "key": "1m",
+      "key_source": "yoyaku"
      }
     ]
    },
@@ -1921,7 +2119,12 @@
      {
       "n": "B2",
       "title": "Drumhell (Extended)",
-      "dur": "6:04"
+      "dur": "6:04",
+      "bpm": 138,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/drumhell/19395906",
+      "key": "Eb Major",
+      "key_source": "beatport"
      }
     ]
    },

@@ -108,6 +108,7 @@
 const LABELS = {
   sync:    ["Resync", "new → analyse → build"],
   analyse: ["Analyse", "bpm + key, whole crate"],
+  verify:  ["Verify", "beatport + yoyaku"],
   art:     ["Art", "missing covers"],
   build:   ["Build", "render dist/"],
   deploy:  ["Deploy", "push live"],
@@ -137,6 +138,7 @@ function renderStats(s){
     stat(s.coverage + "%", "analysed", s.coverage >= 60 ? "ok" : "warn"),
     stat(s.unimported, "not imported", s.unimported ? "warn" : "ok"),
     stat(s.missing_art, "missing art", s.missing_art ? "warn" : "ok"),
+    stat(s.conflicts, "conflicts", s.conflicts ? "warn" : "ok"),
   );
   const foot = document.getElementById("foot");
   const live = s.live && s.live.ok;
