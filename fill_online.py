@@ -64,16 +64,9 @@ DISCOGS_TOKEN = env("DISCOGS_TOKEN")
 
 # ------------------------------------------------------------------ helpers
 def camelot_to_open(camelot):
-    """5A = C minor = 1m, 8B = C major = 1d. Open Key numbers C from 1."""
-    m = re.match(r"^(\d{1,2})\s*([AB])$", (camelot or "").strip().upper())
-    if not m:
-        return None
-    n, mode = int(m.group(1)), m.group(2)
-    if not 1 <= n <= 12:
-        return None
-    if mode == "B":
-        return f"{((n - 8) % 12) + 1}d"
-    return f"{((n - 5) % 12) + 1}m"
+    """Delegates to openkey.py — kept as a name other scripts already import."""
+    from openkey import camelot_to_open as _conv
+    return _conv(camelot)
 
 
 def note_to_open(note, mode):

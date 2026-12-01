@@ -143,7 +143,10 @@ def card_tag(rec):
 
 
 def openkey(k, m):
-    return f"{k}{'d' if m == 'B' else 'm'}" if k else ""
+    """Camelot number + Camelot letter -> Open Key. Never paste the number through:
+    11A is 4m, and a bare '11m' would be a different key entirely."""
+    from openkey import camelot_to_open
+    return (camelot_to_open(f"{k}{m}") if k and m else "") or ""
 
 
 def card_style(rec, manifest):

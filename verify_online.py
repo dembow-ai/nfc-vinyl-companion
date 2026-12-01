@@ -38,19 +38,16 @@ OUT = os.path.join(RES, "online_verify.json")
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                     "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"}
 
+from openkey import camelot_to_open, note_to_open   # noqa: E402
+
 FIFTHS = {"C": 1, "G": 2, "D": 3, "A": 4, "E": 5, "B": 6, "F#": 7,
           "C#": 8, "G#": 9, "D#": 10, "A#": 11, "F": 12}
 ALIAS = {"DB": "C#", "EB": "D#", "GB": "F#", "AB": "G#", "BB": "A#"}
 
 
 def to_openkey(root, scale):
-    """Essentia-style ('A', 'minor') -> this crate's Open Key ('4m')."""
-    k = (root or "").upper().replace("♯", "#").replace("♭", "B")
-    k = ALIAS.get(k, k)
-    n = FIFTHS.get(k)
-    if not n:
-        return None
-    return f"{n}{'m' if (scale or '').lower().startswith('min') else 'd'}"
+    """Delegates to openkey.py — one converter, no second opinion."""
+    return note_to_open(root, scale)
 
 
 def norm(s):
@@ -127,7 +124,9 @@ def yoyaku_tracks(product_id):
             "bpm": round(float(f["bpm"]), 1),
             "confidence": f.get("bpm_confidence"),
             "camelot": f.get("camelot"),
-            "openkey": to_openkey(f.get("key"), f.get("scale")),
+            # The shop's own 'openkey' field is a fifths index from C, not Open
+            # Key (E minor reads 5m where Beatport says 2m). Camelot is trustworthy.
+            "openkey": camelot_to_open(f.get("camelot")) or to_openkey(f.get("key"), f.get("scale")),
             "energy": f.get("energy"),
         })
     return out

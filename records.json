@@ -26,7 +26,7 @@
       "bpm": 132.0,
       "key": 2,
       "mode": "A",
-      "openkey": "2m",
+      "openkey": "7m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -36,7 +36,7 @@
       "bpm": 135.0,
       "key": 9,
       "mode": "A",
-      "openkey": "9m",
+      "openkey": "2m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -48,7 +48,7 @@
       "bpm": 138.0,
       "key": 1,
       "mode": "B",
-      "openkey": "1d",
+      "openkey": "6d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -58,7 +58,7 @@
       "bpm": 138.0,
       "key": 4,
       "mode": "A",
-      "openkey": "4m",
+      "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -88,7 +88,7 @@
       "bpm": 128.0,
       "key": 11,
       "mode": "A",
-      "openkey": "11m",
+      "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -98,7 +98,7 @@
       "bpm": 128.0,
       "key": 7,
       "mode": "A",
-      "openkey": "7m",
+      "openkey": "12m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -110,7 +110,7 @@
       "bpm": 130.0,
       "key": 11,
       "mode": "A",
-      "openkey": "11m",
+      "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -120,7 +120,7 @@
       "bpm": 132.0,
       "key": 4,
       "mode": "A",
-      "openkey": "4m",
+      "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -150,7 +150,7 @@
       "bpm": 162.0,
       "key": 6,
       "mode": "A",
-      "openkey": "6m",
+      "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -160,7 +160,7 @@
       "bpm": 85.0,
       "key": 1,
       "mode": "A",
-      "openkey": "1m",
+      "openkey": "6m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -172,7 +172,7 @@
       "bpm": 170.0,
       "key": 11,
       "mode": "B",
-      "openkey": "11d",
+      "openkey": "4d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -182,7 +182,7 @@
       "bpm": 85.0,
       "key": 4,
       "mode": "A",
-      "openkey": "4m",
+      "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -213,7 +213,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/aedis-salt-echoes-d2e006/",
       "key": "4m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "1m"
      },
      {
       "n": "A2",
@@ -222,7 +223,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/aedis-salt-echoes-d2e006/",
       "key": "1d",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "1d"
      }
     ],
     "B": [
@@ -233,7 +235,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/aedis-salt-echoes-d2e006/",
       "key": "7m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "4m"
      },
      {
       "n": "B2",
@@ -242,7 +245,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/aedis-salt-echoes-d2e006/",
       "key": "2m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "11m"
      }
     ]
    },
@@ -270,7 +274,7 @@
       "bpm": 132.0,
       "key": 1,
       "mode": "A",
-      "openkey": "1m",
+      "openkey": "6m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -280,7 +284,7 @@
       "bpm": 128.0,
       "key": 10,
       "mode": "A",
-      "openkey": "10m",
+      "openkey": "3m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -292,7 +296,7 @@
       "bpm": 136.0,
       "key": 11,
       "mode": "A",
-      "openkey": "11m",
+      "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -302,7 +306,7 @@
       "bpm": 128.0,
       "key": 4,
       "mode": "A",
-      "openkey": "4m",
+      "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -331,7 +335,7 @@
       "bpm": 124.96,
       "key": 8,
       "mode": "A",
-      "openkey": "8m",
+      "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -341,7 +345,7 @@
       "bpm": 126.0,
       "key": 6,
       "mode": "A",
-      "openkey": "6m",
+      "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -353,7 +357,7 @@
       "bpm": 126.0,
       "key": 8,
       "mode": "A",
-      "openkey": "8m",
+      "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -388,7 +392,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/mister-melt/18224941",
       "key": "F Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "9m"
      }
     ],
     "B": [
@@ -425,7 +430,7 @@
       "bpm": 137.0,
       "key": 3,
       "mode": "A",
-      "openkey": "3m",
+      "openkey": "8m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -435,7 +440,7 @@
       "bpm": 125.0,
       "key": 6,
       "mode": "A",
-      "openkey": "6m",
+      "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -447,7 +452,7 @@
       "bpm": 117.0,
       "key": 8,
       "mode": "A",
-      "openkey": "8m",
+      "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -457,7 +462,7 @@
       "bpm": 126.0,
       "key": 10,
       "mode": "A",
-      "openkey": "10m",
+      "openkey": "3m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -486,7 +491,7 @@
       "bpm": 90.85,
       "key": 11,
       "mode": "B",
-      "openkey": "11d",
+      "openkey": "4d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -496,7 +501,7 @@
       "bpm": 139.19,
       "key": 8,
       "mode": "A",
-      "openkey": "8m",
+      "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -506,7 +511,7 @@
       "bpm": 154.02,
       "key": 8,
       "mode": "B",
-      "openkey": "8d",
+      "openkey": "1d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -516,7 +521,7 @@
       "bpm": 153.61,
       "key": 10,
       "mode": "B",
-      "openkey": "10d",
+      "openkey": "3d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -526,7 +531,7 @@
       "bpm": 149.95,
       "key": 2,
       "mode": "B",
-      "openkey": "2d",
+      "openkey": "7d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -556,7 +561,7 @@
       "bpm": 128.0,
       "key": 5,
       "mode": "A",
-      "openkey": "5m",
+      "openkey": "10m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -568,7 +573,7 @@
       "bpm": 134.0,
       "key": 8,
       "mode": "A",
-      "openkey": "8m",
+      "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -599,7 +604,7 @@
       "bpm": 140.0,
       "key": 11,
       "mode": "A",
-      "openkey": "11m",
+      "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -610,7 +615,7 @@
       "bpm": 134.0,
       "key": 2,
       "mode": "A",
-      "openkey": "2m",
+      "openkey": "7m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -623,7 +628,7 @@
       "bpm": 140.0,
       "key": 9,
       "mode": "A",
-      "openkey": "9m",
+      "openkey": "2m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -634,7 +639,7 @@
       "bpm": 140.0,
       "key": 6,
       "mode": "A",
-      "openkey": "6m",
+      "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -647,7 +652,7 @@
       "bpm": 137.0,
       "key": 6,
       "mode": "A",
-      "openkey": "6m",
+      "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -658,7 +663,7 @@
       "bpm": 70.0,
       "key": 4,
       "mode": "A",
-      "openkey": "4m",
+      "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -671,7 +676,7 @@
       "bpm": 140.0,
       "key": 1,
       "mode": "A",
-      "openkey": "1m",
+      "openkey": "6m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -682,7 +687,7 @@
       "bpm": 140.0,
       "key": 3,
       "mode": "A",
-      "openkey": "3m",
+      "openkey": "8m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -712,7 +717,7 @@
       "bpm": 135.0,
       "key": 11,
       "mode": "A",
-      "openkey": "11m",
+      "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -722,7 +727,7 @@
       "bpm": 176.01,
       "key": 4,
       "mode": "A",
-      "openkey": "4m",
+      "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -734,7 +739,7 @@
       "bpm": 130.0,
       "key": 4,
       "mode": "A",
-      "openkey": "4m",
+      "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -744,7 +749,7 @@
       "bpm": 130.0,
       "key": 7,
       "mode": "A",
-      "openkey": "7m",
+      "openkey": "12m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -774,11 +779,14 @@
       "key": "1m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 1.42
+      "bpm_conf": 1.42,
+      "openkey": "10m"
      },
      {
       "n": "A2",
-      "title": "Confusion"
+      "title": "Confusion",
+      "key": "9m",
+      "key_source": "yoyaku"
      },
      {
       "n": "A3",
@@ -787,7 +795,8 @@
       "key": "10d",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.259
+      "bpm_conf": 2.259,
+      "openkey": "10d"
      }
     ],
     "B": [
@@ -798,7 +807,8 @@
       "key": "9d",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 1.891
+      "bpm_conf": 1.891,
+      "openkey": "9d"
      },
      {
       "n": "B2",
@@ -808,7 +818,8 @@
       "bpm_source": "essentia",
       "key_source": "essentia",
       "bpm_conf": 2.588,
-      "bpm_note": "half-tempo reading, doubled"
+      "bpm_note": "half-tempo reading, doubled",
+      "openkey": "9m"
      },
      {
       "n": "B3",
@@ -817,7 +828,8 @@
       "key": "3m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 3.217
+      "bpm_conf": 3.217,
+      "openkey": "12m"
      }
     ],
     "C": [
@@ -828,7 +840,8 @@
       "key": "2m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 3.144
+      "bpm_conf": 3.144,
+      "openkey": "11m"
      },
      {
       "n": "C2",
@@ -837,7 +850,8 @@
       "key": "4m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.896
+      "bpm_conf": 2.896,
+      "openkey": "1m"
      },
      {
       "n": "C3",
@@ -846,7 +860,8 @@
       "key": "9m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.942
+      "bpm_conf": 2.942,
+      "openkey": "6m"
      }
     ],
     "D": [
@@ -857,11 +872,14 @@
       "key": "2m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 1.968
+      "bpm_conf": 1.968,
+      "openkey": "11m"
      },
      {
       "n": "D2",
-      "title": "Ethereal"
+      "title": "Ethereal",
+      "key": "6m",
+      "key_source": "yoyaku"
      },
      {
       "n": "D3",
@@ -871,7 +889,8 @@
       "bpm_source": "essentia",
       "key_source": "essentia",
       "bpm_conf": 1.381,
-      "bpm_note": "half-tempo reading, doubled"
+      "bpm_note": "half-tempo reading, doubled",
+      "openkey": "12d"
      }
     ]
    },
@@ -901,7 +920,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/asben/26782249",
       "key": "Eb Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "10d"
      },
      {
       "n": "A2",
@@ -911,7 +931,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/plune/26782140",
       "key": "Ab Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "6m"
      },
      {
       "n": "A3",
@@ -921,7 +942,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/laguna/26782251",
       "key": "G Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "2d"
      },
      {
       "n": "A4",
@@ -931,7 +953,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/new-life-original-mix/1905550",
       "key": "C Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "10m"
      },
      {
       "n": "A5",
@@ -941,7 +964,8 @@
       "key": "10m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.726
+      "bpm_conf": 2.726,
+      "openkey": "7m"
      },
      {
       "n": "A6",
@@ -951,7 +975,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/chrone-original-mix/26782182",
       "key": "C Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "1d"
      }
     ],
     "B": [
@@ -963,7 +988,8 @@
       "key": "5m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 3.441
+      "bpm_conf": 3.441,
+      "openkey": "2m"
      },
      {
       "n": "B2",
@@ -981,7 +1007,8 @@
       "key": "4d",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 1.831
+      "bpm_conf": 1.831,
+      "openkey": "4d"
      },
      {
       "n": "B4",
@@ -999,7 +1026,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/bowed/26782259",
       "key": "Eb Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "7m"
      },
      {
       "n": "B6",
@@ -1009,7 +1037,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/placid/26782260",
       "key": "Db Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "5m"
      }
     ]
    },
@@ -1076,7 +1105,7 @@
       "bpm": 114.73,
       "key": 5,
       "mode": "A",
-      "openkey": "5m",
+      "openkey": "10m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -1090,7 +1119,8 @@
       "key": "1m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 3.426
+      "bpm_conf": 3.426,
+      "openkey": "10m"
      }
     ]
    },
@@ -1164,7 +1194,8 @@
       "key": "7d",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.475
+      "bpm_conf": 2.475,
+      "openkey": "7d"
      }
     ],
     "B": [
@@ -1206,7 +1237,7 @@
       "bpm": 134.0,
       "key": 6,
       "mode": "A",
-      "openkey": "6m",
+      "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -1216,7 +1247,7 @@
       "bpm": 134.0,
       "key": 5,
       "mode": "A",
-      "openkey": "5m",
+      "openkey": "10m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -1228,7 +1259,7 @@
       "bpm": 136.0,
       "key": 6,
       "mode": "A",
-      "openkey": "6m",
+      "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -1238,7 +1269,7 @@
       "bpm": 126.0,
       "key": 6,
       "mode": "A",
-      "openkey": "6m",
+      "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -1268,7 +1299,7 @@
       "bpm": 92.0,
       "key": 7,
       "mode": "A",
-      "openkey": "7m",
+      "openkey": "12m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -1279,7 +1310,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
       "key": "12m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "9m"
      },
      {
       "n": "A3",
@@ -1288,7 +1320,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
       "key": "4m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "1m"
      },
      {
       "n": "A4",
@@ -1297,7 +1330,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
       "key": "4m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "1m"
      },
      {
       "n": "A5",
@@ -1306,7 +1340,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
       "key": "4m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "1m"
      }
     ],
     "B": [
@@ -1317,7 +1352,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
       "key": "1m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "10m"
      },
      {
       "n": "B2",
@@ -1326,7 +1362,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
       "key": "3m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "12m"
      },
      {
       "n": "B3",
@@ -1335,7 +1372,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
       "key": "1d",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "1d"
      },
      {
       "n": "B4",
@@ -1344,7 +1382,8 @@
       "key": "4m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.611
+      "bpm_conf": 2.611,
+      "openkey": "1m"
      },
      {
       "n": "B5",
@@ -1353,7 +1392,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/ghia-tender-rain-lp-edge043/",
       "key": "4m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "1m"
      }
     ]
    },
@@ -1383,7 +1423,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/bxl-original-mix/10961342",
       "key": "A Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "1m"
      },
      {
       "n": "A2",
@@ -1393,7 +1434,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/caligo/10961343",
       "key": "Ab Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "6m"
      }
     ],
     "B": [
@@ -1405,7 +1447,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/live-with-it/10961344",
       "key": "Eb Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "10d"
      },
      {
       "n": "B2",
@@ -1415,7 +1458,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/slink/10961345",
       "key": "E Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "2m"
      }
     ]
    },
@@ -1443,7 +1487,7 @@
       "bpm": 137.0,
       "key": 8,
       "mode": "B",
-      "openkey": "8d",
+      "openkey": "1d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -1453,7 +1497,7 @@
       "bpm": 146.0,
       "key": 1,
       "mode": "A",
-      "openkey": "1m",
+      "openkey": "6m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -1465,7 +1509,7 @@
       "bpm": 133.0,
       "key": 9,
       "mode": "B",
-      "openkey": "9d",
+      "openkey": "2d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -1475,7 +1519,7 @@
       "bpm": 128.0,
       "key": 11,
       "mode": "A",
-      "openkey": "11m",
+      "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -1506,7 +1550,8 @@
       "key": "3m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.317
+      "bpm_conf": 2.317,
+      "openkey": "12m"
      },
      {
       "n": "A2",
@@ -1515,7 +1560,8 @@
       "key": "4m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.96
+      "bpm_conf": 2.96,
+      "openkey": "1m"
      },
      {
       "n": "A3",
@@ -1524,7 +1570,8 @@
       "key": "3m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.317
+      "bpm_conf": 2.317,
+      "openkey": "12m"
      },
      {
       "n": "A4",
@@ -1539,15 +1586,20 @@
       "key": "4m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.834
+      "bpm_conf": 2.834,
+      "openkey": "1m"
      },
      {
       "n": "B2",
-      "title": "Kung Fu Girl"
+      "title": "Kung Fu Girl",
+      "key": "2d",
+      "key_source": "yoyaku"
      },
      {
       "n": "B3",
-      "title": "Da Boogie Mane"
+      "title": "Da Boogie Mane",
+      "key": "1d",
+      "key_source": "yoyaku"
      },
      {
       "n": "B4",
@@ -1556,7 +1608,8 @@
       "key": "3m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 3.448
+      "bpm_conf": 3.448,
+      "openkey": "12m"
      }
     ]
    },
@@ -1585,7 +1638,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/take-you-ii-original-mix/10055937",
       "key": "E Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "2m"
      },
      {
       "n": "A2",
@@ -1594,13 +1648,16 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/inutile/14675483",
       "key": "A Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "1m"
      }
     ],
     "B": [
      {
       "n": "B1",
-      "title": "Ambivalent"
+      "title": "Ambivalent",
+      "key": "8m",
+      "key_source": "yoyaku"
      },
      {
       "n": "B2",
@@ -1609,7 +1666,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/external-signal-processor/14675489",
       "key": "E Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "2m"
      }
     ]
    },
@@ -1644,7 +1702,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/gazzillion-ear-feat/5139373",
       "key": "F Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "12d"
      },
      {
       "n": "A3",
@@ -1659,7 +1718,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/yessir/22726399",
       "key": "Db Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "8d"
      },
      {
       "n": "A5",
@@ -1686,7 +1746,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/batty-boyz/29049070",
       "key": "Ab Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "6m"
      },
      {
       "n": "B9",
@@ -1708,7 +1769,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/still-dope-feat-empress-starhh-original-mix/5123428",
       "key": "Bb Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "11d"
      },
      {
       "n": "C12",
@@ -1730,7 +1792,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/that-s-that-original-mix/5123425",
       "key": "Eb Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "7m"
      },
      {
       "n": "D15",
@@ -1774,7 +1837,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/mercedes/20046630",
       "key": "C Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "1d"
      },
      {
       "n": "A2",
@@ -1783,7 +1847,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/synthetic-squashies/20046632",
       "key": "B Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "3m"
      },
      {
       "n": "A3",
@@ -1792,7 +1857,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/johnnys-bong-rip/19459879",
       "key": "E Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "2m"
      }
     ],
     "B": [
@@ -1803,7 +1869,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/squidwards-viola/20046636",
       "key": "E Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "5d"
      },
      {
       "n": "B2",
@@ -1812,7 +1879,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/teen-frogue/20046639",
       "key": "Gb Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "7d"
      },
      {
       "n": "B3",
@@ -1821,7 +1889,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/ainsliens/20046641",
       "key": "Gb Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "4m"
      }
     ]
    },
@@ -1891,7 +1960,8 @@
       "key": "5m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.471
+      "bpm_conf": 2.471,
+      "openkey": "2m"
      },
      {
       "n": "A2",
@@ -1899,7 +1969,7 @@
       "bpm": 140.0,
       "key": 8,
       "mode": "A",
-      "openkey": "8m",
+      "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      }
@@ -1912,7 +1982,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/jogi/16732632",
       "key": "Ab Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "6m"
      },
      {
       "n": "B2",
@@ -1944,7 +2015,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/art-department-paper-cuts-ep-rwx028g/",
       "key": "2m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "11m"
      },
      {
       "n": "A2",
@@ -1953,7 +2025,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/art-department-paper-cuts-ep-rwx028g/",
       "key": "12d",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "12d"
      }
     ],
     "B": [
@@ -1964,7 +2037,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/art-department-paper-cuts-ep-rwx028g/",
       "key": "4m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "1m"
      },
      {
       "n": "B2",
@@ -1973,7 +2047,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/art-department-paper-cuts-ep-rwx028g/",
       "key": "4m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "1m"
      }
     ]
    },
@@ -2002,7 +2077,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/rock-wit-u-yoruba-soul-mix-dub/11484621",
       "key": "D# Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "7m"
      }
     ],
     "B": [
@@ -2014,7 +2090,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/rock-wit-u-yoruba-soul-mix-dub/11484621",
       "key": "D# Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "7m"
      }
     ]
    },
@@ -2044,7 +2121,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/go42/",
       "key": "6m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "3m"
      }
     ],
     "B": [
@@ -2056,7 +2134,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/go42/",
       "key": "7d",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "7d"
      },
      {
       "n": "B2",
@@ -2066,7 +2145,8 @@
       "bpm_source": "yoyaku",
       "bpm_url": "https://yoyaku.io/release/go42/",
       "key": "1m",
-      "key_source": "yoyaku"
+      "key_source": "yoyaku",
+      "openkey": "10m"
      }
     ]
    },
@@ -2095,7 +2175,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/choices/28541882",
       "key": "Bb Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "11d"
      },
      {
       "n": "A2",
@@ -2105,7 +2186,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/hot-sauce/28541883",
       "key": "Eb Minor",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "7m"
      }
     ],
     "B": [
@@ -2117,7 +2199,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/flu/28541884",
       "key": "C Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "1d"
      },
      {
       "n": "B2",
@@ -2127,7 +2210,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/gumo/28541885",
       "key": "B Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "6d"
      }
     ]
    },
@@ -2156,7 +2240,7 @@
       "bpm": 137.0,
       "key": 4,
       "mode": "A",
-      "openkey": "4m",
+      "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -2169,7 +2253,8 @@
       "bpm_source": "essentia",
       "key_source": "essentia",
       "bpm_conf": 3.331,
-      "bpm_note": "half-tempo reading, doubled"
+      "bpm_note": "half-tempo reading, doubled",
+      "openkey": "9m"
      }
     ],
     "B": [
@@ -2180,7 +2265,7 @@
       "bpm": 137.0,
       "key": 4,
       "mode": "A",
-      "openkey": "4m",
+      "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox"
      },
@@ -2192,7 +2277,8 @@
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/drumhell/19395906",
       "key": "Eb Major",
-      "key_source": "beatport"
+      "key_source": "beatport",
+      "openkey": "10d"
      }
     ]
    },
@@ -2221,7 +2307,8 @@
       "key": "3m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.858
+      "bpm_conf": 2.858,
+      "openkey": "12m"
      },
      {
       "n": "A2",
@@ -2230,7 +2317,8 @@
       "key": "3d",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 3.456
+      "bpm_conf": 3.456,
+      "openkey": "3d"
      }
     ],
     "B": [
@@ -2241,7 +2329,8 @@
       "key": "5m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 2.29
+      "bpm_conf": 2.29,
+      "openkey": "2m"
      },
      {
       "n": "B2",
@@ -2250,7 +2339,8 @@
       "key": "1m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 1.25
+      "bpm_conf": 1.25,
+      "openkey": "10m"
      }
     ],
     "C": [
@@ -2261,7 +2351,8 @@
       "key": "3d",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 3.578
+      "bpm_conf": 3.578,
+      "openkey": "3d"
      },
      {
       "n": "C2",
@@ -2270,7 +2361,8 @@
       "key": "7m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 1.655
+      "bpm_conf": 1.655,
+      "openkey": "4m"
      },
      {
       "n": "C3",
@@ -2279,7 +2371,8 @@
       "key": "10m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 1.825
+      "bpm_conf": 1.825,
+      "openkey": "7m"
      }
     ],
     "D": [
@@ -2290,7 +2383,8 @@
       "key": "4d",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 3.579
+      "bpm_conf": 3.579,
+      "openkey": "4d"
      },
      {
       "n": "D2",
@@ -2299,7 +2393,8 @@
       "key": "9m",
       "bpm_source": "essentia",
       "key_source": "essentia",
-      "bpm_conf": 3.882
+      "bpm_conf": 3.882,
+      "openkey": "6m"
      }
     ]
    },

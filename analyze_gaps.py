@@ -34,15 +34,13 @@ ALIAS = {"DB": "C#", "EB": "D#", "GB": "F#", "AB": "G#", "BB": "A#", "CB": "B", 
 
 
 def openkey(key, scale):
-    """Essentia spelling -> Open Key. Both sides need enharmonics: a real run
-    returns C# from a minor profile and Db from a major one."""
-    k = (key or "").upper().replace("♯", "#").replace("♭", "B")
-    k = ALIAS.get(k, k)
-    if k not in MAJ:
-        return None
-    n = MAJ[k]
-    # Open Key: C major = 1d, C minor = 1m. Essentia's C is 1 in both tables.
-    return f"{n}{'m' if (scale or '').lower().startswith('min') else 'd'}"
+    """Essentia spelling -> Open Key, via the single converter in openkey.py.
+
+    Essentia returns C# for minor profiles and Db for major ones, so enharmonics
+    are resolved there rather than here.
+    """
+    from openkey import note_to_open
+    return note_to_open(key, scale)
 
 
 def norm(s):

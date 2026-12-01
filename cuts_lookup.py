@@ -45,12 +45,14 @@ def to_openkey(key_raw):
     if m:
         num, letter = m.group(1), m.group(2)
         if letter in "AB":
-            return num + ("d" if letter == "B" else "m")
+            from openkey import camelot_to_open
+            return camelot_to_open(num + letter)
         return num + letter
     mode = "min" if re.search(r"min", k, re.I) else "maj"
     letter = re.sub(r"(maj|min|major|minor)", "", k, flags=re.I).strip()
     cam = bp_mod.camelot(letter, mode) if letter else None
-    return (cam[:-1] + ("d" if cam.endswith("B") else "m")) if cam else None
+    from openkey import camelot_to_open
+    return camelot_to_open(cam) if cam else None
 
 
 def parse_page(text):

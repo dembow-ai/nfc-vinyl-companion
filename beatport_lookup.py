@@ -91,7 +91,7 @@ def parse_track(text):
         "bpm": float(b.group(1)),
         "key_musical": f"{letter} {mode}",
         "camelot": cam,
-        "openkey": (cam[:-1] + ("d" if cam.endswith("B") else "m")) if cam else None,
+        "openkey": _cam_to_open(cam),
     }
 
 
