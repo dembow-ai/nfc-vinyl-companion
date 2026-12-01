@@ -198,28 +198,53 @@ def exa(query, domains, n=5, chars=1400, retries=2):
 
 
 def slug_words(url):
-    m = re.search(r"/(?:track|release|title|artist)/([^/?#]+)", url or "")
-    return norm(m.group(1).replace("-", " ")) if m else ""
+    """Whatever the URL says, minus punctuation. Beatport uses /track/<slug>/<id>,
+    songbpm /@artist/<slug>, tunebat /Info/<Title-Artist>/<id> — all of them carry
+    the words, just at different depths."""
+    path = re.sub(r"^https?://[^/]+", "", url or "")
+    return norm(path.replace("-", " ").replace("/", " "))
+
+
+def _tokens(s):
+    return [t for t in norm(s).split() if len(t) > 1]
+
+
+def title_score(cut, hay):
+    """Share of a cut's title tokens present in the haystack.
+
+    Catalogues spell titles differently — Discogs prints 'Gazzillion Ear',
+    Spotify-derived sites 'Gazillion Ear' — so an exact string test rejects the
+    right answer. Scoring tolerates a typo or an extra word but still refuses a
+    result that merely shares one common word.
+    """
+    toks = _tokens(cut)
+    if not toks:
+        return 0.0
+    return sum(1 for t in toks if t in hay) / len(toks)
 
 
 def exa_track_hit(source, domains, artist, title):
-    """Only counts when BOTH title and artist appear — a loose search happily
-    returns another artist's same-named track, which is how a wrong BPM gets
-    onto a sleeve."""
-    for res in exa(f'{artist} "{title}" BPM key', domains):
+    """Accept a result only when the title scores high AND the artist is present.
+    A loose search happily returns another artist's same-named track, which is
+    how a wrong BPM ends up printed on a sleeve."""
+    for res in exa(f'{artist} "{title}" BPM key', domains, chars=2600):
         url = res.get("url") or ""
         text = (res.get("text") or "").replace("\n", " ")
-        slug = slug_words(url)
-        head = norm(text[:400])
-        wt, wa = norm(title), norm(artist)
-        if not wt or not (wt in slug or wt in head):
+        hay = slug_words(url) + " " + norm(text)
+        if title_score(title, hay) < 0.6:
             continue
-        if wa and not (wa in slug or wa in head):
+        at = _tokens(artist)
+        if at and not any(t in hay for t in at):
             continue
         m = BPM_RE.search(text)
         bpm = int(m.group(1)) if m and 60 <= int(m.group(1)) <= 200 else None
         k = KEY_RE.search(text)
         key = re.sub(r"\s+", " ", k.group(1)).title() if k else None
+        if not bpm:
+            # tunebat/songbpm put the number in the body, not near 'BPM:' labels
+            m2 = re.search(r"(\d{2,3})\s*BPM", text, re.I)
+            if m2 and 60 <= int(m2.group(1)) <= 200:
+                bpm = int(m2.group(1))
         if bpm or key:
             return {"source": source, "url": url, "bpm": bpm, "key": key,
                     "snippet": text[:180]}

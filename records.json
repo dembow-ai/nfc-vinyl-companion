@@ -916,12 +916,22 @@
      {
       "n": "A3",
       "title": "Laguna",
-      "dur": "3:01"
+      "dur": "3:01",
+      "bpm": 110,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/laguna/26782251",
+      "key": "G Major",
+      "key_source": "beatport"
      },
      {
       "n": "A4",
       "title": "New Life",
-      "dur": "3:21"
+      "dur": "3:21",
+      "bpm": 132,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/new-life-original-mix/1905550",
+      "key": "C Minor",
+      "key_source": "beatport"
      },
      {
       "n": "A5",
@@ -976,17 +986,30 @@
      {
       "n": "B4",
       "title": "Cobbler",
-      "dur": "3:04"
+      "dur": "3:04",
+      "bpm": 121,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/release/st-patricks-day-30-irish-pub-favorites/5853377"
      },
      {
       "n": "B5",
       "title": "Bowed",
-      "dur": "3:37"
+      "dur": "3:37",
+      "bpm": 135,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/bowed/26782259",
+      "key": "Eb Minor",
+      "key_source": "beatport"
      },
      {
       "n": "B6",
       "title": "Placid",
-      "dur": "2:00"
+      "dur": "2:00",
+      "bpm": 111,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/placid/26782260",
+      "key": "Db Minor",
+      "key_source": "beatport"
      }
     ]
    },
@@ -1557,7 +1580,12 @@
     "A": [
      {
       "n": "A1",
-      "title": "Walk"
+      "title": "Walk",
+      "bpm": 77,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/take-you-ii-original-mix/10055937",
+      "key": "E Minor",
+      "key_source": "beatport"
      },
      {
       "n": "A2",
@@ -1626,7 +1654,12 @@
      {
       "n": "A4",
       "title": "Yessir!",
-      "dur": "2:34"
+      "dur": "2:34",
+      "bpm": 135,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/yessir/22726399",
+      "key": "Db Major",
+      "key_source": "beatport"
      },
      {
       "n": "A5",
@@ -1874,7 +1907,12 @@
     "B": [
      {
       "n": "B1",
-      "title": "Jogi"
+      "title": "Jogi",
+      "bpm": 124,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/jogi/16732632",
+      "key": "Ab Minor",
+      "key_source": "beatport"
      },
      {
       "n": "B2",
@@ -1959,14 +1997,24 @@
      {
       "n": "A",
       "title": "Rock Wit U (Yoruba Soul Mix - Edit)",
-      "dur": "3:49"
+      "dur": "3:49",
+      "bpm": 125,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/rock-wit-u-yoruba-soul-mix-dub/11484621",
+      "key": "D# Minor",
+      "key_source": "beatport"
      }
     ],
     "B": [
      {
       "n": "B",
       "title": "Rock Wit U (Yoruba Soul Dub Mix - Edit)",
-      "dur": "3:50"
+      "dur": "3:50",
+      "bpm": 125,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/rock-wit-u-yoruba-soul-mix-dub/11484621",
+      "key": "D# Minor",
+      "key_source": "beatport"
      }
     ]
    },
@@ -2042,24 +2090,44 @@
      {
       "n": "A1",
       "title": "Choices",
-      "dur": "6:20"
+      "dur": "6:20",
+      "bpm": 126,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/choices/28541882",
+      "key": "Bb Major",
+      "key_source": "beatport"
      },
      {
       "n": "A2",
       "title": "Hot Sauce",
-      "dur": "6:48"
+      "dur": "6:48",
+      "bpm": 127,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/hot-sauce/28541883",
+      "key": "Eb Minor",
+      "key_source": "beatport"
      }
     ],
     "B": [
      {
       "n": "B1",
       "title": "Flu",
-      "dur": "6:20"
+      "dur": "6:20",
+      "bpm": 124,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/flu/28541884",
+      "key": "C Major",
+      "key_source": "beatport"
      },
      {
       "n": "B2",
       "title": "Gumo",
-      "dur": "6:00"
+      "dur": "6:00",
+      "bpm": 127,
+      "bpm_source": "beatport",
+      "bpm_url": "https://www.beatport.com/track/gumo/28541885",
+      "key": "B Major",
+      "key_source": "beatport"
      }
     ]
    },

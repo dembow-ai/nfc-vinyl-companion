@@ -47,8 +47,12 @@ def best_hit(entry):
     return sorted(hits, key=lambda h: RANK.get(h["source"], 0), reverse=True)[0]
 
 
+WEAK = {"tunebat", "songbpm"}
+
+
 def main():
     apply = "--apply" in sys.argv
+    include_weak = "--include-weak" in sys.argv
     data = load(REC, None)
     verified = load(VERIFY, {})
     if not data:
@@ -58,6 +62,7 @@ def main():
 
     filled = skipped = 0
     conflicts = []
+    held = []
     for rec in data["records"]:
         for side, cuts in rec["sides"].items():
             for c in cuts:
@@ -86,6 +91,14 @@ def main():
 
                 if not hit.get("bpm"):
                     continue
+                # A lone Spotify-derived number is a lead, not a fact. Hold it
+                # for review unless explicitly asked for.
+                if hit["source"] in WEAK and not include_weak:
+                    held.append({"id": rec["id"], "cut": str(c["n"]), "title": c["title"],
+                                 "record": f"{rec.get('artist')} — {rec.get('title')}",
+                                 "bpm": hit["bpm"], "key": hit.get("key"),
+                                 "source": hit["source"], "url": hit.get("url")})
+                    continue
 
                 if apply:
                     c["bpm"] = hit["bpm"]
@@ -103,10 +116,16 @@ def main():
 
     os.makedirs(RES, exist_ok=True)
     json.dump(conflicts, open(CONFLICTS, "w"), indent=1, ensure_ascii=False)
+    json.dump(held, open(os.path.join(RES, "pending_review.json"), "w"),
+              indent=1, ensure_ascii=False)
 
     verb = "filled" if apply else "would fill"
     print(f"{verb} {filled} cuts · left {skipped} existing values alone · "
-          f"{len(conflicts)} conflicts -> {CONFLICTS}")
+          f"{len(conflicts)} conflicts · {len(held)} held for review")
+    if held:
+        print("  held (single Spotify-derived source — run with --include-weak to accept):")
+        for h in held[:10]:
+            print(f"    {h['record'][:26]:26s} {h['cut']:3s} {h['title'][:22]:22s} {h['bpm']} [{h['source']}]")
     for cf in conflicts[:12]:
         print(f"  ⚠ {cf['record'][:28]:28s} {cf['cut']:3s} {cf['title'][:24]:24s} "
               f"{cf['existing_bpm']} ({cf['existing_source']}) vs {cf['online_bpm']} "
