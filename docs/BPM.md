@@ -37,13 +37,27 @@ windows so a long side does not hold the whole STFT in memory.
 
 | detector | exact | ±1 BPM | octave errors | wrong | median abs error | per track |
 |---|---|---|---|---|---|---|
-| **Beat This!** | **83.8%** | 83.8% | **4** | 2 | **0.02 BPM** | 7.4 s |
-| Essentia multifeature | 81.1% | 81.1% | 6 | 1 | 0.03 BPM | 1.7 s |
-| Essentia degara | 78.4% | 83.8% | 5 | 1 | 0.05 BPM | 0.5 s |
+| **Beat This!** | **83.8%** | 83.8% | **4** | 2 | **0.02 BPM** | 5.5 s |
+| Essentia multifeature | 81.1% | 81.1% | 6 | 1 | 0.03 BPM | 1.3 s |
+| Essentia BeatTrackerMultiFeature | 81.1% | 81.1% | 6 | 1 | 0.03 BPM | 1.1 s |
+| Essentia degara | 78.4% | 83.8% | 5 | 1 | 0.05 BPM | 0.4 s |
 
 Essentia multifeature is closer than its reputation suggested — 81% — and it is
 4× faster. On this crate they fail on *different* tracks, which is why the
 pipeline keeps both and records their agreement rather than picking one.
+
+Two cautions about that table:
+
+- **The three Essentia rows are one opinion, not three.** They share the same
+  onset-detection machinery and beat-tracking family, so their agreement is
+  correlation, not confirmation. Only Beat This! (a neural beat grid) versus
+  Essentia (ODF + autocorrelation/comb) counts as a genuine cross-family check.
+  The same mistake made the key comparison useless: four Essentia key profiles
+  agreed with each other and were wrong together.
+- `BeatTrackerMultiFeature` returned 0/37 in two earlier runs because it returns
+  `(beats, confidence)` in this build and the wrapper unpacked four values — the
+  exception was being scored as a miss. A benchmark that converts crashes into
+  misses grades itself, so exceptions must fail the run.
 
 ## Octave ambiguity is the real limit, and it is not a bug
 

@@ -106,7 +106,9 @@ def d_essentia_beatmultifeature(path, max_seconds):
     audio = es.MonoLoader(filename=path, sampleRate=44100)()
     if max_seconds:
         audio = audio[: int(max_seconds * 44100)]
-    beats, conf, _b, _i = es.BeatTrackerMultiFeature()(audio)
+    # returns exactly (beats, confidence) in this build; unpacking four values
+    # raised, and the exception was being scored as a miss instead of a failure
+    beats, conf = es.BeatTrackerMultiFeature()(audio)
     import numpy as np
     if len(beats) < 8:
         return {"bpm": None, "confidence": round(float(conf), 2)}
@@ -122,6 +124,12 @@ def d_beatthis(path, max_seconds):
     r = beatthis_bpm.analyze(path, max_seconds=max_seconds)
     return {"bpm": r["bpm"], "confidence": r["confidence"]}
 
+
+# Short labels for the per-cut line. Truncating the name to four characters
+# printed "beat:" for both beatthis and beatmultifeature, so the two columns
+# looked identical while holding different numbers.
+SHORT = {"beatthis": "bthi", "multifeature": "mul", "degara": "deg",
+         "beatmultifeature": "btmf"}
 
 DETECTORS = {
     "beatthis": d_beatthis,
@@ -170,7 +178,8 @@ def main():
             out["ms"] = int((time.time() - t0) * 1000)
             out["verdict"] = classify(out.get("bpm"), r["truth"])
             r.setdefault("results", {})[name] = out
-            line += f"  {name[:4]}:{str(out.get('bpm') or '-'):>7s}{out['verdict'][:4]:>5s}"
+            label = SHORT.get(name, name[:4])
+            line += f"  {label}:{str(out.get('bpm') or '-'):>7s}{out['verdict'][:4]:>5s}"
         print(line, flush=True)
 
     print("\n" + "=" * 84)
