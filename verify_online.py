@@ -222,7 +222,7 @@ def title_score(cut, hay):
     return sum(1 for t in toks if t in hay) / len(toks)
 
 
-def exa_track_hit(source, domains, artist, title):
+def exa_track_hit(source, domains, artist, title, label=None, catno=None):
     """Accept a result only when the title scores high AND the artist is present.
     A loose search happily returns another artist's same-named track, which is
     how a wrong BPM ends up printed on a sleeve."""
@@ -239,6 +239,24 @@ def exa_track_hit(source, domains, artist, title):
         at = _tokens(artist)
         if at and not any(t in hay for t in at):
             continue
+
+        # Release identity, not just a matching title. Three different records
+        # every year contain a track called "Choices" or "Walk" — a title match
+        # picked whichever came first, and that is how 77 BPM landed on a 140
+        # BPM dubstep record. The Discogs label and catalog number are printed on
+        # Beatport pages, so they settle identity exactly.
+        if catno and norm(catno).replace(" ", "") in norm(text).replace(" ", ""):
+            pass                                  # catalog number is conclusive
+        elif label:
+            # Only a contradiction counts. Beatport prints "Label: ..." on track
+            # pages; tunebat prints none at all, and some pages omit it — an
+            # absent label is not evidence against, so it must not reject.
+            printed = re.search(r"Label:?\s*([^|]{2,60})", text)
+            if printed:
+                lab_tokens = [t for t in norm(label).split() if len(t) > 2]
+                page = norm(printed.group(1))
+                if lab_tokens and not any(t in page for t in lab_tokens):
+                    continue
         m = BPM_RE.search(text)
         bpm = int(m.group(1)) if m and 60 <= int(m.group(1)) <= 200 else None
         k = KEY_RE.search(text)

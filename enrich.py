@@ -109,11 +109,15 @@ def ask(cut, rec, cache):
     rid = str(rec["id"])
     key = f"{rid}|{cut['_side']}|{cut['n']}"
     with _lock:
-        if key in cache:
-            return key, cache[key], True
-
-    answers = {}
+        cached = cache.get(key)
+    if cached:
+        stale = [n for n, a in cached.items() if str(a.get("note", "")).startswith("error")]
+        if not stale:
+            return key, cached, True
+    answers = dict(cached or {})
     for name, fn, _cost in CHAIN:
+        if name in answers and name not in stale:
+            continue
         try:
             answers[name] = fn(rec.get("artist") or "", cut["title"],
                                rec.get("title") or "", cut)
@@ -191,6 +195,9 @@ def main():
         known = [c["bpm"] for cs in rec["sides"].values() for c in cs if c.get("bpm")]
         for side, cuts in rec["sides"].items():
             for c in cuts:
+                c["_rid"] = rec["id"]
+                c["_label"] = rec.get("label")
+                c["_cat"] = rec.get("cat")
                 if c.get("bpm") and not args.apply:
                     continue
                 if c.get("bpm"):

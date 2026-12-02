@@ -103,7 +103,8 @@ def m_deezer(artist, title, album, cut):
 
 def m_beatport(artist, title, album, cut):
     """DJ-facing authority. Only reachable through Exa — the site is Cloudflared."""
-    h = vo.exa_track_hit("beatport", ["beatport.com"], artist, title)
+    h = vo.exa_track_hit("beatport", ["beatport.com"], artist, title,
+                         label=cut.get("_label"), catno=cut.get("_cat"))
     if not h:
         return {"bpm": None, "key": None, "note": "no indexed page"}
     return {"bpm": h.get("bpm"), "key": h.get("key"), "note": h.get("url", "")[-40:]}
@@ -111,6 +112,8 @@ def m_beatport(artist, title, album, cut):
 
 def m_tunebat(artist, title, album, cut):
     """Spotify-derived aggregator. The source that produced 174 for an 87 BPM track."""
+    # No label check here: tunebat and songbpm do not print a label or catalog
+    # number, so demanding one would reject every hit instead of verifying it.
     h = vo.exa_track_hit("tunebat", ["tunebat.com", "songbpm.com"], artist, title)
     if not h:
         return {"bpm": None, "key": None, "note": "no indexed page"}
@@ -166,6 +169,8 @@ def main():
                     c["_side"] = side
                     c["_artist"] = rec["artist"]
                     c["_album"] = rec["title"]
+                    c["_label"] = rec.get("label")
+                    c["_cat"] = rec.get("cat")
                     pool.append(c)
 
     random.seed(args.seed)

@@ -56,6 +56,36 @@ settles 69 vs 138 better than any ranking between sources.
 Keys are stricter still: they cannot be cross-checked the way tempos can, so a
 key is only written when two sources agree on it.
 
+## Identity: the failure that looked like a wrong tempo
+
+Beatport carries several records with a track of the same name — three different
+releases all have a "Choices", three have a "Jogi". Picking the first title match
+is how a 140 BPM dubstep cut gets labelled 77 BPM. Two independent checks now
+guard against it:
+
+- **Title tokens** must cover ≥60% of the cut title, and an artist token must be
+  present. This alone killed the worst candidates in probing.
+- **Label / catalog number.** Discogs gives every record a label and a catalog
+  number, and Beatport prints both. `WOLFEP086` and `MEDI118` appear verbatim on
+  the release pages. A hit is rejected only on *contradiction* — a page that
+  prints a different label — never for merely omitting one, because tunebat and
+  some older pages carry no label at all.
+
+Honest note: on the 24-cut remeasure after adding identity checks, beatport held
+at 69% precision (13 hits) and nothing else moved. The guard is cheap insurance
+against a catastrophic mislabel, not a measured accuracy gain — the title-token
+scoring was doing the heavy lifting already.
+
+## Two pitfalls found while running it
+
+- **Never cache an error as an answer.** A missing internal field made every
+  yoyaku lookup fail once; the failures were cached, so later runs silently saw
+  "no yoyaku data" instead of a bug. Cached entries whose note starts with
+  "error" are now retried.
+- **One pass over `records.json` must not rely on attributes a caller forgot to
+  set.** The yoyaku matcher needs the record id on the cut; bench set it, the
+  pipeline did not.
+
 ## What this cannot fix
 
 Coverage is limited by what the sources carry, not by the pipeline. Of 35
