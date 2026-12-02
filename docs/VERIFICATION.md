@@ -18,20 +18,25 @@ Rekordbox tempo is already known, asks every source, and sorts the answers into
 five outcomes: same (±0.5), near (±1.0), octave (2× or ½× — the same pulse at a
 different metrical level), wrong, and miss.
 
-## Measured on 40 known cuts
+## Measured on known cuts
+
+Final run of the shipping matcher (identity checks on, tunebat unfiltered),
+24 cuts sampled one per record:
 
 | source | hits | precision | median latency | cost |
 |---|---|---|---|---|
-| yoyaku | 17/40 | 76.5% | ~1.3 s | free (shop API) |
-| beatport (via Exa) | 19/40 | 68.4% | ~1.5 s | 1 search |
-| tunebat / songbpm (via Exa) | 16/40 | 62.5% | ~2.7 s | 1 search |
-| deezer | 3/40 | 66.7% | ~0.7 s | free |
-| traxsource (via Exa) | 0/40 | — | ~2.7 s | dropped |
-| junodownload (via Exa) | 0/40 | — | — | dropped |
+| yoyaku | 10/24 | 80.0% | ~1.7 s | free (shop API) |
+| beatport (via Exa) | 12/24 | 66.7% | ~1.7 s | 1 search |
+| tunebat / songbpm (via Exa) | 13/24 | 53.8% | ~2.2 s | 1 search |
+| deezer | 3/24 | 66.7% | ~0.6 s | free |
+| traxsource (via Exa) | 0/24 | — | ~2.7 s | dropped |
+| junodownload (via Exa) | 0/24 | — | — | dropped |
 
-Traxsource and Juno are not indexed at track level; the single Juno "hit" in
-probing came from a bestseller chart page, which is why the matcher now refuses
-URLs containing `/charts/`, `/bestsellers/`, `/genre/` or `/labels/`.
+An earlier 40-cut run before the identity checks gave the same shape: yoyaku
+76.5%, beatport 68.4%, tunebat 62.5%. Traxsource and Juno are not indexed at
+track level; the single Juno "hit" in probing came from a bestseller chart page,
+which is why the matcher now refuses URLs containing `/charts/`, `/bestsellers/`,
+`/genre/` or `/labels/`.
 
 ## The finding that shaped the pipeline
 
