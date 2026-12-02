@@ -41,6 +41,7 @@ sys.path.insert(0, ROOT)
 from sandbox.bench_methods import (             # noqa: E402
     m_yoyaku, m_deezer, m_beatport, m_tunebat,
 )
+import store                                    # noqa: E402
 
 CACHE_PATH = os.path.join(ROOT, "results", "enrich_cache.json")
 REPORT = os.path.join(ROOT, "results", "enrich_report.json")
@@ -258,7 +259,7 @@ def main():
                 if k and not c.get("key") and len(v.get("key_sources", {}).get(k, [])) >= 2:
                     c["key"] = k
                     c["key_source"] = "+".join(sorted(v["key_sources"][k]))
-    json.dump(data, open(os.path.join(ROOT, "records.json"), "w"), indent=1, ensure_ascii=False)
+    store.save(data)
     cuts = [c for r in data["records"] for cs in r["sides"].values() for c in cs]
     print(f"wrote {written} · bpm {sum(1 for c in cuts if c.get('bpm'))}/{len(cuts)} · "
           f"key {sum(1 for c in cuts if c.get('key'))}/{len(cuts)}")

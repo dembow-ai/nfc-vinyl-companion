@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The tests deliberately avoid essentia and onnxruntime: those are heavy,
+      # platform-specific, and only needed for analysis. Scheduling logic, the
+      # schema and the atomic store are pure Python and must stay that way.
+      - name: Install minimal deps
+        run: pip install numpy
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: records.json passes the schema
+        run: python store.py
+
+      # dist/ is committed so the site deploys from the repo alone. If a source
+      # change alters the build, the committed output is stale — fail here
+      # rather than discovering it on a deploy.
+      - name: Build is reproducible and committed
+        run: |
+          python build.py
+          if [ -n "$(git status --porcelain dist)" ]; then
+            echo "::error::dist/ is out of date — run python build.py and commit the result"
+            git status --porcelain dist | head -40
+            exit 1
+          fi

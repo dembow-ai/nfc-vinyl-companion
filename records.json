@@ -24,27 +24,27 @@
       "n": "A1",
       "title": "Fourier Dust",
       "bpm": 132.0,
-      "key": 2,
-      "mode": "A",
+      "key": "7m",
       "openkey": "7m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Upstairs//Downstairs",
       "_cat": "U/D002",
-      "_rid": "38978342"
+      "_rid": "38978342",
+      "camelot": "2A"
      },
      {
       "n": "A2",
       "title": "Illusion",
       "bpm": 135.0,
-      "key": 9,
-      "mode": "A",
+      "key": "2m",
       "openkey": "2m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Upstairs//Downstairs",
       "_cat": "U/D002",
-      "_rid": "38978342"
+      "_rid": "38978342",
+      "camelot": "9A"
      }
     ],
     "B": [
@@ -52,27 +52,27 @@
       "n": "B1",
       "title": "Chasm",
       "bpm": 138.0,
-      "key": 1,
-      "mode": "B",
+      "key": "6d",
       "openkey": "6d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Upstairs//Downstairs",
       "_cat": "U/D002",
-      "_rid": "38978342"
+      "_rid": "38978342",
+      "camelot": "1B"
      },
      {
       "n": "B2",
       "title": "Chasm (Pugilist Remix)",
       "bpm": 138.0,
-      "key": 4,
-      "mode": "A",
+      "key": "9m",
       "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Upstairs//Downstairs",
       "_cat": "U/D002",
-      "_rid": "38978342"
+      "_rid": "38978342",
+      "camelot": "4A"
      }
     ]
    },
@@ -98,27 +98,27 @@
       "n": "A1",
       "title": "Flutter",
       "bpm": 128.0,
-      "key": 11,
-      "mode": "A",
+      "key": "4m",
       "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "can you feel the sun",
       "_cat": "MOONANDSUN",
-      "_rid": "39028739"
+      "_rid": "39028739",
+      "camelot": "11A"
      },
      {
       "n": "A2",
       "title": "Love Groove",
       "bpm": 128.0,
-      "key": 7,
-      "mode": "A",
+      "key": "12m",
       "openkey": "12m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "can you feel the sun",
       "_cat": "MOONANDSUN",
-      "_rid": "39028739"
+      "_rid": "39028739",
+      "camelot": "7A"
      }
     ],
     "B": [
@@ -126,27 +126,27 @@
       "n": "B1",
       "title": "Symmetry",
       "bpm": 130.0,
-      "key": 11,
-      "mode": "A",
+      "key": "4m",
       "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "can you feel the sun",
       "_cat": "MOONANDSUN",
-      "_rid": "39028739"
+      "_rid": "39028739",
+      "camelot": "11A"
      },
      {
       "n": "B2",
       "title": "Molecule",
       "bpm": 132.0,
-      "key": 4,
-      "mode": "A",
+      "key": "9m",
       "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "can you feel the sun",
       "_cat": "MOONANDSUN",
-      "_rid": "39028739"
+      "_rid": "39028739",
+      "camelot": "4A"
      }
     ]
    },
@@ -172,27 +172,27 @@
       "n": "A1",
       "title": "Rune",
       "bpm": 162.0,
-      "key": 6,
-      "mode": "A",
+      "key": "11m",
       "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Samurai Music",
       "_cat": "SMDE58",
-      "_rid": "37845186"
+      "_rid": "37845186",
+      "camelot": "6A"
      },
      {
       "n": "A2",
       "title": "Pyre",
       "bpm": 85.0,
-      "key": 1,
-      "mode": "A",
+      "key": "6m",
       "openkey": "6m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Samurai Music",
       "_cat": "SMDE58",
-      "_rid": "37845186"
+      "_rid": "37845186",
+      "camelot": "1A"
      }
     ],
     "B": [
@@ -200,27 +200,27 @@
       "n": "B1",
       "title": "Woven",
       "bpm": 170.0,
-      "key": 11,
-      "mode": "B",
+      "key": "4d",
       "openkey": "4d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Samurai Music",
       "_cat": "SMDE58",
-      "_rid": "37845186"
+      "_rid": "37845186",
+      "camelot": "11B"
      },
      {
       "n": "B2",
       "title": "Machiavellian",
       "bpm": 85.0,
-      "key": 4,
-      "mode": "A",
+      "key": "9m",
       "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Samurai Music",
       "_cat": "SMDE58",
-      "_rid": "37845186"
+      "_rid": "37845186",
+      "camelot": "4A"
      }
     ]
    },
@@ -253,7 +253,8 @@
       "openkey": "1m",
       "_label": "down2earth.world",
       "_cat": "d2e006",
-      "_rid": "38582463"
+      "_rid": "38582463",
+      "camelot": null
      },
      {
       "n": "A2",
@@ -266,7 +267,8 @@
       "openkey": "1d",
       "_label": "down2earth.world",
       "_cat": "d2e006",
-      "_rid": "38582463"
+      "_rid": "38582463",
+      "camelot": null
      }
     ],
     "B": [
@@ -281,7 +283,8 @@
       "openkey": "4m",
       "_label": "down2earth.world",
       "_cat": "d2e006",
-      "_rid": "38582463"
+      "_rid": "38582463",
+      "camelot": null
      },
      {
       "n": "B2",
@@ -294,7 +297,8 @@
       "openkey": "11m",
       "_label": "down2earth.world",
       "_cat": "d2e006",
-      "_rid": "38582463"
+      "_rid": "38582463",
+      "camelot": null
      }
     ]
    },
@@ -320,27 +324,27 @@
       "n": "A1",
       "title": "Built In Waves",
       "bpm": 132.0,
-      "key": 1,
-      "mode": "A",
+      "key": "6m",
       "openkey": "6m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Fever AM",
       "_cat": "FAM18",
-      "_rid": "37887738"
+      "_rid": "37887738",
+      "camelot": "1A"
      },
      {
       "n": "A2",
       "title": "Bionic Alter",
       "bpm": 128.0,
-      "key": 10,
-      "mode": "A",
+      "key": "3m",
       "openkey": "3m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Fever AM",
       "_cat": "FAM18",
-      "_rid": "37887738"
+      "_rid": "37887738",
+      "camelot": "10A"
      }
     ],
     "B": [
@@ -348,27 +352,27 @@
       "n": "B1",
       "title": "Get Ready With Me",
       "bpm": 136.0,
-      "key": 11,
-      "mode": "A",
+      "key": "4m",
       "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Fever AM",
       "_cat": "FAM18",
-      "_rid": "37887738"
+      "_rid": "37887738",
+      "camelot": "11A"
      },
      {
       "n": "B2",
       "title": "Ondulations",
       "bpm": 128.0,
-      "key": 4,
-      "mode": "A",
+      "key": "9m",
       "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Fever AM",
       "_cat": "FAM18",
-      "_rid": "37887738"
+      "_rid": "37887738",
+      "camelot": "4A"
      }
     ]
    },
@@ -392,28 +396,28 @@
      {
       "n": "A1",
       "title": "Mad Riz",
-      "bpm": 124.96,
-      "key": 8,
-      "mode": "A",
+      "bpm": 125.0,
+      "key": "1m",
       "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "raru",
       "_cat": "RU004",
-      "_rid": "36434113"
+      "_rid": "36434113",
+      "camelot": "8A"
      },
      {
       "n": "A2",
       "title": "Request Line",
       "bpm": 126.0,
-      "key": 6,
-      "mode": "A",
+      "key": "11m",
       "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "raru",
       "_cat": "RU004",
-      "_rid": "36434113"
+      "_rid": "36434113",
+      "camelot": "6A"
      }
     ],
     "B": [
@@ -421,14 +425,14 @@
       "n": "B1",
       "title": "Rockin You' Eternally",
       "bpm": 126.0,
-      "key": 8,
-      "mode": "A",
+      "key": "1m",
       "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "raru",
       "_cat": "RU004",
-      "_rid": "36434113"
+      "_rid": "36434113",
+      "camelot": "8A"
      }
     ]
    },
@@ -456,20 +460,25 @@
       "_side": "A",
       "_label": "Fever AM",
       "_cat": "FAM12",
-      "_rid": "29268583"
+      "_rid": "29268583",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "A2",
       "title": "Mister Melt",
-      "bpm": 142,
+      "bpm": 142.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/mister-melt/18224941",
-      "key": "F Minor",
+      "key": "9m",
       "key_source": "beatport",
       "openkey": "9m",
       "_label": "Fever AM",
       "_cat": "FAM12",
-      "_rid": "29268583"
+      "_rid": "29268583",
+      "camelot": null
      }
     ],
     "B": [
@@ -479,7 +488,11 @@
       "_side": "B",
       "_label": "Fever AM",
       "_cat": "FAM12",
-      "_rid": "29268583"
+      "_rid": "29268583",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "B2",
@@ -487,7 +500,11 @@
       "_side": "B",
       "_label": "Fever AM",
       "_cat": "FAM12",
-      "_rid": "29268583"
+      "_rid": "29268583",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ]
    },
@@ -512,27 +529,27 @@
       "n": "A1",
       "title": "Xana",
       "bpm": 137.0,
-      "key": 3,
-      "mode": "A",
+      "key": "8m",
       "openkey": "8m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Trule",
       "_cat": "TRULE025",
-      "_rid": "29895958"
+      "_rid": "29895958",
+      "camelot": "3A"
      },
      {
       "n": "A2",
       "title": "Tone Circle",
       "bpm": 125.0,
-      "key": 6,
-      "mode": "A",
+      "key": "11m",
       "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Trule",
       "_cat": "TRULE025",
-      "_rid": "29895958"
+      "_rid": "29895958",
+      "camelot": "6A"
      }
     ],
     "B": [
@@ -540,27 +557,27 @@
       "n": "B1",
       "title": "River Song",
       "bpm": 117.0,
-      "key": 8,
-      "mode": "A",
+      "key": "1m",
       "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Trule",
       "_cat": "TRULE025",
-      "_rid": "29895958"
+      "_rid": "29895958",
+      "camelot": "8A"
      },
      {
       "n": "B2",
       "title": "Hechicera",
       "bpm": 126.0,
-      "key": 10,
-      "mode": "A",
+      "key": "3m",
       "openkey": "3m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Trule",
       "_cat": "TRULE025",
-      "_rid": "29895958"
+      "_rid": "29895958",
+      "camelot": "10A"
      }
     ]
    },
@@ -584,67 +601,67 @@
      {
       "n": "1",
       "title": "05012023",
-      "bpm": 90.85,
-      "key": 11,
-      "mode": "B",
+      "bpm": 90.8,
+      "key": "4d",
       "openkey": "4d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "City Slang",
       "_cat": "SLANG50626LP",
-      "_rid": "38871885"
+      "_rid": "38871885",
+      "camelot": "11B"
      },
      {
       "n": "2",
       "title": "15102021",
-      "bpm": 139.19,
-      "key": 8,
-      "mode": "A",
+      "bpm": 139.2,
+      "key": "1m",
       "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "City Slang",
       "_cat": "SLANG50626LP",
-      "_rid": "38871885"
+      "_rid": "38871885",
+      "camelot": "8A"
      },
      {
       "n": "3",
       "title": "22122021",
-      "bpm": 154.02,
-      "key": 8,
-      "mode": "B",
+      "bpm": 154.0,
+      "key": "1d",
       "openkey": "1d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "City Slang",
       "_cat": "SLANG50626LP",
-      "_rid": "38871885"
+      "_rid": "38871885",
+      "camelot": "8B"
      },
      {
       "n": "4",
       "title": "29072025",
-      "bpm": 153.61,
-      "key": 10,
-      "mode": "B",
+      "bpm": 153.6,
+      "key": "3d",
       "openkey": "3d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "City Slang",
       "_cat": "SLANG50626LP",
-      "_rid": "38871885"
+      "_rid": "38871885",
+      "camelot": "10B"
      },
      {
       "n": "5",
       "title": "30122021",
-      "bpm": 149.95,
-      "key": 2,
-      "mode": "B",
+      "bpm": 149.9,
+      "key": "7d",
       "openkey": "7d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "City Slang",
       "_cat": "SLANG50626LP",
-      "_rid": "38871885"
+      "_rid": "38871885",
+      "camelot": "2B"
      }
     ]
    },
@@ -670,14 +687,14 @@
       "n": "A1",
       "title": "Done Me Wrong",
       "bpm": 128.0,
-      "key": 5,
-      "mode": "A",
+      "key": "10m",
       "openkey": "10m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Numbers.",
       "_cat": "NMBRS16",
-      "_rid": "31205668"
+      "_rid": "31205668",
+      "camelot": "5A"
      }
     ],
     "B": [
@@ -685,14 +702,14 @@
       "n": "B1",
       "title": "Bax",
       "bpm": 134.0,
-      "key": 8,
-      "mode": "A",
+      "key": "1m",
       "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Numbers.",
       "_cat": "NMBRS16",
-      "_rid": "31205668"
+      "_rid": "31205668",
+      "camelot": "8A"
      }
     ]
    },
@@ -719,28 +736,28 @@
       "title": "The Transmission",
       "dur": "4:43",
       "bpm": 140.0,
-      "key": 11,
-      "mode": "A",
+      "key": "4m",
       "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Tempa",
       "_cat": "TEMPALP026",
-      "_rid": "34336696"
+      "_rid": "34336696",
+      "camelot": "11A"
      },
      {
       "n": "A2",
       "title": "Dilation",
       "dur": "5:00",
       "bpm": 134.0,
-      "key": 2,
-      "mode": "A",
+      "key": "7m",
       "openkey": "7m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Tempa",
       "_cat": "TEMPALP026",
-      "_rid": "34336696"
+      "_rid": "34336696",
+      "camelot": "2A"
      }
     ],
     "B": [
@@ -749,28 +766,28 @@
       "title": "Afro Bass",
       "dur": "6:39",
       "bpm": 140.0,
-      "key": 9,
-      "mode": "A",
+      "key": "2m",
       "openkey": "2m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Tempa",
       "_cat": "TEMPALP026",
-      "_rid": "34336696"
+      "_rid": "34336696",
+      "camelot": "9A"
      },
      {
       "n": "B2",
       "title": "Fractal",
       "dur": "4:24",
       "bpm": 140.0,
-      "key": 6,
-      "mode": "A",
+      "key": "11m",
       "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Tempa",
       "_cat": "TEMPALP026",
-      "_rid": "34336696"
+      "_rid": "34336696",
+      "camelot": "6A"
      }
     ],
     "C": [
@@ -779,28 +796,28 @@
       "title": "Physicality",
       "dur": "4:49",
       "bpm": 137.0,
-      "key": 6,
-      "mode": "A",
+      "key": "11m",
       "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Tempa",
       "_cat": "TEMPALP026",
-      "_rid": "34336696"
+      "_rid": "34336696",
+      "camelot": "6A"
      },
      {
       "n": "C2",
       "title": "Respect",
       "dur": "4:56",
       "bpm": 70.0,
-      "key": 4,
-      "mode": "A",
+      "key": "9m",
       "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Tempa",
       "_cat": "TEMPALP026",
-      "_rid": "34336696"
+      "_rid": "34336696",
+      "camelot": "4A"
      }
     ],
     "D": [
@@ -809,28 +826,28 @@
       "title": "2 The Front",
       "dur": "4:41",
       "bpm": 140.0,
-      "key": 1,
-      "mode": "A",
+      "key": "6m",
       "openkey": "6m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Tempa",
       "_cat": "TEMPALP026",
-      "_rid": "34336696"
+      "_rid": "34336696",
+      "camelot": "1A"
      },
      {
       "n": "D2",
       "title": "Perhaps...",
       "dur": "5:09",
       "bpm": 140.0,
-      "key": 3,
-      "mode": "A",
+      "key": "8m",
       "openkey": "8m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Tempa",
       "_cat": "TEMPALP026",
-      "_rid": "34336696"
+      "_rid": "34336696",
+      "camelot": "3A"
      }
     ]
    },
@@ -856,27 +873,27 @@
       "n": "A1",
       "title": "Hallucinated",
       "bpm": 135.0,
-      "key": 11,
-      "mode": "A",
+      "key": "4m",
       "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Sense Code",
       "_cat": "SENSE003",
-      "_rid": "33717711"
+      "_rid": "33717711",
+      "camelot": "11A"
      },
      {
       "n": "A2",
       "title": "Deep Core",
-      "bpm": 176.01,
-      "key": 4,
-      "mode": "A",
+      "bpm": 176.0,
+      "key": "9m",
       "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Sense Code",
       "_cat": "SENSE003",
-      "_rid": "33717711"
+      "_rid": "33717711",
+      "camelot": "4A"
      }
     ],
     "B": [
@@ -884,27 +901,27 @@
       "n": "B1",
       "title": "Cenotes",
       "bpm": 130.0,
-      "key": 4,
-      "mode": "A",
+      "key": "9m",
       "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Sense Code",
       "_cat": "SENSE003",
-      "_rid": "33717711"
+      "_rid": "33717711",
+      "camelot": "4A"
      },
      {
       "n": "B2",
       "title": "Forest Blackout",
       "bpm": 130.0,
-      "key": 7,
-      "mode": "A",
+      "key": "12m",
       "openkey": "12m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Sense Code",
       "_cat": "SENSE003",
-      "_rid": "33717711"
+      "_rid": "33717711",
+      "camelot": "7A"
      }
     ]
    },
@@ -936,7 +953,8 @@
       "openkey": "10m",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      },
      {
       "n": "A2",
@@ -946,7 +964,9 @@
       "_side": "A",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "bpm_source": null,
+      "camelot": null
      },
      {
       "n": "A3",
@@ -959,7 +979,8 @@
       "openkey": "10d",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      }
     ],
     "B": [
@@ -974,7 +995,8 @@
       "openkey": "9d",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      },
      {
       "n": "B2",
@@ -988,7 +1010,8 @@
       "openkey": "9m",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      },
      {
       "n": "B3",
@@ -1001,7 +1024,8 @@
       "openkey": "12m",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      }
     ],
     "C": [
@@ -1016,7 +1040,8 @@
       "openkey": "11m",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      },
      {
       "n": "C2",
@@ -1029,7 +1054,8 @@
       "openkey": "1m",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      },
      {
       "n": "C3",
@@ -1042,7 +1068,8 @@
       "openkey": "6m",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      }
     ],
     "D": [
@@ -1057,7 +1084,8 @@
       "openkey": "11m",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      },
      {
       "n": "D2",
@@ -1067,7 +1095,9 @@
       "_side": "D",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "bpm_source": null,
+      "camelot": null
      },
      {
       "n": "D3",
@@ -1081,7 +1111,8 @@
       "openkey": "12d",
       "_label": "unknown - untitled",
       "_cat": "uu015",
-      "_rid": "38308860"
+      "_rid": "38308860",
+      "camelot": null
      }
     ]
    },
@@ -1107,57 +1138,61 @@
       "n": "A1",
       "title": "Asben",
       "dur": "2:01",
-      "bpm": 84,
+      "bpm": 84.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/asben/26782249",
-      "key": "Eb Major",
+      "key": "10d",
       "key_source": "beatport",
       "openkey": "10d",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      },
      {
       "n": "A2",
       "title": "Plune",
       "dur": "3:28",
-      "bpm": 110,
+      "bpm": 110.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/plune/26782140",
-      "key": "Ab Minor",
+      "key": "6m",
       "key_source": "beatport",
       "openkey": "6m",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      },
      {
       "n": "A3",
       "title": "Laguna",
       "dur": "3:01",
-      "bpm": 110,
+      "bpm": 110.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/laguna/26782251",
-      "key": "G Major",
+      "key": "2d",
       "key_source": "beatport",
       "openkey": "2d",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      },
      {
       "n": "A4",
       "title": "New Life",
       "dur": "3:21",
-      "bpm": 132,
+      "bpm": 132.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/new-life-original-mix/1905550",
-      "key": "C Minor",
+      "key": "10m",
       "key_source": "beatport",
       "openkey": "10m",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      },
      {
       "n": "A5",
@@ -1171,21 +1206,23 @@
       "openkey": "7m",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      },
      {
       "n": "A6",
       "title": "Chrone",
       "dur": "3:06",
-      "bpm": 130,
+      "bpm": 130.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/chrone-original-mix/26782182",
-      "key": "C Major",
+      "key": "1d",
       "key_source": "beatport",
       "openkey": "1d",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      }
     ],
     "B": [
@@ -1201,18 +1238,22 @@
       "openkey": "2m",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      },
      {
       "n": "B2",
       "title": "Skum",
       "dur": "1:58",
-      "bpm": 130,
+      "bpm": 130.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/it/track/skum/31010041",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "B3",
@@ -1226,46 +1267,52 @@
       "openkey": "4d",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      },
      {
       "n": "B4",
       "title": "Cobbler",
       "dur": "3:04",
-      "bpm": 121,
+      "bpm": 121.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/release/st-patricks-day-30-irish-pub-favorites/5853377",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "B5",
       "title": "Bowed",
       "dur": "3:37",
-      "bpm": 135,
+      "bpm": 135.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/bowed/26782259",
-      "key": "Eb Minor",
+      "key": "7m",
       "key_source": "beatport",
       "openkey": "7m",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      },
      {
       "n": "B6",
       "title": "Placid",
       "dur": "2:00",
-      "bpm": 111,
+      "bpm": 111.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/placid/26782260",
-      "key": "Db Minor",
+      "key": "5m",
       "key_source": "beatport",
       "openkey": "5m",
       "_label": "Tartelet Records",
       "_cat": "TARTALB029",
-      "_rid": "37624881"
+      "_rid": "37624881",
+      "camelot": null
      }
     ]
    },
@@ -1293,7 +1340,11 @@
       "_side": "A",
       "_label": "The Third Room",
       "_cat": "T3R019",
-      "_rid": "36466501"
+      "_rid": "36466501",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "A2",
@@ -1301,7 +1352,11 @@
       "_side": "A",
       "_label": "The Third Room",
       "_cat": "T3R019",
-      "_rid": "36466501"
+      "_rid": "36466501",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ],
     "B": [
@@ -1311,7 +1366,11 @@
       "_side": "B",
       "_label": "The Third Room",
       "_cat": "T3R019",
-      "_rid": "36466501"
+      "_rid": "36466501",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "B2",
@@ -1319,7 +1378,11 @@
       "_side": "B",
       "_label": "The Third Room",
       "_cat": "T3R019",
-      "_rid": "36466501"
+      "_rid": "36466501",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ]
    },
@@ -1345,15 +1408,15 @@
       "n": "A",
       "title": "Let The Music Play",
       "dur": "5:49",
-      "bpm": 114.73,
-      "key": 5,
-      "mode": "A",
+      "bpm": 114.7,
+      "key": "10m",
       "openkey": "10m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Emergency Records",
       "_cat": "EMDS 6540",
-      "_rid": "66766"
+      "_rid": "66766",
+      "camelot": "5A"
      }
     ],
     "B": [
@@ -1369,7 +1432,8 @@
       "openkey": "10m",
       "_label": "Emergency Records",
       "_cat": "EMDS 6540",
-      "_rid": "66766"
+      "_rid": "66766",
+      "camelot": null
      }
     ]
    },
@@ -1397,7 +1461,11 @@
       "_side": "A",
       "_label": "Metalheadz",
       "_cat": "META084",
-      "_rid": "14907503"
+      "_rid": "14907503",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ],
     "B": [
@@ -1407,7 +1475,11 @@
       "_side": "B",
       "_label": "Metalheadz",
       "_cat": "META084",
-      "_rid": "14907503"
+      "_rid": "14907503",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "B2",
@@ -1415,7 +1487,11 @@
       "_side": "B",
       "_label": "Metalheadz",
       "_cat": "META084",
-      "_rid": "14907503"
+      "_rid": "14907503",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ]
    },
@@ -1442,7 +1518,11 @@
       "_side": "A",
       "_label": "Butter Sessions",
       "_cat": "BSRTEN2",
-      "_rid": "19113532"
+      "_rid": "19113532",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "A2",
@@ -1450,7 +1530,11 @@
       "_side": "A",
       "_label": "Butter Sessions",
       "_cat": "BSRTEN2",
-      "_rid": "19113532"
+      "_rid": "19113532",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "A3",
@@ -1458,7 +1542,11 @@
       "_side": "A",
       "_label": "Butter Sessions",
       "_cat": "BSRTEN2",
-      "_rid": "19113532"
+      "_rid": "19113532",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "A4",
@@ -1471,7 +1559,8 @@
       "openkey": "7d",
       "_label": "Butter Sessions",
       "_cat": "BSRTEN2",
-      "_rid": "19113532"
+      "_rid": "19113532",
+      "camelot": null
      }
     ],
     "B": [
@@ -1481,7 +1570,11 @@
       "_side": "B",
       "_label": "Butter Sessions",
       "_cat": "BSRTEN2",
-      "_rid": "19113532"
+      "_rid": "19113532",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "B2",
@@ -1489,7 +1582,11 @@
       "_side": "B",
       "_label": "Butter Sessions",
       "_cat": "BSRTEN2",
-      "_rid": "19113532"
+      "_rid": "19113532",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "B3",
@@ -1497,7 +1594,11 @@
       "_side": "B",
       "_label": "Butter Sessions",
       "_cat": "BSRTEN2",
-      "_rid": "19113532"
+      "_rid": "19113532",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ]
    },
@@ -1523,27 +1624,27 @@
       "n": "A1",
       "title": "Endless Quest",
       "bpm": 134.0,
-      "key": 6,
-      "mode": "A",
+      "key": "11m",
       "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "eudemonia",
       "_cat": "eudemonia 003",
-      "_rid": "13379295"
+      "_rid": "13379295",
+      "camelot": "6A"
      },
      {
       "n": "A2",
       "title": "Trespassing",
       "bpm": 134.0,
-      "key": 5,
-      "mode": "A",
+      "key": "10m",
       "openkey": "10m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "eudemonia",
       "_cat": "eudemonia 003",
-      "_rid": "13379295"
+      "_rid": "13379295",
+      "camelot": "5A"
      }
     ],
     "B": [
@@ -1551,27 +1652,27 @@
       "n": "B1",
       "title": "Damn Frogs",
       "bpm": 136.0,
-      "key": 6,
-      "mode": "A",
+      "key": "11m",
       "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "eudemonia",
       "_cat": "eudemonia 003",
-      "_rid": "13379295"
+      "_rid": "13379295",
+      "camelot": "6A"
      },
      {
       "n": "B2",
       "title": "Benefit Of The Doubt",
       "bpm": 126.0,
-      "key": 6,
-      "mode": "A",
+      "key": "11m",
       "openkey": "11m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "eudemonia",
       "_cat": "eudemonia 003",
-      "_rid": "13379295"
+      "_rid": "13379295",
+      "camelot": "6A"
      }
     ]
    },
@@ -1597,14 +1698,14 @@
       "n": "A1",
       "title": "Tender Rain",
       "bpm": 92.0,
-      "key": 7,
-      "mode": "A",
+      "key": "12m",
       "openkey": "12m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": "7A"
      },
      {
       "n": "A2",
@@ -1617,7 +1718,8 @@
       "openkey": "9m",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": null
      },
      {
       "n": "A3",
@@ -1630,7 +1732,8 @@
       "openkey": "1m",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": null
      },
      {
       "n": "A4",
@@ -1643,7 +1746,8 @@
       "openkey": "1m",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": null
      },
      {
       "n": "A5",
@@ -1656,7 +1760,8 @@
       "openkey": "1m",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": null
      }
     ],
     "B": [
@@ -1671,7 +1776,8 @@
       "openkey": "10m",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": null
      },
      {
       "n": "B2",
@@ -1684,7 +1790,8 @@
       "openkey": "12m",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": null
      },
      {
       "n": "B3",
@@ -1697,7 +1804,8 @@
       "openkey": "1d",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": null
      },
      {
       "n": "B4",
@@ -1710,7 +1818,8 @@
       "openkey": "1m",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": null
      },
      {
       "n": "B5",
@@ -1723,7 +1832,8 @@
       "openkey": "1m",
       "_label": "The Outer Edge",
       "_cat": "EDGE-043",
-      "_rid": "37615983"
+      "_rid": "37615983",
+      "camelot": null
      }
     ]
    },
@@ -1749,29 +1859,31 @@
       "n": "A1",
       "title": "BXL",
       "dur": "5:04",
-      "bpm": 94,
+      "bpm": 94.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/bxl-original-mix/10961342",
-      "key": "A Minor",
+      "key": "1m",
       "key_source": "beatport",
       "openkey": "1m",
       "_label": "1985 Music",
       "_cat": "ONEF012",
-      "_rid": "12559749"
+      "_rid": "12559749",
+      "camelot": null
      },
      {
       "n": "A2",
       "title": "Caligo",
       "dur": "4:29",
-      "bpm": 98,
+      "bpm": 98.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/caligo/10961343",
-      "key": "Ab Minor",
+      "key": "6m",
       "key_source": "beatport",
       "openkey": "6m",
       "_label": "1985 Music",
       "_cat": "ONEF012",
-      "_rid": "12559749"
+      "_rid": "12559749",
+      "camelot": null
      }
     ],
     "B": [
@@ -1779,29 +1891,31 @@
       "n": "B1",
       "title": "Live With It",
       "dur": "4:32",
-      "bpm": 86,
+      "bpm": 86.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/live-with-it/10961344",
-      "key": "Eb Major",
+      "key": "10d",
       "key_source": "beatport",
       "openkey": "10d",
       "_label": "1985 Music",
       "_cat": "ONEF012",
-      "_rid": "12559749"
+      "_rid": "12559749",
+      "camelot": null
      },
      {
       "n": "B2",
       "title": "Slink",
       "dur": "4:56",
-      "bpm": 87,
+      "bpm": 87.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/slink/10961345",
-      "key": "E Minor",
+      "key": "2m",
       "key_source": "beatport",
       "openkey": "2m",
       "_label": "1985 Music",
       "_cat": "ONEF012",
-      "_rid": "12559749"
+      "_rid": "12559749",
+      "camelot": null
      }
     ]
    },
@@ -1827,27 +1941,27 @@
       "n": "A1",
       "title": "Eros 404",
       "bpm": 137.0,
-      "key": 8,
-      "mode": "B",
+      "key": "1d",
       "openkey": "1d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Ilian Tape",
       "_cat": "IT038",
-      "_rid": "12571297"
+      "_rid": "12571297",
+      "camelot": "8B"
      },
      {
       "n": "A2",
       "title": "CEJ",
       "bpm": 146.0,
-      "key": 1,
-      "mode": "A",
+      "key": "6m",
       "openkey": "6m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Ilian Tape",
       "_cat": "IT038",
-      "_rid": "12571297"
+      "_rid": "12571297",
+      "camelot": "1A"
      }
     ],
     "B": [
@@ -1855,27 +1969,27 @@
       "n": "B1",
       "title": "CWS",
       "bpm": 133.0,
-      "key": 9,
-      "mode": "B",
+      "key": "2d",
       "openkey": "2d",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Ilian Tape",
       "_cat": "IT038",
-      "_rid": "12571297"
+      "_rid": "12571297",
+      "camelot": "9B"
      },
      {
       "n": "B2",
       "title": "Imcon",
       "bpm": 128.0,
-      "key": 11,
-      "mode": "A",
+      "key": "4m",
       "openkey": "4m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Ilian Tape",
       "_cat": "IT038",
-      "_rid": "12571297"
+      "_rid": "12571297",
+      "camelot": "11A"
      }
     ]
    },
@@ -1908,7 +2022,8 @@
       "openkey": "12m",
       "_label": "Home Room",
       "_cat": "HRM-INT-001",
-      "_rid": "34164481"
+      "_rid": "34164481",
+      "camelot": null
      },
      {
       "n": "A2",
@@ -1921,7 +2036,8 @@
       "openkey": "1m",
       "_label": "Home Room",
       "_cat": "HRM-INT-001",
-      "_rid": "34164481"
+      "_rid": "34164481",
+      "camelot": null
      },
      {
       "n": "A3",
@@ -1934,7 +2050,8 @@
       "openkey": "12m",
       "_label": "Home Room",
       "_cat": "HRM-INT-001",
-      "_rid": "34164481"
+      "_rid": "34164481",
+      "camelot": null
      },
      {
       "n": "A4",
@@ -1942,7 +2059,11 @@
       "_side": "A",
       "_label": "Home Room",
       "_cat": "HRM-INT-001",
-      "_rid": "34164481"
+      "_rid": "34164481",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ],
     "B": [
@@ -1957,7 +2078,8 @@
       "openkey": "1m",
       "_label": "Home Room",
       "_cat": "HRM-INT-001",
-      "_rid": "34164481"
+      "_rid": "34164481",
+      "camelot": null
      },
      {
       "n": "B2",
@@ -1967,7 +2089,9 @@
       "_side": "B",
       "_label": "Home Room",
       "_cat": "HRM-INT-001",
-      "_rid": "34164481"
+      "_rid": "34164481",
+      "bpm_source": null,
+      "camelot": null
      },
      {
       "n": "B3",
@@ -1977,7 +2101,9 @@
       "_side": "B",
       "_label": "Home Room",
       "_cat": "HRM-INT-001",
-      "_rid": "34164481"
+      "_rid": "34164481",
+      "bpm_source": null,
+      "camelot": null
      },
      {
       "n": "B4",
@@ -1990,7 +2116,8 @@
       "openkey": "12m",
       "_label": "Home Room",
       "_cat": "HRM-INT-001",
-      "_rid": "34164481"
+      "_rid": "34164481",
+      "camelot": null
      }
     ]
    },
@@ -2015,28 +2142,30 @@
      {
       "n": "A1",
       "title": "Walk",
-      "bpm": 77,
+      "bpm": 77.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/take-you-ii-original-mix/10055937",
-      "key": "E Minor",
+      "key": "2m",
       "key_source": "beatport",
       "openkey": "2m",
       "_label": "Deep Medi Musik",
       "_cat": "MEDI118",
-      "_rid": "16515459"
+      "_rid": "16515459",
+      "camelot": null
      },
      {
       "n": "A2",
       "title": "Inutile",
-      "bpm": 70,
+      "bpm": 70.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/inutile/14675483",
-      "key": "A Minor",
+      "key": "1m",
       "key_source": "beatport",
       "openkey": "1m",
       "_label": "Deep Medi Musik",
       "_cat": "MEDI118",
-      "_rid": "16515459"
+      "_rid": "16515459",
+      "camelot": null
      }
     ],
     "B": [
@@ -2048,20 +2177,23 @@
       "_side": "B",
       "_label": "Deep Medi Musik",
       "_cat": "MEDI118",
-      "_rid": "16515459"
+      "_rid": "16515459",
+      "bpm_source": null,
+      "camelot": null
      },
      {
       "n": "B2",
       "title": "External Signal Processor",
-      "bpm": 140,
+      "bpm": 140.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/external-signal-processor/14675489",
-      "key": "E Minor",
+      "key": "2m",
       "key_source": "beatport",
       "openkey": "2m",
       "_label": "Deep Medi Musik",
       "_cat": "MEDI118",
-      "_rid": "16515459"
+      "_rid": "16515459",
+      "camelot": null
      }
     ]
    },
@@ -2090,21 +2222,26 @@
       "_side": "A",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "A2",
       "title": "Gazzillion Ear",
       "dur": "4:12",
-      "bpm": 96,
+      "bpm": 96.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/gazzillion-ear-feat/5139373",
-      "key": "F Major",
+      "key": "12d",
       "key_source": "beatport",
       "openkey": "12d",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "camelot": null
      },
      {
       "n": "A3",
@@ -2115,21 +2252,25 @@
       "bpm_source": "beatport+tunebat",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "A4",
       "title": "Yessir!",
       "dur": "2:34",
-      "bpm": 135,
+      "bpm": 135.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/yessir/22726399",
-      "key": "Db Major",
+      "key": "8d",
       "key_source": "beatport",
       "openkey": "8d",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "camelot": null
      },
      {
       "n": "A5",
@@ -2138,7 +2279,11 @@
       "_side": "A",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "A6",
@@ -2147,7 +2292,11 @@
       "_side": "A",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ],
     "B": [
@@ -2158,21 +2307,26 @@
       "_side": "B",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "B8",
       "title": "Batty Boyz",
       "dur": "3:16",
-      "bpm": 90,
+      "bpm": 90.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/batty-boyz/29049070",
-      "key": "Ab Minor",
+      "key": "6m",
       "key_source": "beatport",
       "openkey": "6m",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "camelot": null
      },
      {
       "n": "B9",
@@ -2181,7 +2335,11 @@
       "_side": "B",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ],
     "C": [
@@ -2192,21 +2350,26 @@
       "_side": "C",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "C11",
       "title": "Still Dope",
       "dur": "2:40",
-      "bpm": 96,
+      "bpm": 96.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/still-dope-feat-empress-starhh-original-mix/5123428",
-      "key": "Bb Major",
+      "key": "11d",
       "key_source": "beatport",
       "openkey": "11d",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "camelot": null
      },
      {
       "n": "C12",
@@ -2217,7 +2380,10 @@
       "bpm_source": "beatport+tunebat",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ],
     "D": [
@@ -2228,21 +2394,26 @@
       "_side": "D",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "D14",
       "title": "That's That",
       "dur": "2:15",
-      "bpm": 95,
+      "bpm": 95.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/that-s-that-original-mix/5123425",
-      "key": "Eb Minor",
+      "key": "7m",
       "key_source": "beatport",
       "openkey": "7m",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "camelot": null
      },
      {
       "n": "D15",
@@ -2253,7 +2424,10 @@
       "bpm_source": "beatport+tunebat",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "D16",
@@ -2262,7 +2436,11 @@
       "_side": "D",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "D17",
@@ -2271,7 +2449,11 @@
       "_side": "D",
       "_label": "Lex Records",
       "_cat": "LEX069LP",
-      "_rid": "7958622"
+      "_rid": "7958622",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ]
    },
@@ -2296,82 +2478,88 @@
      {
       "n": "A1",
       "title": "Mercedes",
-      "bpm": 132,
+      "bpm": 132.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/mercedes/20046630",
-      "key": "C Major",
+      "key": "1d",
       "key_source": "beatport",
       "openkey": "1d",
       "_label": "Wisdom Teeth",
       "_cat": "WSDM028",
-      "_rid": "33572292"
+      "_rid": "33572292",
+      "camelot": null
      },
      {
       "n": "A2",
       "title": "Synthetic Squashies",
-      "bpm": 135,
+      "bpm": 135.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/synthetic-squashies/20046632",
-      "key": "B Minor",
+      "key": "3m",
       "key_source": "beatport",
       "openkey": "3m",
       "_label": "Wisdom Teeth",
       "_cat": "WSDM028",
-      "_rid": "33572292"
+      "_rid": "33572292",
+      "camelot": null
      },
      {
       "n": "A3",
       "title": "Skudde",
-      "bpm": 152,
+      "bpm": 152.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/johnnys-bong-rip/19459879",
-      "key": "E Minor",
+      "key": "2m",
       "key_source": "beatport",
       "openkey": "2m",
       "_label": "Wisdom Teeth",
       "_cat": "WSDM028",
-      "_rid": "33572292"
+      "_rid": "33572292",
+      "camelot": null
      }
     ],
     "B": [
      {
       "n": "B1",
       "title": "Squidwards Viola",
-      "bpm": 132,
+      "bpm": 132.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/squidwards-viola/20046636",
-      "key": "E Major",
+      "key": "5d",
       "key_source": "beatport",
       "openkey": "5d",
       "_label": "Wisdom Teeth",
       "_cat": "WSDM028",
-      "_rid": "33572292"
+      "_rid": "33572292",
+      "camelot": null
      },
      {
       "n": "B2",
       "title": "Teen Frogue",
-      "bpm": 132,
+      "bpm": 132.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/teen-frogue/20046639",
-      "key": "Gb Major",
+      "key": "7d",
       "key_source": "beatport",
       "openkey": "7d",
       "_label": "Wisdom Teeth",
       "_cat": "WSDM028",
-      "_rid": "33572292"
+      "_rid": "33572292",
+      "camelot": null
      },
      {
       "n": "B3",
       "title": "Ainsliens",
-      "bpm": 136,
+      "bpm": 136.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/ainsliens/20046641",
-      "key": "Gb Minor",
+      "key": "4m",
       "key_source": "beatport",
       "openkey": "4m",
       "_label": "Wisdom Teeth",
       "_cat": "WSDM028",
-      "_rid": "33572292"
+      "_rid": "33572292",
+      "camelot": null
      }
     ]
    },
@@ -2400,7 +2588,11 @@
       "_side": "A",
       "_label": "Ilian Tape",
       "_cat": "IT056",
-      "_rid": "27109038"
+      "_rid": "27109038",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "A2",
@@ -2409,7 +2601,11 @@
       "_side": "A",
       "_label": "Ilian Tape",
       "_cat": "IT056",
-      "_rid": "27109038"
+      "_rid": "27109038",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ],
     "B": [
@@ -2420,7 +2616,11 @@
       "_side": "B",
       "_label": "Ilian Tape",
       "_cat": "IT056",
-      "_rid": "27109038"
+      "_rid": "27109038",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      },
      {
       "n": "B2",
@@ -2429,7 +2629,11 @@
       "_side": "B",
       "_label": "Ilian Tape",
       "_cat": "IT056",
-      "_rid": "27109038"
+      "_rid": "27109038",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ]
    },
@@ -2461,35 +2665,37 @@
       "openkey": "2m",
       "_label": "New World Audio",
       "_cat": "NWA003",
-      "_rid": "3369053"
+      "_rid": "3369053",
+      "camelot": null
      },
      {
       "n": "A2",
       "title": "Shutdown",
       "bpm": 140.0,
-      "key": 8,
-      "mode": "A",
+      "key": "1m",
       "openkey": "1m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "New World Audio",
       "_cat": "NWA003",
-      "_rid": "3369053"
+      "_rid": "3369053",
+      "camelot": "8A"
      }
     ],
     "B": [
      {
       "n": "B1",
       "title": "Jogi",
-      "bpm": 124,
+      "bpm": 124.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/jogi/16732632",
-      "key": "Ab Minor",
+      "key": "6m",
       "key_source": "beatport",
       "openkey": "6m",
       "_label": "New World Audio",
       "_cat": "NWA003",
-      "_rid": "3369053"
+      "_rid": "3369053",
+      "camelot": null
      },
      {
       "n": "B2",
@@ -2497,7 +2703,11 @@
       "_side": "B",
       "_label": "New World Audio",
       "_cat": "NWA003",
-      "_rid": "3369053"
+      "_rid": "3369053",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ]
    },
@@ -2529,7 +2739,8 @@
       "openkey": "11m",
       "_label": "Rawax",
       "_cat": "RWX028",
-      "_rid": "35596456"
+      "_rid": "35596456",
+      "camelot": null
      },
      {
       "n": "A2",
@@ -2542,7 +2753,8 @@
       "openkey": "12d",
       "_label": "Rawax",
       "_cat": "RWX028",
-      "_rid": "35596456"
+      "_rid": "35596456",
+      "camelot": null
      }
     ],
     "B": [
@@ -2557,7 +2769,8 @@
       "openkey": "1m",
       "_label": "Rawax",
       "_cat": "RWX028",
-      "_rid": "35596456"
+      "_rid": "35596456",
+      "camelot": null
      },
      {
       "n": "B2",
@@ -2570,7 +2783,8 @@
       "openkey": "1m",
       "_label": "Rawax",
       "_cat": "RWX028",
-      "_rid": "35596456"
+      "_rid": "35596456",
+      "camelot": null
      }
     ]
    },
@@ -2595,15 +2809,16 @@
       "n": "A",
       "title": "Rock Wit U (Yoruba Soul Mix - Edit)",
       "dur": "3:49",
-      "bpm": 125,
+      "bpm": 125.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/rock-wit-u-yoruba-soul-mix-dub/11484621",
-      "key": "D# Minor",
+      "key": "7m",
       "key_source": "beatport",
       "openkey": "7m",
       "_label": "Alim Music",
       "_cat": "ALIM004",
-      "_rid": "13611699"
+      "_rid": "13611699",
+      "camelot": null
      }
     ],
     "B": [
@@ -2611,15 +2826,16 @@
       "n": "B",
       "title": "Rock Wit U (Yoruba Soul Dub Mix - Edit)",
       "dur": "3:50",
-      "bpm": 125,
+      "bpm": 125.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/rock-wit-u-yoruba-soul-mix-dub/11484621",
-      "key": "D# Minor",
+      "key": "7m",
       "key_source": "beatport",
       "openkey": "7m",
       "_label": "Alim Music",
       "_cat": "ALIM004",
-      "_rid": "13611699"
+      "_rid": "13611699",
+      "camelot": null
      }
     ]
    },
@@ -2653,7 +2869,8 @@
       "openkey": "3m",
       "_label": "Groove On",
       "_cat": "GO-42",
-      "_rid": "5598886"
+      "_rid": "5598886",
+      "camelot": null
      }
     ],
     "B": [
@@ -2669,7 +2886,8 @@
       "openkey": "7d",
       "_label": "Groove On",
       "_cat": "GO-42",
-      "_rid": "5598886"
+      "_rid": "5598886",
+      "camelot": null
      },
      {
       "n": "B2",
@@ -2683,7 +2901,8 @@
       "openkey": "10m",
       "_label": "Groove On",
       "_cat": "GO-42",
-      "_rid": "5598886"
+      "_rid": "5598886",
+      "camelot": null
      }
     ]
    },
@@ -2708,29 +2927,31 @@
       "n": "A1",
       "title": "Choices",
       "dur": "6:20",
-      "bpm": 126,
+      "bpm": 126.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/choices/28541882",
-      "key": "Bb Major",
+      "key": "11d",
       "key_source": "beatport",
       "openkey": "11d",
       "_label": "Wolf Music Recordings",
       "_cat": "WOLFEP086",
-      "_rid": "37322478"
+      "_rid": "37322478",
+      "camelot": null
      },
      {
       "n": "A2",
       "title": "Hot Sauce",
       "dur": "6:48",
-      "bpm": 127,
+      "bpm": 127.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/hot-sauce/28541883",
-      "key": "Eb Minor",
+      "key": "7m",
       "key_source": "beatport",
       "openkey": "7m",
       "_label": "Wolf Music Recordings",
       "_cat": "WOLFEP086",
-      "_rid": "37322478"
+      "_rid": "37322478",
+      "camelot": null
      }
     ],
     "B": [
@@ -2738,29 +2959,31 @@
       "n": "B1",
       "title": "Flu",
       "dur": "6:20",
-      "bpm": 124,
+      "bpm": 124.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/flu/28541884",
-      "key": "C Major",
+      "key": "1d",
       "key_source": "beatport",
       "openkey": "1d",
       "_label": "Wolf Music Recordings",
       "_cat": "WOLFEP086",
-      "_rid": "37322478"
+      "_rid": "37322478",
+      "camelot": null
      },
      {
       "n": "B2",
       "title": "Gumo",
       "dur": "6:00",
-      "bpm": 127,
+      "bpm": 127.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/gumo/28541885",
-      "key": "B Major",
+      "key": "6d",
       "key_source": "beatport",
       "openkey": "6d",
       "_label": "Wolf Music Recordings",
       "_cat": "WOLFEP086",
-      "_rid": "37322478"
+      "_rid": "37322478",
+      "camelot": null
      }
     ]
    },
@@ -2787,14 +3010,14 @@
       "title": "Seven",
       "dur": "5:55",
       "bpm": 137.0,
-      "key": 4,
-      "mode": "A",
+      "key": "9m",
       "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Young",
       "_cat": "YO370T",
-      "_rid": "31530265"
+      "_rid": "31530265",
+      "camelot": "4A"
      },
      {
       "n": "A2",
@@ -2809,7 +3032,8 @@
       "openkey": "9m",
       "_label": "Young",
       "_cat": "YO370T",
-      "_rid": "31530265"
+      "_rid": "31530265",
+      "camelot": null
      }
     ],
     "B": [
@@ -2818,28 +3042,29 @@
       "title": "Seven (Jorg Kuning Bicton Barns Mix)",
       "dur": "6:35",
       "bpm": 137.0,
-      "key": 4,
-      "mode": "A",
+      "key": "9m",
       "openkey": "9m",
       "bpm_source": "rekordbox",
       "key_source": "rekordbox",
       "_label": "Young",
       "_cat": "YO370T",
-      "_rid": "31530265"
+      "_rid": "31530265",
+      "camelot": "4A"
      },
      {
       "n": "B2",
       "title": "Drumhell (Extended)",
       "dur": "6:04",
-      "bpm": 138,
+      "bpm": 138.0,
       "bpm_source": "beatport",
       "bpm_url": "https://www.beatport.com/track/drumhell/19395906",
-      "key": "Eb Major",
+      "key": "10d",
       "key_source": "beatport",
       "openkey": "10d",
       "_label": "Young",
       "_cat": "YO370T",
-      "_rid": "31530265"
+      "_rid": "31530265",
+      "camelot": null
      }
     ]
    },
@@ -2872,7 +3097,8 @@
       "openkey": "12m",
       "_label": "Metroplex",
       "_cat": "MLP-093",
-      "_rid": "29202163"
+      "_rid": "29202163",
+      "camelot": null
      },
      {
       "n": "A2",
@@ -2885,7 +3111,8 @@
       "openkey": "3d",
       "_label": "Metroplex",
       "_cat": "MLP-093",
-      "_rid": "29202163"
+      "_rid": "29202163",
+      "camelot": null
      }
     ],
     "B": [
@@ -2900,7 +3127,8 @@
       "openkey": "2m",
       "_label": "Metroplex",
       "_cat": "MLP-093",
-      "_rid": "29202163"
+      "_rid": "29202163",
+      "camelot": null
      },
      {
       "n": "B2",
@@ -2913,7 +3141,8 @@
       "openkey": "10m",
       "_label": "Metroplex",
       "_cat": "MLP-093",
-      "_rid": "29202163"
+      "_rid": "29202163",
+      "camelot": null
      }
     ],
     "C": [
@@ -2928,7 +3157,8 @@
       "openkey": "3d",
       "_label": "Metroplex",
       "_cat": "MLP-093",
-      "_rid": "29202163"
+      "_rid": "29202163",
+      "camelot": null
      },
      {
       "n": "C2",
@@ -2941,7 +3171,8 @@
       "openkey": "4m",
       "_label": "Metroplex",
       "_cat": "MLP-093",
-      "_rid": "29202163"
+      "_rid": "29202163",
+      "camelot": null
      },
      {
       "n": "C3",
@@ -2954,7 +3185,8 @@
       "openkey": "7m",
       "_label": "Metroplex",
       "_cat": "MLP-093",
-      "_rid": "29202163"
+      "_rid": "29202163",
+      "camelot": null
      }
     ],
     "D": [
@@ -2969,7 +3201,8 @@
       "openkey": "4d",
       "_label": "Metroplex",
       "_cat": "MLP-093",
-      "_rid": "29202163"
+      "_rid": "29202163",
+      "camelot": null
      },
      {
       "n": "D2",
@@ -2982,7 +3215,8 @@
       "openkey": "6m",
       "_label": "Metroplex",
       "_cat": "MLP-093",
-      "_rid": "29202163"
+      "_rid": "29202163",
+      "camelot": null
      }
     ]
    },
@@ -3009,7 +3243,11 @@
       "_side": "A",
       "_label": "HTID",
       "_cat": "HTID010",
-      "_rid": "5562194"
+      "_rid": "5562194",
+      "bpm_source": null,
+      "key_source": null,
+      "camelot": null,
+      "key": null
      }
     ]
    },

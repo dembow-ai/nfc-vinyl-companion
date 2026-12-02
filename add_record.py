@@ -14,6 +14,7 @@ reply with the result.
 """
 import json, os, re, subprocess, sys, time
 from urllib.parse import quote
+import store
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REC = os.path.join(ROOT, "records.json")
@@ -135,7 +136,7 @@ def main():
         return
 
     doc["records"].append(rec)
-    json.dump(doc, open(REC, "w"), indent=1, ensure_ascii=False)
+    store.save(doc)
     print(f"added: {artist} — {rec['title']} ({len(sum(rec['sides'].values(), []))} cuts)")
 
     # art, build, deploy — unless the caller is batching several imports, in

@@ -19,6 +19,7 @@ authority over what the CDJ shows.
 import json
 import os
 import sys
+import store
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REC = os.path.join(ROOT, "records.json")
@@ -112,7 +113,7 @@ def main():
     if apply and filled:
         import shutil
         shutil.copy(REC, REC + ".bak")
-        json.dump(data, open(REC, "w"), indent=1, ensure_ascii=False)
+        store.save(data)
 
     os.makedirs(RES, exist_ok=True)
     json.dump(conflicts, open(CONFLICTS, "w"), indent=1, ensure_ascii=False)

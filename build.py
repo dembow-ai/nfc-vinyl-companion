@@ -135,7 +135,7 @@ def card_tag(rec):
     bpm = bpm_range(rec)
     first = next(iter(rec["sides"].values()), [])
     k = first[0] if first else {}
-    key = openkey(k.get("key"), k.get("mode"))
+    key = cut_key(k)
     parts = [p for p in (bpm, key) if p]
     if not parts:
         return '<span class="na">not analysed</span>'
@@ -147,6 +147,12 @@ def openkey(k, m):
     11A is 4m, and a bare '11m' would be a different key entirely."""
     from openkey import camelot_to_open
     return (camelot_to_open(f"{k}{m}") if k and m else "") or ""
+
+
+def cut_key(cut):
+    """Whatever the row's shape, one spelling for the page."""
+    from openkey import display
+    return display(cut)
 
 
 def card_style(rec, manifest):

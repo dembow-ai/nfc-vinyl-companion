@@ -14,6 +14,7 @@ partway with KeyError.
 import json, os, re, subprocess, sys
 
 import essentia.standard as es
+import store
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REC = os.path.join(ROOT, "records.json")
@@ -202,7 +203,7 @@ def main():
                     doubled += fix_half(c)
         if n or doubled:
             import shutil
-            json.dump(data, open(REC, "w"), indent=1, ensure_ascii=False)
+            store.save(data)
             shutil.copy(REC, REC + ".bak")
         allcuts = [c for r in records for c in r["sides"].values() for c in [c]]
         flat = [c for r in records for s in r["sides"].values() for c in s]

@@ -55,6 +55,40 @@ def note_to_open(note, mode):
     return f"{n}d"
 
 
+def display(cut):
+    """Open Key for a cut, whatever shape the row is in.
+
+    Canonical rows carry `key` as Open Key already. Legacy rows carried the
+    Camelot number in `key` with the letter in `mode`, and catalogue rows carried
+    a note name. One function so a page renderer cannot inherit the ambiguity.
+    """
+    if not isinstance(cut, dict):
+        return ""
+    cam = cut.get("camelot")
+    if cam:
+        v = camelot_to_open(cam)
+        if v:
+            return v
+    k, m = cut.get("key"), cut.get("mode")
+    if isinstance(k, int) and m in ("A", "B"):
+        return camelot_to_open(f"{k}{m}") or ""
+    if isinstance(k, str):
+        if re.match(r"^\d{1,2}[dm]$", k.strip(), re.I):
+            return k.strip().lower()
+        v = camelot_to_open(k)
+        if v:
+            return v
+        if m:
+            return note_to_open(k, m) or ""
+        # a catalogue row spells the mode inside the string: "F Minor", "C# maj"
+        mm = re.match(r"^\s*([A-Ga-g][#b♯♭]?)\s*(maj|min|major|minor)?\s*$", k, re.I)
+        if mm:
+            v = note_to_open(mm.group(1), mm.group(2) or "major")
+            if v:
+                return v
+    return ""
+
+
 def to_open(value, mode=None):
     """Best-effort: accepts Camelot ('11A'), Open Key already ('4m'), or a note."""
     v = (value or "").strip()

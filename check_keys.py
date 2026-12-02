@@ -15,7 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fill_online import camelot_to_open, note_to_open   # noqa: E402
+from openkey import camelot_to_open, note_to_open      # noqa: E402
 import verify_online as vo                              # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
