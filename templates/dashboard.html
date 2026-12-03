@@ -10,7 +10,8 @@
     --line:rgba(243,241,235,.10); --card:#141312; --accent:#6de3a8; --warn:#e3a86d;
     --mono:ui-monospace,"SF Mono",Menlo,monospace;
   }
-  *{box-sizing:border-box}
+  /* touch-action:manipulation — no double-tap-to-zoom on mobile, scroll/pinch kept */
+  *{box-sizing:border-box;touch-action:manipulation}
   body{margin:0;background:var(--bg);color:var(--ink);
     font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     -webkit-font-smoothing:antialiased}
