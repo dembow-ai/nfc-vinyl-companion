@@ -61,9 +61,11 @@
     return out;
   }
 
-  function estimateFromEnvelope(rawEnv, fps) {
+  function estimateFromEnvelope(rawEnv, fps, opts) {
+    const o = opts || {};
+    const minSec = o.minSeconds || 4;
     const n = rawEnv.length;
-    if (n < fps * 4) return { bpm: null, conf: 0 };
+    if (n < fps * minSec) return { bpm: null, conf: 0 };
 
     const src = ArrayBuffer.isView(rawEnv) ? rawEnv : Float32Array.from(rawEnv);
 
@@ -72,7 +74,15 @@
     for (let i = 0; i < n; i++) mean += src[i];
     mean /= n;
     const x = new Float32Array(n);
-    for (let i = 0; i < n; i++) x[i] = Math.max(0, src[i] - mean);
+    /* Recency weighting (mic path): with a 10 s buffer, an unweighted AC gives
+       the OLD tempo majority weight for ~5 s after a record change — the lag
+       everyone feels. A 2.5 s half-life makes the new tempo dominant in ~1.5 s.
+       Offline callers pass no halflife and keep the old, uniform behaviour. */
+    const hl = o.halflife || 0;
+    for (let i = 0; i < n; i++) {
+      x[i] = Math.max(0, src[i] - mean);
+      if (hl) x[i] *= Math.pow(0.5, (n - 1 - i) / (fps * hl));
+    }
 
     /* autocorrelation out to the longest lag we will ever score (2 beats at 70) */
     const maxLag = Math.min(n - 2, Math.ceil(fps * 60 / BPM_MIN));
@@ -209,6 +219,71 @@
     return { bpm: mainBpm, conf, margin, sharp, alt: altOut };
   }
 
+  /* ---------------- phase refinement ----------------
+     Least-squares beat-period fit over the flux envelope. Given a coarse tempo
+     from the comb, onsets are local maxima of the envelope; each is assigned to
+     the nearest beat of the grid it implies, and the period that minimises the
+     squared distance from onsets to their assigned beats is the refined tempo.
+     Onsets fight the fit (a hi-hat consistently ahead of the kick drags it), so
+     each onset is weighted by its prominence and outliers are dropped. */
+  function refineByPhase(env, times, fps, bpm) {
+    if (!env || !env.length || !bpm) return null;
+    const n = env.length;
+    const secs = fps > 0 ? n / fps : (times.length > 1
+      ? (times[times.length - 1] - times[0]) / 1000 : 0);
+    if (secs < 6) return null;                    /* need >= ~15 beats of history */
+
+    /* local maxima above a moving mean — beat candidates, not raw noise */
+    const w = Math.max(2, Math.round(fps * 0.12));
+    const peaks = [];
+    for (let i = 1; i < n - 1; i++) {
+      if (env[i] <= 0) continue;
+      if (env[i] < env[i - 1] || env[i] < env[i + 1]) continue;
+      let s = 0, c = 0;
+      for (let j = Math.max(0, i - w); j <= Math.min(n - 1, i + w); j++) { s += env[j]; c++; }
+      if (env[i] < (s / c) * 1.6) continue;
+      peaks.push({ t: i / fps, v: env[i] });
+    }
+    if (peaks.length < 12) return null;
+
+    /* iterate: fit period by regression of beat index vs onset time, then
+       re-assign onsets to the nearest beat of the improved grid */
+    let period = 60 / bpm;
+    for (let iter = 0; iter < 6; iter++) {
+      /* assign each onset to the nearest beat, keep onsets within 30% of the
+         period of a beat — anything further is not this grid */
+      const xs = [], ys = [], ws = [];
+      for (const p of peaks) {
+        const b = Math.round(p.t / period);
+        const d = p.t - b * period;
+        if (Math.abs(d) > period * 0.3) continue;
+        xs.push(b), ys.push(p.t), ws.push(p.v);
+      }
+      if (xs.length < 10) return null;
+      /* weighted least squares: t = phase + period * b */
+      let sw = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (let i = 0; i < xs.length; i++) {
+        const wgt = ws[i];
+        sw += wgt; sx += wgt * xs[i]; sy += wgt * ys[i];
+        sxx += wgt * xs[i] * xs[i]; sxy += wgt * xs[i] * ys[i];
+      }
+      const den = sw * sxx - sx * sx;
+      if (!den) return null;
+      const newPeriod = (sw * sxy - sx * sy) / den;
+      if (!isFinite(newPeriod) || newPeriod <= 0.1 || newPeriod >= 2) return null;
+      const bpmFit = 60 / newPeriod;
+      /* out of range or a level jump means the assignment went wrong — abort */
+      if (bpmFit < BPM_MIN * 0.9 || bpmFit > BPM_MAX * 1.1) return null;
+      if (Math.abs(newPeriod - period) < 1e-6) { period = newPeriod; break; }
+      period = newPeriod;
+    }
+    const out = Math.round(fold(60 / period) * 100) / 100;
+    /* refinement must agree with the comb's octave choice, not fight it */
+    if (Math.abs(out - bpm) > 2.5) return null;
+    Tempo.debug.phaseN = peaks.length;
+    return out;
+  }
+
   /* ---------------- microphone ---------------- */
   /* Sampling runs in an AudioWorklet on the audio thread. Anything on the main
      thread (rAF or setTimeout) is throttled — 60 Hz at best for rAF, ~14 Hz when
@@ -221,6 +296,7 @@
     let listening = false, mode = "idle";
     const env = [], times = [], smooth = [];
     let fps = 44100 / FFT_SIZE;
+    let lastEst = 0;
 
     function emit(state, bpm, conf, extra) { if (o.onState) o.onState(state, bpm, conf, extra); }
 
@@ -241,8 +317,15 @@
         else fps = Math.max(60, Math.min(200, measured));
         Tempo.debug.fps = +fps.toFixed(2);
       }
-      if (times.length > fps * 5) {
-        const r = estimateFromEnvelope(Float32Array.from(env), fps);
+      /* The estimator used to run on EVERY flux frame — ~86 runs/sec of a
+         10 s autocorrelation on the main thread. Five per second is enough to
+         feel instant (locks still need 5 agreeing windows) and frees the UI
+         thread that paints the readout. */
+      if (now - lastEst < 200) return;
+      lastEst = now;
+      if (times.length > fps * 2.5) {
+        const r = estimateFromEnvelope(Float32Array.from(env), fps,
+                                        { minSeconds: 2.5, halflife: 2.5 });
         if (r.bpm) settle(fold(r.bpm), r.conf, r.margin || 0, r.sharp || 0, r.alt);
       }
     }
@@ -384,6 +467,20 @@
       /* median of exactly the windows that agreed: pulling in older samples
          lets startup garbage back into the number */
       let candidate = agree[Math.floor(agree.length / 2)];
+      /* Phase refinement. The comb grid resolves ~0.2 BPM and locks land within
+         a few tenths — close, but not exact. The fix is not a finer grid: it is
+         a different measurement. Treat the locked tempo as a beat grid, assign
+         every onset in the buffer to its nearest beat, and least-squares fit
+         the beat period through those points. Averaging phase across ~20 beats
+         resolves ~0.05 BPM, because every onset contributes its own sub-beat
+         position instead of voting on a coarse grid. Runs at lock entry and on
+         the first few updates while locked, then the number is frozen. */
+      const refined = refineByPhase(env, times, fps, candidate);
+      if (refined !== null) {
+        Tempo.debug.phaseRaw = +candidate.toFixed(2);
+        Tempo.debug.phaseFit = +refined.toFixed(2);
+        candidate = refined;
+      }
       /* A confident reading within a rounding hair of a whole BPM IS that tempo:
          records are not mastered at 139.94. Snapping here keeps the frozen value
          consistent with what is shown, rather than rounding at paint time. */
@@ -438,6 +535,7 @@
 
         const src = ac.createMediaStreamSource(stream);
         env.length = 0; times.length = 0; smooth.length = 0;
+        lastEst = 0;
         recent = []; lockedVal = null; missCount = 0; factor = 1; provBuf = [];
         confEma = null; fadeCount = 0; lockedAt = 0; lastVal = null; lastDwell = 0; shiftBuf = [];
         listening = true;
@@ -507,7 +605,7 @@
     };
   }
 
-  const Tempo = { fold, estimateFromEnvelope, createFlux, fluxStep, mountMic, mountTap, FFT_SIZE,
+  const Tempo = { fold, estimateFromEnvelope, refineByPhase, createFlux, fluxStep, mountMic, mountTap, FFT_SIZE,
                   debug: { frames: 0, lastFlux: 0, fluxMean: 0, peakDb: -999,
                            contextState: null, fps: 0, lastBpm: null, lastConf: null } };
 
