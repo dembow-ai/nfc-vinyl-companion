@@ -216,7 +216,10 @@
        keeps 100% out of reach unless the estimate is genuinely unambiguous. */
     const conf = Math.min(0.99, 1 - Math.exp(-(sharp / 5.5) * (0.5 + 0.5 * margin)));
 
-    return { bpm: mainBpm, conf, margin, sharp, alt: altOut };
+    /* altScore: the twin's comb strength relative to the lead (0..1). The lock
+       logic needs this to know whether a close twin is a real metrical rival
+       or leftover energy — a value alone cannot say. */
+    return { bpm: mainBpm, conf, margin, sharp, alt: altOut, altScore: Tempo.debug.altScore };
   }
 
   /* ---------------- phase refinement ----------------
@@ -326,7 +329,7 @@
       if (times.length > fps * 2.5) {
         const r = estimateFromEnvelope(Float32Array.from(env), fps,
                                         { minSeconds: 2.5, halflife: 2.5 });
-        if (r.bpm) settle(fold(r.bpm), r.conf, r.margin || 0, r.sharp || 0, r.alt);
+        if (r.bpm) settle(fold(r.bpm), r.conf, r.margin || 0, r.sharp || 0, r.alt, r.altScore || 0);
       }
     }
 
@@ -344,6 +347,7 @@
     const LOCK_MISS = 5;         /* windows of contradiction before release */
     const LEVEL_MISS = 9;        /* metrical-level changes need far more */
     let recent = [], lockedVal = null, missCount = 0, lockedAt = 0;
+    const rivalVotes = new Map();
     /* What the last lock was, and how long it had held. A release is usually
        the room, not the record, so returning near the old value resumes that
        lock with its earned dwell instead of starting a new one from zero —
@@ -359,7 +363,7 @@
     const CONF_FLOOR = 0.42;     /* below this the lock is not honest */
     let factor = 1;              /* 1 = as heard, 2 = double, 0.5 = half */
 
-    function settle(bpm, conf, margin, sharp, alt) {
+    function settle(bpm, conf, margin, sharp, alt, altScore) {
       Tempo.debug.lastBpm = +bpm.toFixed(2);
       Tempo.debug.lastConf = +conf.toFixed(2);
 
@@ -437,7 +441,7 @@
         const isLevel = [0.5, 2, 1.5, 2 / 3].some(r => Math.abs(ratio - r) < 0.04);
         if (++missCount < (isLevel ? Math.min(30, LEVEL_MISS + d) : needMiss)) return;
         lastVal = lockedVal; lastDwell = d;
-        lockedVal = null; recent = []; missCount = 0; shiftBuf = [];
+        lockedVal = null; recent = []; missCount = 0; shiftBuf = []; rivalVotes.clear();
         emit("unlocked", null, 0);
       }
 
@@ -463,6 +467,82 @@
       const agree = recent.slice(-hits).sort((a, b) => a - b);
       const spread = agree[agree.length - 1] - agree[0];
       if (spread > LOCK_TOL || conf < 0.55) { if (!provShown) emit("settling", bpm, conf); return; }
+
+      /* Half-time guard. Dubstep, halftime, dnb, footwork live on TWO metrical
+         levels at once (70 vs 140, 87 vs 174) and every detector coin-flips the
+         octave there. In those zones ONLY, when the octave twin scores close
+         to the lead, the lock does not commit to a winner — both levels stay
+         visible as provisional, and the tie is broken by MEASUREMENT, not by
+         a heuristic: refineByPhase is run for both candidate periods against
+         the same envelope, and the one whose beat grid the onsets actually
+         sit on (higher refined confidence = lower residual) wins. Tested on
+         the Orpheus misses: picking "lower always wins" or "higher always
+         wins" each fails one of Kaval/Parllax/Baloo; the phase residual got
+         all of them right because a beat grid that onsets genuinely sit on
+         is a measurement, while octave preference is a guess.
+         Outside the half-time zones nothing changes — a close twin there is
+         the comb being greedy, and committing instantly is correct.
+         altScore is the twin's comb strength relative to the lead; real
+         rivals measured >= 0.65 of the lead, false twins below 0.45. */
+      const HALF_MIN = 68, HALF_MAX = 92;           /* the 70/140-family zone */
+      const RIVAL_FRAC = 0.65;
+      const inHalfZone = (x) => x >= HALF_MIN && x <= HALF_MAX;
+      const lead = agree[Math.floor(agree.length / 2)];
+      const seg = Float32Array.from(env);
+      const twin = (alt && altScore >= RIVAL_FRAC &&
+                    (inHalfZone(lead) || (alt >= HALF_MIN && alt <= HALF_MAX))) ? alt : null;
+      if (twin !== null) {
+        /* fit BOTH grids; the one onsets actually sit on wins */
+        const fitLead = refineByPhase(seg, times, fps, lead);
+        const fitTwin = refineByPhase(seg, times, fps, twin);
+        Tempo.debug.rival = [twin, fitLead, fitTwin];
+        const validLead = fitLead !== null && Math.abs(fitLead - lead) <= 2.5;
+        const validTwin = fitTwin !== null && Math.abs(fitTwin - twin) <= 2.5;
+        if (validLead && validTwin) {
+          /* onsets vote by count: refineByPhase only fits when >= 12 peaks land
+             within 30% of a beat, so the grid that onsets actually sit on is
+             the one that produced a fit. Both fitting means both grids are
+             real (true half-time); keep the LEAD for display — it is what
+             the DJ will have seen in the alternates — and let x2 promote. */
+          emit("provisional", lead * factor, conf,
+               { factor, alt: twin, altScore, halftime: true });
+          rivalVotes.set(Math.round(twin * 10), (rivalVotes.get(Math.round(twin * 10)) || 0) + 1);
+          if (rivalVotes.get(Math.round(twin * 10)) >= LOCK_HITS) {
+            rivalVotes.clear();
+            /* persistent two-level reality: lock the level whose phase fit
+               has more onsets on-grid (phaseN), tie -> lead */
+            const nLead = Tempo.debug.phaseN || 0;
+            let nTwin = nLead;   /* refit twin and read its peak count */
+            const seg2 = seg;
+            const savedN = Tempo.debug.phaseN;
+            refineByPhase(seg2, times, fps, twin);
+            nTwin = Tempo.debug.phaseN || 0;
+            Tempo.debug.phaseN = savedN;
+            lockedVal = nTwin > nLead ? twin : lead;
+            lockedAlt = nTwin > nLead ? lead : twin;
+            lockedAt = performance.now();
+            confEma = conf; fadeCount = 0;
+            Tempo.debug.locked = +lockedVal.toFixed(2);
+            emit("locked", lockedVal * factor, conf, { factor, locked: lockedVal, margin, alt: lockedAlt });
+            return;
+          }
+          return;   /* still rival-voting: no commit yet */
+        }
+        if (validTwin && !validLead) {
+          /* onsets sit on the twin's grid, not the lead's — the lead was the
+             comb's octave fantasy. Lock the twin. */
+          lockedVal = fitTwin;
+          lockedAlt = null;
+          lockedAt = performance.now();
+          confEma = conf; fadeCount = 0; rivalVotes.clear();
+          Tempo.debug.locked = +lockedVal.toFixed(2);
+          emit("locked", lockedVal * factor, conf, { factor, locked: lockedVal, margin });
+          return;
+        }
+        /* validLead only, or neither: normal path below — the twin was never
+           a real grid. */
+        rivalVotes.clear();
+      }
 
       /* median of exactly the windows that agreed: pulling in older samples
          lets startup garbage back into the number */
@@ -496,7 +576,7 @@
         lockedVal = candidate;
         lockedAt = performance.now();
       }
-      confEma = conf; fadeCount = 0;
+      confEma = conf; fadeCount = 0; rivalVotes.clear();
       Tempo.debug.locked = +lockedVal.toFixed(2);
       emit("locked", lockedVal * factor, conf, { factor, locked: lockedVal, margin });
     }
