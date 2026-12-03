@@ -90,20 +90,70 @@ async (args) => {
   const env = Float32Array.from(frames);
   const fps = audio.sampleRate / 512;
 
-  /* Sliding windows, the way the live detector sees it: 8 s of history,
-     1 s step. Report each window and the median, so one bad window cannot
-     hide behind a lucky one. */
+  /* Three arms, same envelope stream:
+     1. indep  — 8 s windows, 1 s step, median of the window estimates.
+                  What the live detector does today.
+     2. memory — accumulate each window's SCORE GRID (tempogram) with an
+                  exponential decay (16 s half-life, realtime-bpm-analyzer's
+                  approach), then argmax the accumulated grid. A noisy window
+                  moves the sum a little instead of winning outright.
+     3. long   — one estimate over the whole clip. Upper bound: what "memory"
+                  converges to if the track never changes tempo.
+     Also tracked: the memory arm's RUNNING argmax after each window — its
+     spread (stability) and how many seconds until it first lands within
+     1 BPM of its final value (time to settle). */
   const win = Math.round(fps * 8), step = Math.round(fps * 1);
-  const ests = [];
+  const GMIN = 70, GSTEP = 0.2, NG = Math.round((180 - GMIN) / GSTEP) + 1;
+  const decay = Math.pow(0.5, step / (fps * 16));   /* 16 s half-life per step */
+  const acc = new Float64Array(NG); let accN = 0;
+  const ests = [], runArg = [];
   for (let end = win; end <= env.length; end += step) {
+    window.__topN = [];
     const r = Tempo.estimateFromEnvelope(env.slice(end - win, end), fps);
+    const grid = window.__topN; window.__topN = null;
     if (r && r.bpm) ests.push({ bpm: r.bpm, conf: r.conf, margin: r.margin, alt: r.alt });
+    if (grid && grid.length) {
+      /* normalise each window so a loud bar cannot outvote five quiet ones */
+      let mx = 0; for (const g of grid) if (g[1] > mx) mx = g[1];
+      if (mx > 0) {
+        const w = 1 - decay;
+        for (const g of grid) {
+          const i = Math.round((g[0] - GMIN) / GSTEP);
+          if (i >= 0 && i < NG) acc[i] = acc[i] * decay + (g[1] / mx) * w;
+        }
+        accN++;
+      }
+    }
+    if (accN) {
+      let bi = 0; for (let i = 1; i < NG; i++) if (acc[i] > acc[bi]) bi = i;
+      /* parabolic refine on the accumulated grid */
+      const y0 = acc[bi - 1] ?? acc[bi], y1 = acc[bi], y2 = acc[bi + 1] ?? acc[bi];
+      const den = y0 - 2 * y1 + y2;
+      const d = den ? Math.max(-0.5, Math.min(0.5, 0.5 * (y0 - y2) / den)) : 0;
+      runArg.push(+(GMIN + (bi + d) * GSTEP).toFixed(2));
+    }
   }
   const vals = ests.map(e => e.bpm).sort((a, b) => a - b);
   const median = vals.length ? vals[Math.floor(vals.length / 2)] : null;
+
+  const rLong = Tempo.estimateFromEnvelope(env, fps);
+
+  /* memory arm: running argmax stats — spread and time to settle */
+  const mvals = runArg.map(v => v);
+  const mspread = mvals.length ? Math.max(...mvals) - Math.min(...mvals) : null;
+  const mfinal = mvals.length ? mvals[mvals.length - 1] : null;
+  let settleT = null;
+  if (mvals.length) {
+    for (let i = 0; i < mvals.length; i++) {
+      if (Math.abs(mvals[i] - mfinal) <= 1) { settleT = (i + 1) * step / fps; break; }
+    }
+  }
   return { frames: frames.length, fps: +fps.toFixed(2), windows: ests.length,
            median, spread: vals.length ? +(vals[vals.length - 1] - vals[0]).toFixed(2) : null,
-           ests: ests.map(e => [+e.bpm.toFixed(2), +e.conf.toFixed(2), e.alt]) };
+           memory: mfinal, memorySpread: mspread !== null ? +mspread.toFixed(2) : null,
+           memorySettle: settleT, longWin: rLong && rLong.bpm ? +rLong.bpm.toFixed(2) : null,
+           ests: ests.map(e => [+e.bpm.toFixed(2), +e.conf.toFixed(2), e.alt]),
+           runArg: mvals.slice(0, 60) };
 }
 """
 
