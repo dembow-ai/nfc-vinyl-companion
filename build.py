@@ -96,6 +96,8 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Aria
 padding-top:calc(34px + env(safe-area-inset-top))}
 .wrap{max-width:820px;margin:0 auto}
 .kicker{font:500 9.5px/1 var(--mono);letter-spacing:.2em;color:var(--ink3);margin-bottom:14px}
+.kicker a{position:relative}
+.kicker a::after{content:"";position:absolute;inset:-10px}
 h1{font-size:34px;line-height:1.02;letter-spacing:-.035em;font-weight:600;margin-bottom:8px}
 h1 em{font-style:italic;font-weight:400}
 .count{font:500 9.5px/1 var(--mono);letter-spacing:.14em;color:var(--ink3);margin-bottom:34px}
@@ -143,7 +145,7 @@ font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .dashrow button:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
 </style></head>
 <body><div class="wrap">
-<div class="kicker">__OWNER__ · NFC SHELF</div>
+<div class="kicker">__OWNER__ · NFC SHELF · <a href="/shop/" style="color:inherit">shop</a></div>
 <h1 id="h1">__TITLE_HTML__</h1>
 <div class="count" id="count">__COUNT__ RECORDS · TAP ANY SLEEVE</div>
 <div class="grid" id="grid">
