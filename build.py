@@ -113,6 +113,20 @@ color:var(--ink3);margin:11px 0 3px;white-space:nowrap;overflow:hidden;text-over
 margin-bottom:4px}
 .card .tag{font:500 9.5px/1 var(--mono);letter-spacing:.06em;color:var(--ink3)}
 .card .tag .na{color:var(--ink3);opacity:.5;font-style:italic;letter-spacing:.02em}
+.launch{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+background:rgba(6,6,9,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+opacity:0;transition:opacity .25s;padding:20px}
+.launch.on{opacity:1}
+.lcard{width:100%;max-width:380px;background:#0c0c11;border-radius:18px;padding:26px 24px 18px;
+box-shadow:0 40px 100px -40px #000,0 0 0 1px rgba(255,255,255,.07)}
+.lkick{font:500 9px/1 var(--mono);letter-spacing:.18em;color:var(--ink3);margin-bottom:14px}
+.ltitle{font-size:19px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.lbody{font-size:12.5px;line-height:1.6;color:var(--ink2);margin-bottom:20px}
+.lbtn{width:100%;min-height:44px;border:0;border-radius:999px;background:#6de3a8;color:#06120c;
+font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.lbtn:active{transform:scale(.985)}
+.lnote{font:500 8.5px/1.4 var(--mono);letter-spacing:.1em;color:var(--ink3);margin-top:12px;
+text-align:center;text-transform:uppercase}
 </style></head>
 <body><div class="wrap">
 <div class="kicker">__OWNER__ · NFC SHELF</div>
@@ -120,7 +134,50 @@ margin-bottom:4px}
 <div class="count">__COUNT__ RECORDS · TAP ANY SLEEVE</div>
 <div class="grid">
 __CARDS__
-</div></div></body></html>
+</div></div>
+<div class="launch" id="launch" hidden>
+  <div class="lcard">
+    <div class="lkick">FIRST VISIT</div>
+    <div class="ltitle" id="ltitle"></div>
+    <div class="lbody" id="lbody"></div>
+    <button class="lbtn" id="lbtn">got it</button>
+    <div class="lnote">shown once per browser · tap any sleeve to start</div>
+  </div>
+</div>
+<script>
+(function(){
+  var l = document.getElementById('launch');
+  if (!l) return;
+  var seen = false;
+  try { seen = !!localStorage.getItem('vinyl_seen'); } catch (e) {}
+  if (seen) return;
+  /* capability first, agent second: fingerprint browsers that spoof an
+     iPhone get judged by what they can actually do, not what they claim */
+  var canWrite = typeof window.NDEFReader !== 'undefined';
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var t = canWrite
+    ? {h:"this site writes the tags too",
+       b:"open any sleeve and hit write — hold an NTAG sticker to the back of the phone when it asks. iphones can't write from a browser (apple's wall), but they read everything in the background, so a tag written here plays on every phone."}
+    : isIOS
+    ? {h:"hold a sleeve's sticker to the top of your phone",
+       b:"ios reads it in the background — a notification appears, tap it, and the record opens. nothing to install, nothing to sign up for. every sleeve page also has a tempo counter: hold the phone toward the speaker while it plays and it counts the beat with you."}
+    : {h:"the crate lives here, the tags live in the world",
+       b:"browse the crate, open a sleeve, and put its url on a sticker with any nfc writer. after that, any phone that taps the sleeve lands on its page — no app, no account."};
+  document.getElementById('ltitle').textContent = t.h;
+  document.getElementById('lbody').textContent = t.b;
+  l.hidden = false;
+  requestAnimationFrame(function(){ l.classList.add('on'); });
+  function dismiss(){
+    l.classList.remove('on');
+    try { localStorage.setItem('vinyl_seen', '1'); } catch (e) {}
+    setTimeout(function(){ l.hidden = true; }, 260);
+  }
+  document.getElementById('lbtn').addEventListener('click', dismiss);
+  l.addEventListener('click', function(e){ if (e.target === l) dismiss(); });
+})();
+</script>
+</body></html>
 """
 
 CARD = ('<a class="card" href="{href}">'
