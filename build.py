@@ -81,6 +81,7 @@ def render_sleeve(site, rec, tpl, manifest):
 
 INDEX = """<!doctype html>
 <html lang="en"><head>
+<link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08080b">
