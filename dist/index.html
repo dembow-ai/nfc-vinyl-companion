@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08080b">
+<script>window.__NFC=0;</script>
 <title>Records</title>
 <style>
 :root{--bg:#08080b;--ink:#f3f1eb;--ink2:rgba(243,241,235,.55);--ink3:rgba(243,241,235,.3);
@@ -140,7 +141,19 @@ font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
   "use strict";
   var l = document.getElementById("launch");
   if (!l) return;
-  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function ls(k, v){
+    try {
+      if (v === null){ localStorage.removeItem(k); return null; }
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+    } catch (e) {}
+    return null;
+  }
+  /* nfc is backstage: 0 bakes the rollout flag. /#nfc-on unlocks this
+     browser as admin (one visit, remembered), /#nfc-off revokes. */
+  if (location.hash === "#nfc-on"){ ls("vinyl_admin", "1"); history.replaceState(null, "", location.pathname); }
+  if (location.hash === "#nfc-off"){ ls("vinyl_admin", null); history.replaceState(null, "", location.pathname); }
+  var nfcOn = window.__NFC === 1 || ls("vinyl_admin") === "1";
   function el(id){ return document.getElementById(id); }
   function show(id){ ["sguide","sname","stoken","sprog"].forEach(function(s){ el(s).hidden = (s !== id); }); }
   function openL(){ l.hidden = false; requestAnimationFrame(function(){ l.classList.add("on"); }); }
@@ -245,6 +258,10 @@ font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
   var hasSetup = ls("vinyl_user") && ls("vinyl_token") && ls("vinyl_recs");
 
   function deviceText(){
+    if (!nfcOn) return {
+      h: "a crate with its own pages",
+      b: "browse the records, open any sleeve for its tempo, key and art. connect your discogs and your own collection travels with you — no app, no account on our side."
+    };
     var canWrite = typeof window.NDEFReader !== "undefined";
     var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
                 (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);

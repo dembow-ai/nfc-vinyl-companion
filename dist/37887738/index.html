@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <link rel="icon" href="data:,">
+<script>window.__NFC=0;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08080b">
@@ -351,7 +352,8 @@ if (ART_URL) {
 document.getElementById("thumb").style.backgroundImage =
   ART_URL ? `url("${ART_URL}")` : fallback;
 
-document.getElementById("tagid").textContent = "NFC · " + rec.id;
+var nfcOn = window.__NFC === 1 || (function(){ try { return localStorage.getItem("vinyl_admin") === "1"; } catch (e) { return false; } })();
+document.getElementById("tagid").textContent = (nfcOn ? "NFC · " : "") + rec.id;
 document.getElementById("artist").textContent = rec.artist;
 document.getElementById("title").innerHTML = rec.title;
 document.getElementById("iArtist").textContent = rec.artist;

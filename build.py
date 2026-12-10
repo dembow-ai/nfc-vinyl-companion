@@ -12,6 +12,11 @@ import json, os, shutil, csv, sys, re, unicodedata
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 SRC = os.path.join(ROOT, "records.json")
+
+# NFC features (the /write/ writer, the sleeve chip label, the sticker guide)
+# are backstage. Admin unlocks per browser with a one-time visit to /#nfc-on.
+# Rollout = flip this to True and rebuild.
+NFC_PUBLIC = False
 ARTDIR = os.path.join(ROOT, "art")
 MANIFEST = os.path.join(ROOT, "art_manifest.json")
 
@@ -76,7 +81,8 @@ def render_sleeve(site, rec, tpl, manifest):
             .replace("__ART_URL__", url)
             .replace("__LQIP_B64__", lqip)
             .replace("__ART_ABS__", f"{base}/art/{rec['id']}.jpg" if url else "")
-            .replace("__RECORD_JSON__", json.dumps(rec, ensure_ascii=False)))
+            .replace("__RECORD_JSON__", json.dumps(rec, ensure_ascii=False))
+            .replace("__NFC__", "1" if NFC_PUBLIC else "0"))
 
 
 INDEX = """<!doctype html>
@@ -85,6 +91,7 @@ INDEX = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08080b">
+<script>window.__NFC=__NFC__;</script>
 <title>__TITLE__</title>
 <style>
 :root{--bg:#08080b;--ink:#f3f1eb;--ink2:rgba(243,241,235,.55);--ink3:rgba(243,241,235,.3);
@@ -187,7 +194,19 @@ __CARDS__
   "use strict";
   var l = document.getElementById("launch");
   if (!l) return;
-  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function ls(k, v){
+    try {
+      if (v === null){ localStorage.removeItem(k); return null; }
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+    } catch (e) {}
+    return null;
+  }
+  /* nfc is backstage: __NFC__ bakes the rollout flag. /#nfc-on unlocks this
+     browser as admin (one visit, remembered), /#nfc-off revokes. */
+  if (location.hash === "#nfc-on"){ ls("vinyl_admin", "1"); history.replaceState(null, "", location.pathname); }
+  if (location.hash === "#nfc-off"){ ls("vinyl_admin", null); history.replaceState(null, "", location.pathname); }
+  var nfcOn = window.__NFC === 1 || ls("vinyl_admin") === "1";
   function el(id){ return document.getElementById(id); }
   function show(id){ ["sguide","sname","stoken","sprog"].forEach(function(s){ el(s).hidden = (s !== id); }); }
   function openL(){ l.hidden = false; requestAnimationFrame(function(){ l.classList.add("on"); }); }
@@ -292,6 +311,10 @@ __CARDS__
   var hasSetup = ls("vinyl_user") && ls("vinyl_token") && ls("vinyl_recs");
 
   function deviceText(){
+    if (!nfcOn) return {
+      h: "a crate with its own pages",
+      b: "browse the records, open any sleeve for its tempo, key and art. connect your discogs and your own collection travels with you — no app, no account on our side."
+    };
     var canWrite = typeof window.NDEFReader !== "undefined";
     var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
                 (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -450,6 +473,7 @@ def main():
             .replace("__TITLE_HTML__", site.get("title_html", site.get("title", "Records")))
             .replace("__OWNER__", site.get("owner", ""))
             .replace("__COUNT__", str(len(records)))
+            .replace("__NFC__", "1" if NFC_PUBLIC else "0")
             .replace("TAP ANY SLEEVE", f"{analysed}/{total} CUTS ANALYSED")
             .replace("__CARDS__", "\n".join(cards)))
     open(os.path.join(DIST, "index.html"), "w").write(html)
@@ -496,7 +520,7 @@ def main():
                for rec in records]
     with open(os.path.join(DIST, "tags.json"), "w") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
-    writepage.build(DIST, payload)
+    writepage.build(DIST, payload, nfc=NFC_PUBLIC)
     tempo.build(DIST)
     for rec in records[:3]:
         print(f"  {base}/{rec['id']}/")

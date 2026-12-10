@@ -58,8 +58,20 @@ button[disabled]{opacity:.45}
   text-transform:uppercase;color:var(--ink3);min-height:15px}
 .status.ok{color:var(--done)}
 .status.err{color:#ff8a7a}
+body.nfc-off>*{display:none!important}
+body.nfc-off .backstage{display:block!important}
+.backstage{display:none;max-width:420px;margin:80px auto;padding:26px 24px;border:1px dashed rgba(255,255,255,.14);border-radius:14px;text-align:center}
+.backstage .t{font-size:15px;font-weight:600;margin-bottom:6px}
+.backstage .s{font:500 9.5px/1.7 var(--mono);letter-spacing:.08em;color:rgba(243,241,235,.3);text-transform:uppercase}
 </style></head>
 <body>
+<div class="backstage"><div class="t">the tag writer is backstage</div>
+<div class="s">it opens with the rest of the nfc tools — ask the dj</div></div>
+<script>window.__NFC=__NFC__;</script>
+<script>(function(){
+  var admin = false; try { admin = localStorage.getItem("vinyl_admin") === "1"; } catch (e) {}
+  if (window.__NFC !== 1 && !admin) document.body.classList.add("nfc-off");
+})();</script>
 <div class="bar"><span>write <b id="count">–</b></span><span id="prog">–</span></div>
 
 <div class="art" id="art"></div>
@@ -314,11 +326,11 @@ fetch('/tags.json').then(r => r.json()).then(d => {
 """
 
 
-def build(dist, tags=None):
+def build(dist, tags=None, nfc=False):
     import os
     os.makedirs(os.path.join(dist, "write"), exist_ok=True)
     with open(os.path.join(dist, "write", "index.html"), "w") as f:
-        f.write(HTML)
+        f.write(HTML.replace("__NFC__", "1" if nfc else "0"))
     # /write/done/<id>/ — the landing page NFC Helper opens after a write.
     # Path-based so the app can append ?tagid=… without colliding with a query.
     for t in (tags or []):
