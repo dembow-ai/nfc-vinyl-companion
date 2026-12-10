@@ -127,54 +127,218 @@ font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor
 .lbtn:active{transform:scale(.985)}
 .lnote{font:500 8.5px/1.4 var(--mono);letter-spacing:.1em;color:var(--ink3);margin-top:12px;
 text-align:center;text-transform:uppercase}
+.lstep .lkick{margin-bottom:12px}
+.lin{width:100%;min-height:44px;border:1px solid rgba(255,255,255,.14);border-radius:11px;
+background:rgba(255,255,255,.04);color:var(--ink);padding:0 14px;margin-bottom:12px;
+font:500 13px/1 var(--mono);letter-spacing:.04em;outline:none;-webkit-appearance:none;appearance:none}
+.lin:focus{border-color:rgba(109,227,168,.5)}
+.lerr{font:500 9.5px/1.5 var(--mono);letter-spacing:.06em;color:#e3a86d;margin-top:10px;display:none}
+.lerr.on{display:block}
+.llink{display:block;font:500 10px/1 var(--mono);letter-spacing:.1em;color:#6de3a8;
+text-decoration:none;margin-bottom:14px}
+.dashrow{display:flex;gap:8px;margin:-18px 0 30px}
+.dashrow button{min-height:34px;border:1px solid rgba(255,255,255,.12);border-radius:999px;
+background:none;color:var(--ink2);padding:0 16px;cursor:pointer;
+font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.dashrow button:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
 </style></head>
 <body><div class="wrap">
 <div class="kicker">__OWNER__ · NFC SHELF</div>
-<h1>__TITLE_HTML__</h1>
-<div class="count">__COUNT__ RECORDS · TAP ANY SLEEVE</div>
-<div class="grid">
+<h1 id="h1">__TITLE_HTML__</h1>
+<div class="count" id="count">__COUNT__ RECORDS · TAP ANY SLEEVE</div>
+<div class="grid" id="grid">
 __CARDS__
 </div></div>
 <div class="launch" id="launch" hidden>
   <div class="lcard">
-    <div class="lkick">FIRST VISIT</div>
-    <div class="ltitle" id="ltitle"></div>
-    <div class="lbody" id="lbody"></div>
-    <button class="lbtn" id="lbtn">got it</button>
-    <div class="lnote">shown once per browser · tap any sleeve to start</div>
+    <div class="lstep" id="sguide">
+      <div class="lkick">FIRST VISIT</div>
+      <div class="ltitle" id="ltitle"></div>
+      <div class="lbody" id="lbody"></div>
+      <button class="lbtn" id="lbtn">next</button>
+      <div class="lnote">tap any sleeve to start</div>
+    </div>
+    <div class="lstep" id="sname" hidden>
+      <div class="lkick">STEP 1 OF 2</div>
+      <div class="ltitle">who is this crate for?</div>
+      <div class="lbody">your discogs username — the crate pulls straight from your collection, record by record.</div>
+      <input class="lin" id="luser" placeholder="discogs username" autocomplete="off" spellcheck="false">
+      <button class="lbtn" id="luserbtn">next</button>
+      <div class="lerr" id="lerr1"></div>
+    </div>
+    <div class="lstep" id="stoken" hidden>
+      <div class="lkick">STEP 2 OF 2</div>
+      <div class="ltitle">one discogs key, yours only</div>
+      <div class="lbody">discogs.com → tap your avatar → settings → developers → personal access token → generate. paste it here. it never leaves this browser — the crate travels straight from discogs to you, no server in between.</div>
+      <a class="llink" href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">open discogs developer settings ↗</a>
+      <input class="lin" id="ltoken" type="password" placeholder="personal access token" autocomplete="off">
+      <button class="lbtn" id="ltokenbtn">pull my records</button>
+      <div class="lerr" id="lerr2"></div>
+    </div>
+    <div class="lstep" id="sprog" hidden>
+      <div class="lkick">SYNCING</div>
+      <div class="ltitle" id="lprog">pulling your crate…</div>
+      <div class="lbody" id="lprogsub">page 1</div>
+    </div>
   </div>
 </div>
 <script>
 (function(){
-  var l = document.getElementById('launch');
+  "use strict";
+  var l = document.getElementById("launch");
   if (!l) return;
-  var seen = false;
-  try { seen = !!localStorage.getItem('vinyl_seen'); } catch (e) {}
-  if (seen) return;
-  /* capability first, agent second: fingerprint browsers that spoof an
-     iPhone get judged by what they can actually do, not what they claim */
-  var canWrite = typeof window.NDEFReader !== 'undefined';
-  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var t = canWrite
-    ? {h:"this site writes the tags too",
-       b:"open any sleeve and hit write — hold an NTAG sticker to the back of the phone when it asks. iphones can't write from a browser (apple's wall), but they read everything in the background, so a tag written here plays on every phone."}
-    : isIOS
-    ? {h:"hold a sleeve's sticker to the top of your phone",
-       b:"ios reads it in the background — a notification appears, tap it, and the record opens. nothing to install, nothing to sign up for. every sleeve page also has a tempo counter: hold the phone toward the speaker while it plays and it counts the beat with you."}
-    : {h:"the crate lives here, the tags live in the world",
-       b:"browse the crate, open a sleeve, and put its url on a sticker with any nfc writer. after that, any phone that taps the sleeve lands on its page — no app, no account."};
-  document.getElementById('ltitle').textContent = t.h;
-  document.getElementById('lbody').textContent = t.b;
-  l.hidden = false;
-  requestAnimationFrame(function(){ l.classList.add('on'); });
-  function dismiss(){
-    l.classList.remove('on');
-    try { localStorage.setItem('vinyl_seen', '1'); } catch (e) {}
-    setTimeout(function(){ l.hidden = true; }, 260);
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function el(id){ return document.getElementById(id); }
+  function show(id){ ["sguide","sname","stoken","sprog"].forEach(function(s){ el(s).hidden = (s !== id); }); }
+  function openL(){ l.hidden = false; requestAnimationFrame(function(){ l.classList.add("on"); }); }
+  function closeL(){ l.classList.remove("on"); setTimeout(function(){ l.hidden = true; }, 260); }
+  function err(id, msg){ var e = el(id); e.textContent = msg; e.classList.toggle("on", !!msg); }
+
+  /* ---- dashboard path: vinyl.bonkdj.com/@name (also /u/name and #name) ---- */
+  function pathUser(){
+    var m = location.pathname.match(/^\/@([^\/]+)/) || location.pathname.match(/^\/u\/([^\/]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    if (location.hash.length > 1) return decodeURIComponent(location.hash.slice(1));
+    return null;
   }
-  document.getElementById('lbtn').addEventListener('click', dismiss);
-  l.addEventListener('click', function(e){ if (e.target === l) dismiss(); });
+
+  function card(a, t, tag, href, img){
+    var a1 = document.createElement("a"); a1.className = "card"; a1.href = href; a1.target = "_blank"; a1.rel = "noopener";
+    var ar = document.createElement("div"); ar.className = "ar";
+    if (img) ar.style.backgroundImage = "url(" + img + ")"; else ar.style.background = "#16161c";
+    var w = document.createElement("div"); w.className = "who"; w.textContent = a || "";
+    var wh = document.createElement("div"); wh.className = "what"; wh.textContent = t || "";
+    var tg = document.createElement("div"); tg.className = "tag"; tg.textContent = tag || "";
+    a1.appendChild(ar); a1.appendChild(w); a1.appendChild(wh); a1.appendChild(tg);
+    return a1;
+  }
+
+  function renderDash(){
+    var user = ls("vinyl_user"), when = ls("vinyl_when");
+    var recs = [];
+    try { recs = JSON.parse(ls("vinyl_recs") || "[]"); } catch (e) {}
+    if (!user || !recs.length) return false;
+    var h1 = el("h1"), count = el("count"), grid = el("grid");
+    h1.textContent = "";
+    h1.appendChild(document.createTextNode(user));
+    var em = document.createElement("em"); em.textContent = "'s crate"; h1.appendChild(em);
+    count.textContent = recs.length + " RECORDS · SYNCED " + (when || "").slice(0, 10);
+    grid.textContent = "";
+    recs.forEach(function(r){
+      grid.appendChild(card(r.a, r.t, [r.l, r.y].filter(Boolean).join(" · "),
+        "https://www.discogs.com/release/" + r.id, r.c));
+    });
+    var row = document.createElement("div"); row.className = "dashrow";
+    var sync = document.createElement("button"); sync.textContent = "sync again";
+    sync.addEventListener("click", function(){ openL(); begin(el("ltoken").value || ls("vinyl_token")); });
+    var out = document.createElement("button"); out.textContent = "sign out";
+    out.addEventListener("click", function(){
+      ["vinyl_user","vinyl_token","vinyl_recs","vinyl_when"].forEach(function(k){ ls(k, null); });
+      location.reload();
+    });
+    row.appendChild(sync); row.appendChild(out);
+    count.parentNode.insertBefore(row, count.nextSibling);
+    return true;
+  }
+
+  async function pull(user, token, onp){
+    var items = [], page = 1, pages = 1;
+    while (page <= pages){
+      var r = await fetch("https://api.discogs.com/users/" + encodeURIComponent(user)
+        + "/collection/folders/0/releases?per_page=100&page=" + page,
+        { headers: { Authorization: "Discogs token=" + token } });
+      if (r.status === 401) throw new Error("token rejected — generate a fresh one at discogs.com/settings/developers");
+      if (r.status === 404) throw new Error("no discogs user named " + user);
+      if (!r.ok) throw new Error("discogs said " + r.status);
+      var d = await r.json();
+      pages = (d.pagination && d.pagination.pages) || 1;
+      onp(page, pages);
+      (d.releases || []).forEach(function(it){
+        var b = it.basic_information || {};
+        items.push({ id: b.id, t: b.title || "", a: (b.artists || []).map(function(x){ return x.name; }).join(", "),
+                     y: b.year || "", c: b.thumb || "", l: (b.labels || []).map(function(x){ return x.name; }).join(", ") });
+      });
+      page++;
+    }
+    return items;
+  }
+
+  var pulling = false;
+  async function begin(token){
+    var user = ls("vinyl_user");
+    if (!user || !token || pulling) return;
+    pulling = true;
+    show("sprog"); openL();
+    el("lprogsub").textContent = "page 1";
+    try {
+      var recs = await pull(user, token, function(p, n){
+        el("lprogsub").textContent = "page " + p + " of " + n;
+      });
+      ls("vinyl_token", token);
+      ls("vinyl_recs", JSON.stringify(recs));
+      ls("vinyl_when", new Date().toISOString());
+      closeL(); pulling = false;
+      renderDash();
+    } catch (e) {
+      pulling = false;
+      show("stoken");
+      err("lerr2", e.message || "something went wrong — try again");
+    }
+  }
+
+  /* ---- flow wiring ---- */
+  var deviceGuideShown = false;
+  var seen = ls("vinyl_seen");
+  var hasSetup = ls("vinyl_user") && ls("vinyl_token") && ls("vinyl_recs");
+
+  function deviceText(){
+    var canWrite = typeof window.NDEFReader !== "undefined";
+    var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    return canWrite
+      ? { h: "this site writes the tags too",
+          b: "open any sleeve and hit write — hold an NTAG sticker to the back of the phone when it asks. iphones can't write from a browser (apple's wall), but they read everything in the background, so a tag written here plays on every phone." }
+      : isIOS
+      ? { h: "hold a sleeve's sticker to the top of your phone",
+          b: "ios reads it in the background — a notification appears, tap it, and the record opens. nothing to install, nothing to sign up for. every sleeve page also has a tempo counter: hold the phone toward the speaker while it plays and it counts the beat with you." }
+      : { h: "the crate lives here, the tags live in the world",
+          b: "browse the crate, open a sleeve, and put its url on a sticker with any nfc writer. after that, any phone that taps the sleeve lands on its page — no app, no account." };
+  }
+
+  var first = !hasSetup;
+  if (first){
+    var t = deviceText();
+    el("ltitle").textContent = t.h; el("lbody").textContent = t.b;
+    show("sguide"); openL();
+  } else if (!renderDash()){
+    openL(); show("sname");
+  }
+
+  el("lbtn").addEventListener("click", function(){
+    ls("vinyl_seen", "1");
+    var user = ls("vinyl_user");
+    if (user && ls("vinyl_token")) { closeL(); return; }
+    el("luser").value = user || el("luser").value;
+    show("sname");
+  });
+  el("luserbtn").addEventListener("click", function(){
+    var u = el("luser").value.trim();
+    if (!u) { err("lerr1", "type your discogs username first"); return; }
+    err("lerr1", "");
+    ls("vinyl_user", u);
+    el("ltoken").value = ls("vinyl_token") || "";
+    show("stoken");
+  });
+  el("luser").addEventListener("keydown", function(e){ if (e.key === "Enter") el("luserbtn").click(); });
+  el("ltokenbtn").addEventListener("click", function(){
+    var tok = el("ltoken").value.trim();
+    if (!tok) { err("lerr2", "paste the personal access token from discogs"); return; }
+    err("lerr2", "");
+    begin(tok);
+  });
+  el("ltoken").addEventListener("keydown", function(e){ if (e.key === "Enter") el("ltokenbtn").click(); });
+  l.addEventListener("click", function(e){ if (e.target === l && deviceGuideShown) closeL(); });
+  deviceGuideShown = true;
 })();
 </script>
 </body></html>
@@ -302,6 +466,10 @@ def main():
             s = slugs[rec["id"]]
             for old in (f"/r/{rec['id']}/", f"/r/{rec['id']}", f"/{s}/", f"/{s}"):
                 f.write(f"{old} /{rec['id']}/ 301\n")
+        # personal crates: vinyl.bonkdj.com/@username serves the index, whose
+        # client reads the @name and renders that visitor's discogs pull.
+        # The @ prefix cannot collide with /bpm, /art or the numeric sleeve ids.
+        f.write("/@* /index.html 200\n")
 
     base = site.get("base_url", "").rstrip("/")
     with open(os.path.join(ROOT, "tags.csv"), "w", newline="") as f:
