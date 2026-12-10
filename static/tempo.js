@@ -194,6 +194,13 @@
     /* Only octave and triplet relatives are worth showing; a 2/3 "twin" of a
        129 BPM house track is 86 and just adds noise. */
     const SHOW = new Set([2, 0.5, 4 / 3, 3 / 4]);
+    /* Dotted honesty. The 3+3+2 (tresillo/dembow) sway inside half-time
+       drumming makes the comb's strongest lag 1.5 beats, so a 140 record can
+       settle its lead on 94 — and 94's x1.5 relative (141) is the tempo a DJ
+       beatmatches to. In that shelf the dotted relative belongs beside the
+       lead, not hidden: ambiguity shown is ambiguity the listener can judge.
+       Display only — the lock logic never swaps on it. */
+    if (mainBpm >= 85 && mainBpm <= 105) SHOW.add(1.5);
     let altOut = null, altBest = 0;
     for (const f of family) {
       if (!SHOW.has(f.r)) continue;
@@ -560,6 +567,21 @@
         Tempo.debug.phaseRaw = +candidate.toFixed(2);
         Tempo.debug.phaseFit = +refined.toFixed(2);
         candidate = refined;
+      } else {
+        /* Honest-lock rule. refineByPhase only fits when >= 12 onsets land
+           within 30% of a beat — a null here means the envelope refuses the
+           comb's grid outright. Committing anyway is how a confident dotted
+           reading (94 for a 140 record) shipped with 83% confidence and zero
+           onsets to its name: the margin that produced that confidence was
+           computed against octaves only, so the lock never knew its grid was
+           empty. Stay provisional instead — the J-88 precedent, sparse
+           material reads provisional until the envelope accumulates evidence
+           (the drop, the hats, the second phrase) that puts onsets ON a grid.
+           Every lock that used to be correct still phase-fits, so nothing
+           honest is slowed down; only unverifiable locks are withheld. */
+        if (!provShown) emit("provisional", candidate * factor, conf, { factor, alt });
+        rivalVotes.clear();
+        return;
       }
       /* A confident reading within a rounding hair of a whole BPM IS that tempo:
          records are not mastered at 139.94. Snapping here keeps the frozen value
