@@ -7,6 +7,7 @@ estimator, one set of octave rules, and one place to fix a bug.
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head>
+<link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08080b">
@@ -31,7 +32,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 
 .top{display:flex;justify-content:space-between;align-items:baseline;
   font:500 9px/1 var(--mono);letter-spacing:.16em;color:var(--ink3);text-transform:uppercase}
-.top a{color:var(--ink3);text-decoration:none}
+.top a{color:var(--ink3);text-decoration:none;position:relative}
+.top a::after{content:"";position:absolute;inset:-14px -12px}
 
 .read{display:flex;align-items:baseline;gap:10px;margin:34px 0 6px}
 .num{font:600 64px/.85 var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
@@ -65,7 +67,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 .bars{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:4px}
 .bars i{width:3px;background:rgba(243,241,235,.35);border-radius:1px;height:3px}
 
-.foot{margin-top:auto;padding-top:18px;font:500 8px/1.5 var(--mono);letter-spacing:.11em;
+.foot{margin-top:auto;padding-top:18px;font:500 9px/1.5 var(--mono);letter-spacing:.11em;
   color:var(--ink3);text-transform:uppercase}
 </style></head>
 <body>
