@@ -39,3 +39,12 @@ correct broke. Known open case: pure tresillo intros (Relief) phase-fit the
 dotted grid — the onsets genuinely repeat at 1.5 beats there, so the
 measurement is honest even though the DJ counts 140; full-track evidence
 (snares, hats) is what moves the comb, and the twin display carries it.
+
+## Rebalance (same day): best-guess locks
+
+Withholding the lock entirely swung too far — a readout that wanders forever is
+a worse tool than a number that admits what it is. The honest-lock rule now
+commits unfitted readings as BEST GUESSES: confidence capped at 0.6, metrical
+twin stays on the display, integer snap (demands 0.75) never fires for them.
+Re-verified: Relief 97.6 (guess), Tracks of Time 117.4 (guess),
+Thinking Of You **142.3 locked** (MIK 142.05), Time Flies 126.1 (control).

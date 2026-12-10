@@ -568,20 +568,18 @@
         Tempo.debug.phaseFit = +refined.toFixed(2);
         candidate = refined;
       } else {
-        /* Honest-lock rule. refineByPhase only fits when >= 12 onsets land
-           within 30% of a beat — a null here means the envelope refuses the
-           comb's grid outright. Committing anyway is how a confident dotted
-           reading (94 for a 140 record) shipped with 83% confidence and zero
-           onsets to its name: the margin that produced that confidence was
-           computed against octaves only, so the lock never knew its grid was
-           empty. Stay provisional instead — the J-88 precedent, sparse
-           material reads provisional until the envelope accumulates evidence
-           (the drop, the hats, the second phrase) that puts onsets ON a grid.
-           Every lock that used to be correct still phase-fits, so nothing
-           honest is slowed down; only unverifiable locks are withheld. */
-        if (!provShown) emit("provisional", candidate * factor, conf, { factor, alt });
-        rivalVotes.clear();
-        return;
+        /* Honest-lock rule, bounded. A null fit means the envelope never
+           verified the grid (fewer than 12 onsets within 30% of a beat), and
+           the confidence margin is computed against octaves only — so the old
+           path shipped confident dotted readings with empty grids. Withholding
+           the lock entirely swung the other way: a readout that wanders
+           forever is a worse tool than a number that admits what it is. The
+           balance: commit as a BEST GUESS — confidence capped at 0.6 so the
+           dwell curve can never promote it to certainty, the metrical twin
+           stays on the display via lockedAlt, and the integer snap (which
+           demands 0.75) never fires for an unfitted number. */
+        Tempo.debug.fitFailed = true;
+        conf = Math.min(conf, 0.6);
       }
       /* A confident reading within a rounding hair of a whole BPM IS that tempo:
          records are not mastered at 139.94. Snapping here keeps the frozen value
