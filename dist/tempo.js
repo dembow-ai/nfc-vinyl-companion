@@ -194,6 +194,13 @@
     /* Only octave and triplet relatives are worth showing; a 2/3 "twin" of a
        129 BPM house track is 86 and just adds noise. */
     const SHOW = new Set([2, 0.5, 4 / 3, 3 / 4]);
+    /* Dotted honesty. The 3+3+2 (tresillo/dembow) sway inside half-time
+       drumming makes the comb's strongest lag 1.5 beats, so a 140 record can
+       settle its lead on 94 — and 94's x1.5 relative (141) is the tempo a DJ
+       beatmatches to. In that shelf the dotted relative belongs beside the
+       lead, not hidden: ambiguity shown is ambiguity the listener can judge.
+       Display only — the lock logic never swaps on it. */
+    if (mainBpm >= 85 && mainBpm <= 105) SHOW.add(1.5);
     let altOut = null, altBest = 0;
     for (const f of family) {
       if (!SHOW.has(f.r)) continue;
@@ -560,6 +567,19 @@
         Tempo.debug.phaseRaw = +candidate.toFixed(2);
         Tempo.debug.phaseFit = +refined.toFixed(2);
         candidate = refined;
+      } else {
+        /* Honest-lock rule, bounded. A null fit means the envelope never
+           verified the grid (fewer than 12 onsets within 30% of a beat), and
+           the confidence margin is computed against octaves only — so the old
+           path shipped confident dotted readings with empty grids. Withholding
+           the lock entirely swung the other way: a readout that wanders
+           forever is a worse tool than a number that admits what it is. The
+           balance: commit as a BEST GUESS — confidence capped at 0.6 so the
+           dwell curve can never promote it to certainty, the metrical twin
+           stays on the display via lockedAlt, and the integer snap (which
+           demands 0.75) never fires for an unfitted number. */
+        Tempo.debug.fitFailed = true;
+        conf = Math.min(conf, 0.6);
       }
       /* A confident reading within a rounding hair of a whole BPM IS that tempo:
          records are not mastered at 139.94. Snapping here keeps the frozen value
