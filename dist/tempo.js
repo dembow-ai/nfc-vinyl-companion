@@ -84,8 +84,12 @@
       if (hl) x[i] *= Math.pow(0.5, (n - 1 - i) / (fps * hl));
     }
 
-    /* autocorrelation out to the longest lag we will ever score (2 beats at 70) */
-    const maxLag = Math.min(n - 2, Math.ceil(fps * 60 / BPM_MIN));
+    /* Autocorrelation out to the longest lag we will ever score: the FOURTH
+       harmonic of 70 BPM. One beat at 70 is 74 frames, and stopping there left
+       the comb with a single harmonic for 70–139 BPM — a plain autocorrelation
+       under another name, which is the half/double confusion the comb exists to
+       prevent. Four harmonics fit every candidate in 70–180. */
+    const maxLag = Math.min(n - 2, Math.ceil(4 * fps * 60 / BPM_MIN));
     const ac = new Float32Array(maxLag + 2);
     for (let lag = 0; lag <= maxLag; lag++) {
       let s = 0;
@@ -110,22 +114,20 @@
     const HARM = [1, 0.5, 0.33, 0.25];
     const combAt = (bpm) => {
       const period = fps * 60 / bpm;
-      let sc = 0;
+      let sc = 0, wsum = 0;
       for (let k = 0; k < HARM.length; k++) {
         const lag = period * (k + 1);
         if (lag > maxLag) break;
         sc += HARM[k] * acAt(lag);
+        wsum += HARM[k];
       }
-      return sc;
+      /* Normalised over the weights actually used. A candidate the lag range
+         cut down to two harmonics must not be scored on a smaller budget than
+         one with four — otherwise the winner is whoever got more lags. */
+      return wsum ? sc / wsum : 0;
     };
     for (let bpm = BPM_MIN; bpm <= BPM_MAX + 1e-9; bpm += STEP) {
-      const period = fps * 60 / bpm;
-      let sc = 0;
-      for (let k = 0; k < HARM.length; k++) {
-        const lag = period * (k + 1);
-        if (lag > maxLag) break;
-        sc += HARM[k] * acAt(lag);
-      }
+      const sc = combAt(bpm);
       /* Tempo prior, log-normal around 124. A comb alone happily locks 4/3 of
          the real tempo — a triplet or shuffle feel reinforces that lag, and a
          133 BPM track reads as 178. The weight is strong enough to cost the
@@ -294,19 +296,35 @@
      every tempo is rescaled. The timer path remains only as a fallback. */
   function mountMic(opts) {
     const o = opts || {};
+    const SAMPLE_RATE = 44100;                  /* until the context says otherwise */
     let ac = null, stream = null, node = null, gain = null;
     let analyser = null, scratch = null, timer = null, fluxState = null;
     let listening = false, mode = "idle";
     const env = [], times = [], smooth = [];
-    let fps = 44100 / FFT_SIZE;
+    /* fps is a property of the audio clock — 512-sample frames at the sample
+       rate — and is exact by construction. Measured arrival times on the main
+       thread only add jitter to every lag, which is a tempo error. */
+    let fps = SAMPLE_RATE / FFT_SIZE;
+    let frames = 0;               /* samples consumed, from the worklet's clock */
+    let frameRate = 0;            /* audio frames per wall-clock second, measured */
+    let rateMark = null, lastSlow = 0;
+    let heard = false, watchdog = null;
     let lastEst = 0;
 
     function emit(state, bpm, conf, extra) { if (o.onState) o.onState(state, bpm, conf, extra); }
 
-    function onFlux(fv) {
-      const now = performance.now();
+    function onFlux(msg) {
+      /* The worklet posts its audio clock with every frame: `frame` counts the
+         samples it has consumed. That number is the timestamp — main-thread
+         arrival times jitter, and the estimator runs on that same thread. The
+         timer fallback has no audio clock, so it advances a synthetic one. */
+      const clocked = msg && typeof msg === "object";
+      const fv = clocked ? msg.flux : msg;
+      frames = clocked ? msg.frame : frames + FFT_SIZE;
+      const now = frames / (ac ? ac.sampleRate : SAMPLE_RATE) * 1000;
       env.push(fv); times.push(now);
-      fps = fps || (44100 / FFT_SIZE);
+      heard = true;
+      if (watchdog) { clearTimeout(watchdog); watchdog = null; }
 
       Tempo.debug.frames = env.length;
       Tempo.debug.lastFlux = fv;
@@ -314,12 +332,29 @@
 
       while (times.length && now - times[0] > 10000) { env.shift(); times.shift(); }
 
-      if (times.length > 40) {
-        const measured = (times.length - 1) / ((times[times.length - 1] - times[0]) / 1000);
-        if (mode === "timer") fps = Math.max(40, Math.min(120, measured));
-        else fps = Math.max(60, Math.min(200, measured));
-        Tempo.debug.fps = +fps.toFixed(2);
+      /* Frame rate, as frames consumed per wall-clock second. The audio thread
+         consumes one 512-sample frame per 512 samples of its own realtime; a
+         main-thread setTimeout fallback manages about 14 a second however
+         often it claims to be sampling. */
+      if (!rateMark) rateMark = { frames, wall: performance.now() };
+      else if (performance.now() - rateMark.wall > 1500) {
+        const wall = (performance.now() - rateMark.wall) / 1000;
+        frameRate = (frames - rateMark.frames) / FFT_SIZE / wall;
+        rateMark = { frames, wall: performance.now() };
+        Tempo.debug.rate = +frameRate.toFixed(2);
       }
+
+      /* A 14 Hz sampler cannot measure tempo honestly: it undersamples the
+         beat and scales every reading by the ratio it got wrong. Say which it
+         is rather than locking a number that is not the record's. */
+      if (mode === "timer" || (frameRate > 0 && frameRate < 55)) {
+        if (performance.now() - lastSlow > 1000) {
+          lastSlow = performance.now();
+          emit("slow", null, 0);
+        }
+        return;
+      }
+
       /* The estimator used to run on EVERY flux frame — ~86 runs/sec of a
          10 s autocorrelation on the main thread. Five per second is enough to
          feel instant (locks still need 5 agreeing windows) and frees the UI
@@ -596,6 +631,20 @@
       timer = setTimeout(timerLoop, TICK_MS);
     }
 
+    /* drop the graph, the stream and every clock — no emit: the caller decides
+       what the display should say next */
+    function shutdown() {
+      listening = false;
+      if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+      if (timer) clearTimeout(timer);
+      if (node) { try { node.port.onmessage = null; node.disconnect(); } catch (e) {} }
+      if (gain) { try { gain.disconnect(); } catch (e) {} }
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      if (ac) ac.close();
+      timer = node = gain = analyser = scratch = ac = stream = null;
+      rateMark = null; frameRate = 0;
+    }
+
     return {
       get listening() { return listening; },
       get mode() { return mode; },
@@ -606,16 +655,30 @@
         if (listening) return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
           throw new Error("microphone unavailable");
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
-        });
-        ac = new (root.AudioContext || root.webkitAudioContext)();
-        if (ac.state === "suspended") { try { await ac.resume(); } catch (e) {} }
+        const Ctx = root.AudioContext || root.webkitAudioContext;
+        if (!Ctx) throw new Error("audio context unavailable");
+
+        /* Create and resume the context HERE, synchronously inside the tap,
+           BEFORE asking for the microphone. iOS Safari keeps a context created
+           outside the gesture suspended, and a resume() that runs after an
+           await is outside it too: the graph then runs while the UI says
+           "listening…" and not one worklet frame ever arrives. */
+        ac = new Ctx();
+        if (ac.state !== "running") { try { await ac.resume(); } catch (e) {} }
         fps = ac.sampleRate / FFT_SIZE;
+
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          });
+        } catch (e) {
+          shutdown();                 /* the context is already alive: drop it */
+          throw e;
+        }
 
         const src = ac.createMediaStreamSource(stream);
         env.length = 0; times.length = 0; smooth.length = 0;
-        lastEst = 0;
+        lastEst = 0; frames = 0; frameRate = 0; rateMark = null; lastSlow = 0; heard = false;
         recent = []; lockedVal = null; missCount = 0; factor = 1; provBuf = [];
         confEma = null; fadeCount = 0; lockedAt = 0; lastVal = null; lastDwell = 0; shiftBuf = [];
         listening = true;
@@ -640,20 +703,31 @@
           scratch = new Float32Array(analyser.frequencyBinCount);
           fluxState = createFlux();
           mode = "timer";
-          timerLoop();
+        }
+
+        /* Connected. If the context is still suspended no frame will ever
+           arrive, and "listening…" would be a lie — say it was blocked. */
+        if (ac.state !== "running") { try { await ac.resume(); } catch (e) {} }
+        if (ac.state !== "running") {
+          shutdown();
+          const err = new Error("audio context did not start");
+          err.name = "BlockedError";
+          throw err;
         }
 
         Tempo.debug.mode = mode;
+        Tempo.debug.fps = +fps.toFixed(2);
         emit("listening", null, 0);
+        if (mode === "timer") timerLoop();     /* the slow path reports itself */
+
+        /* No frame within 1.5 s means the graph is not running at all. */
+        watchdog = setTimeout(() => {
+          if (heard || !listening) return;
+          emit("error", null, 0, "no audio — check the mic, then tap listen again");
+        }, 1500);
       },
       stop() {
-        listening = false;
-        if (timer) clearTimeout(timer);
-        if (node) { try { node.port.onmessage = null; node.disconnect(); } catch (e) {} }
-        if (gain) { try { gain.disconnect(); } catch (e) {} }
-        if (stream) stream.getTracks().forEach(t => t.stop());
-        if (ac) ac.close();
-        timer = node = gain = analyser = scratch = ac = stream = null;
+        shutdown();
         emit("stopped", null, 0);
       }
     };
@@ -687,7 +761,7 @@
 
   const Tempo = { fold, estimateFromEnvelope, refineByPhase, createFlux, fluxStep, mountMic, mountTap, FFT_SIZE,
                   debug: { frames: 0, lastFlux: 0, fluxMean: 0, peakDb: -999,
-                           contextState: null, fps: 0, lastBpm: null, lastConf: null } };
+                           contextState: null, fps: 0, rate: 0, lastBpm: null, lastConf: null } };
 
   /* synthetic click track, for build-time verification */
   Tempo.__selftest = function (bpm, seconds, fpsIn) {

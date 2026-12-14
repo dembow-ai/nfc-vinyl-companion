@@ -612,6 +612,7 @@ function tempoPaint(kind, bpm, conf, extra){
   else if (kind === "settling") tstate.textContent = "finding the beat…";
   else if (kind === "locked") tstate.textContent = "locked";
   else if (kind === "unlocked") tstate.textContent = "confidence fell · re-listening";
+  else if (kind === "slow") tstate.textContent = "too slow to listen · keep this tab in front";
   else if (kind === "weak") tstate.textContent = "weak signal · keep it playing";
   else if (kind === "tap") tstate.textContent = (extra === 1 || extra === undefined) ? "tap again" : "tap";
   else if (kind === "stopped") tstate.textContent = "stopped";
@@ -655,6 +656,7 @@ tlisten.addEventListener("click", async () => {
     tlisten.textContent = "Stop"; tlisten.classList.add("on");
   } catch (err) {
     const why = err && err.name === "ReferenceError" ? ("ref: " + err.message).slice(0, 60)
+              : err && err.name === "BlockedError" ? "audio blocked · tap listen again"
               : err && err.name === "NotAllowedError" ? "blocked · allow microphone in settings"
                : err && err.name === "NotFoundError"  ? "no microphone found"
                : (err && err.name ? err.name : "microphone blocked");
