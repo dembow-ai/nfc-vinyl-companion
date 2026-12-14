@@ -37,6 +37,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 .num{font:600 64px/.85 var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .num.dim{color:rgba(243,241,235,.18)}
 .num.locked{color:#6de3a8}
+.num.prov{color:#e3a86d}
 .unit{font:500 11px/1 var(--mono);letter-spacing:.18em;color:var(--ink3)}
 .pct{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink3);margin-left:auto;
   font-variant-numeric:tabular-nums;transition:color .2s}
@@ -44,6 +45,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 
 .conf{margin-top:14px;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
 .conf i{display:block;height:100%;width:0%;background:var(--ok);transition:width .25s,background .25s}
+/* the class lands on the bar itself, so the rule names the bar: an ".conf
+   .scanning i" descendant selector would never match it */
+.conf i.scanning{width:100%!important;background:linear-gradient(90deg,
+  rgba(243,241,235,0) 0%, rgba(243,241,235,.35) 45%, rgba(243,241,235,.5) 50%,
+  rgba(243,241,235,.35) 55%, rgba(243,241,235,0) 100%);
+  background-size:220% 100%;animation:scan 1.15s linear infinite}
+@keyframes scan{from{background-position:120% 0}to{background-position:-120% 0}}
 .state{margin-top:10px;font:500 9px/1.5 var(--mono);letter-spacing:.13em;color:var(--ink3);
   text-transform:uppercase;min-height:14px}
 
@@ -101,27 +109,55 @@ const numEl=document.getElementById("num"), confEl=document.getElementById("conf
       pctEl=document.getElementById("pct");
 
 function paint(kind, bpm, conf, extra){
-  if (typeof conf === "number" && isFinite(conf) && kind !== "listening"){
-    const p = Math.round(conf*100);
-    pctEl.textContent = p+"%";
-    pctEl.className = "pct " + (kind==="listening" ? "" : p>=80 ? "good" : p>=55 ? "mid" : "low");
+  const isLocked = kind==="locked";
+  const isProv = kind==="provisional";
+  const isTap = kind==="tap";
+  const settled = isLocked || isTap;
+
+  numEl.classList.toggle("locked", isLocked);
+
+  /* Digits are a promise, exactly as on the sleeve: until a reading has
+     settled, show nothing rather than a number that is about to change. */
+  if ((settled || isProv) && bpm != null && isFinite(bpm)){
+    numEl.textContent=(Math.round(bpm*10)/10).toFixed(1);
+    numEl.classList.remove("dim");
+    numEl.classList.toggle("prov", isProv);
+  } else {
+    numEl.textContent="—";
+    numEl.classList.add("dim");
+    numEl.classList.remove("prov");
   }
-  if (kind==="listening"){ pctEl.textContent="—"; pctEl.className="pct"; }
-  if (bpm){
-    numEl.textContent=bpm.toFixed(0); numEl.classList.remove("dim");
-    confEl.style.width=Math.round(conf*100)+"%";
-    confEl.style.background=conf>.35?"var(--ok)":"var(--warn)";
+
+  confEl.classList.toggle("scanning", !settled && kind!=="stopped" && kind!=="error");
+  if (settled){
+    confEl.style.width=Math.round(Math.min(1,conf)*100)+"%";
+    confEl.style.background="var(--ok)";
+  } else {
+    confEl.style.width="0%"; confEl.style.background="";
   }
-  if (bpm && pctEl.className.indexOf("good")>-1) numEl.classList.add("locked");
-  else numEl.classList.remove("locked");
-  if (kind==="listening") stateEl.textContent="listening…";
-  else if (kind==="locked") stateEl.textContent="locked · autocorrelation";
+
+  /* the percentage is part of the promise, so it only appears with a number */
+  if ((settled || isProv) && typeof conf==="number" && isFinite(conf)){
+    const p=Math.round(conf*100);
+    pctEl.textContent=p+"%";
+    pctEl.className="pct "+(isProv ? "mid" : p>=80 ? "good" : p>=55 ? "mid" : "low");
+  } else {
+    pctEl.textContent="—"; pctEl.className="pct";
+  }
+
+  if (kind==="listening") stateEl.textContent="listening… hold still";
+  else if (kind==="provisional") stateEl.textContent="two candidates · best guess";
+  else if (kind==="settling") stateEl.textContent="finding the beat…";
+  else if (kind==="locked") stateEl.textContent="locked";
+  else if (kind==="unlocked") stateEl.textContent="confidence fell · re-listening";
+  else if (kind==="slow") stateEl.textContent="too slow to listen · keep this tab in front";
   else if (kind==="weak") stateEl.textContent="weak signal · keep it playing";
   else if (kind==="tap"){
     tapInfo.textContent=(extra||0)+(extra===1?" tap":" taps");
     stateEl.textContent=extra>1 ? "tap · median of "+(extra-1)+" intervals" : "tap again";
   }
   else if (kind==="stopped") stateEl.textContent="stopped";
+  else if (kind==="error") stateEl.textContent=extra || "microphone unavailable";
 }
 
 const mic=Tempo.mountMic({onState:paint});
@@ -132,16 +168,18 @@ listenEl.onclick=async()=>{
   stateEl.textContent="requesting microphone…";
   try{ await mic.start(); listenEl.textContent="Stop"; listenEl.classList.add("on"); }
   catch(e){
-    const why = e && e.name === "NotAllowedError" ? "blocked · allow microphone in settings"
+    const why = e && e.name === "BlockedError" ? "audio blocked · tap listen again"
+              : e && e.name === "NotAllowedError" ? "blocked · allow microphone in settings"
               : e && e.name === "NotFoundError"  ? "no microphone found"
               : "microphone unavailable";
-    stateEl.textContent = why;
+    paint("error", null, 0, why);
   }
 };
 tapEl.onclick=()=>{ tap.tap(); pulse(); };
 resetEl.onclick=()=>{
   tap.reset(); mic.stop();
-  numEl.textContent="—"; numEl.classList.add("dim");
+  numEl.textContent="—"; numEl.classList.add("dim"); numEl.classList.remove("prov");
+  confEl.classList.remove("scanning");
   confEl.style.width="0%"; stateEl.textContent="no signal";
   tapInfo.textContent="0 taps"; barsEl.innerHTML="";
   listenEl.textContent="Listen"; listenEl.classList.remove("on");

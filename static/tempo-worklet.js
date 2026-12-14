@@ -6,7 +6,9 @@
  * because the estimator needs to know exactly how many frames per second it is
  * looking at. An AudioWorklet is clocked by the audio device itself.
  *
- * Posts one number per 512-sample frame: half-wave rectified spectral flux in dB.
+ * Posts one number per 512-sample frame: half-wave rectified spectral flux in dB,
+ * with the audio clock beside it — the frame number is the only timestamp the
+ * estimator can trust, because main-thread arrival times jitter.
  */
 
 class OnsetFlux extends AudioWorkletProcessor {
@@ -16,6 +18,7 @@ class OnsetFlux extends AudioWorkletProcessor {
     this.N = o.fftSize || 512;
     this.ring = new Float32Array(this.N);
     this.fill = 0;
+    this.frames = 0;               /* samples consumed: the audio clock */
     this.prev = new Float32Array(this.N / 2);
     this.re = new Float32Array(this.N);
     this.im = new Float32Array(this.N);
@@ -73,6 +76,9 @@ class OnsetFlux extends AudioWorkletProcessor {
            release tails smear a hit across neighbours, and the max suppresses
            those spurious onsets before they reach the estimator */
         const mag = this.mag || (this.mag = new Float32Array(half));
+        /* the DC bin is never part of the flux (k starts at 1), but an unset
+           slot reads as a stale -160 the first time anything looks at it */
+        mag[0] = Math.sqrt(re[0] * re[0] + im[0] * im[0]);
         for (let k = 1; k < half; k++) {
           const c = Math.sqrt(re[k] * re[k] + im[k] * im[k]);
           mag[k] = c;
@@ -86,7 +92,8 @@ class OnsetFlux extends AudioWorkletProcessor {
           if (d > 0) flux += d;
           this.prev[k] = v;
         }
-        this.port.postMessage(flux / half);
+        this.port.postMessage({ flux: flux / half, frame: this.frames });
+        this.frames += this.N;
         this.fill = 0;
       }
     }

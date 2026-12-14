@@ -39,7 +39,7 @@ async (args) => {
   await off.audioWorklet.addModule('/tempo-worklet.js');
   const node = new AudioWorkletNode(off, 'onset-flux', { processorOptions: { fftSize: 512 } });
   const frames = [];
-  node.port.onmessage = (e) => frames.push(e.data);
+  node.port.onmessage = (e) => frames.push(e.data.flux);   /* the worklet posts {flux, frame} */
   const src = off.createBufferSource();
   src.buffer = audio;
   src.connect(node); node.connect(off.destination);

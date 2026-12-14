@@ -20,7 +20,7 @@ The numeric Discogs id is the canonical URL by design: `/r/<id>/` and
 | `tempo.py` | builds the standalone `/bpm/` page |
 | `nfc_export.py` | one URL per tag, plus a printable `out/labels.html` |
 | `writepage.py` | the phone-side writer at `/write/` |
-| `test/lock_suite.py` | end-to-end lock behaviour suite (5 cases) |
+| `test/lock_suite.py` | end-to-end lock behaviour suite (12 cases) |
 | `art/` | cover art fetched per release |
 
 ## Build and deploy

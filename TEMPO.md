@@ -12,19 +12,43 @@ mic → AudioWorklet (512-sample frames, 86 Hz) → FFT → spectral flux
     → parabolic peak refine → lock state machine → UI
 ```
 
-Four failure modes shaped this, all found by running real tracks through the real
-`getUserMedia` path:
+Six rules shaped this, the first four found by running real tracks through the
+real `getUserMedia` path:
 
 1. **Never sample on the main thread.** `requestAnimationFrame` runs at 60 Hz while
    the estimator assumes `sampleRate / fftSize` (86 Hz at 512), so every reading
    scales by that ratio — 120 BPM read as 172. Backgrounded windows throttle
-   `setTimeout` to ~14 Hz. The sampler lives in an AudioWorklet and derives fps
-   from measured timestamps.
+   `setTimeout` to ~14 Hz. The sampler lives in an AudioWorklet and takes fps
+   from the audio clock (rule 6).
 2. **Clamp `-Infinity` before differencing.** The analyser returns `-Infinity` for
    digital silence and `-Inf − -Inf` is `NaN`; one silent frame poisons a window.
 3. **A clamped confidence can never fall.** `min(1, ratio)` sat at 100% forever.
    The mapping is asymptotic instead.
 4. **A moving number is worse than a slow one.** The locked value is frozen.
+
+Two rules hold the rest together; breaking either one is how the comb became a
+plain autocorrelation again:
+
+5. **Score every candidate on the same harmonic budget.** The autocorrelation
+   reaches the fourth harmonic of 70 BPM (~295 frames at 86 fps) and the comb is
+   normalised by the weights it actually used. Stopping at one beat (74 frames)
+   left 70–139 BPM with a single harmonic, so house and techno were scored by an
+   ordinary autocorrelation — the half/double confusion the comb exists to
+   prevent. A candidate the lag range cuts short must not be scored on a smaller
+   budget than one that got every lag.
+6. **Time everything on the audio clock.** `fps` is `sampleRate / fftSize`, exact
+   by construction, and envelope stamps are frame numbers posted by the worklet,
+   never `performance.now()` on arrival: arrival jitter moves every lag. A
+   main-thread sampler manages ~14 Hz, which cannot measure tempo at all — when
+   the measured frame rate is under 55 Hz the estimator emits `slow` and never
+   locks, rather than rescaling every reading by the ratio it got wrong.
+
+The `AudioContext` is also created and resumed **inside the tap**, before
+`getUserMedia`: iOS Safari keeps a context made outside the gesture suspended,
+and `resume()` after an `await` is outside it too. A context that still is not
+`running` once the graph is connected throws `BlockedError` instead of showing
+"listening…" to a page that will never receive a frame, and a watchdog reports
+`no audio` when no frame arrives within 1.5 s.
 
 ## Lock rules
 
@@ -78,6 +102,11 @@ dim `—` with a shimmer bar: a number that is about to change reads as a bug.
 Playwright + Chrome, injecting a WAV into a `MediaStream` so the real mic path is
 exercised. Reports lock time, value, BPM error, confidence at lock, slips, value
 jumps and stray numbers.
+
+Cases: the six reference tracks and silence from `dist/__audio/`, four slow click
+tracks (85, 92, 105, 110 BPM) synthesised in the page so they need no audio file
+in the repo, and a blocked `AudioContext` — the page must say so, never show
+"listening…".
 
 Current results against known records:
 
