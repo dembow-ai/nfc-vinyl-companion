@@ -30,6 +30,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      # the same gates ci.yml runs, so a branch gets the tests without a pull
+      # request; the build step proves dist/ is reproducible from the sources
+      - name: Install test deps
+        run: pip install numpy
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: records.json passes the schema
+        run: python store.py
+
       - name: Build
         run: python build.py
 
