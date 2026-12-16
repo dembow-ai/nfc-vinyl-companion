@@ -5,7 +5,10 @@
  *    21.5 fps, which quantises tempo by ±1–2 BPM before any maths runs.
  *  - Flux is computed on the analyser's dB values, not linear magnitude. A kick
  *    is a small linear jump over a large floor but a large dB jump over a small
- *    floor; dB is what separates a hit from a held bassline.
+ *    floor; dB is what separates a hit from a held bassline. And each bin is
+ *    measured against its own running mean power, gated: a dB jump summed over
+ *    every bin is mostly room noise once the phone is across the room from the
+ *    speaker (the worklet and fluxStep both do this).
  *  - The beat is chosen by harmonic comb, so a strong off-beat cannot outvote
  *    the pulse the way a single autocorrelation peak can be fooled.
  */
@@ -23,26 +26,40 @@
     return b;
   }
 
-  /* ---- one frame of onset strength; shared by mic path and offline tests ---- */
-  function createFlux() { return { prev: null }; }
+  /* ---- one frame of onset strength; shared by mic path and offline tests ----
+     The same gate the worklet uses on power ratios, here on an analyser's dB:
+     per bin, a 4 s mean power and 3x that mean as the gate. Only the excess
+     above the gate is counted, so room noise and a held pad drop out and a
+     distant, quiet signal reads like a loud one. */
+  function createFlux() { return { prev: null, noise: null }; }
   const DB_FLOOR = -160;
 
-  function fluxStep(state, db) {
+  function fluxStep(state, db, fps) {
+    const rate = fps || (44100 / FFT_SIZE);
     if (!state.prev || state.prev.length !== db.length) {
-      state.prev = Float32Array.from(db);
-      for (let i = 0; i < state.prev.length; i++)
-        if (!isFinite(state.prev[i])) state.prev[i] = DB_FLOOR;
+      /* seed the mean from the first frame so nothing spikes on start */
+      state.prev = new Float32Array(db.length);
+      state.noise = new Float32Array(db.length);
+      for (let i = 0; i < db.length; i++) {
+        const v = isFinite(db[i]) ? Math.max(DB_FLOOR, db[i]) : DB_FLOOR;
+        state.noise[i] = Math.pow(10, v / 10);
+      }
       return 0;
     }
+    const a = 1 / (rate * 4);
     let f = 0;
     for (let i = 1; i < db.length; i++) {
       /* the analyser reports -Infinity for digital silence, and -Infinity
          minus -Infinity is NaN — one silent frame would poison every window
          it stays in, so clamp to the floor instead */
-      const v = isFinite(db[i]) ? db[i] : -160;
-      const d = v - state.prev[i];
+      const v = isFinite(db[i]) ? Math.max(DB_FLOOR, db[i]) : DB_FLOOR;
+      const p = Math.pow(10, v / 10);
+      state.noise[i] += (p - state.noise[i]) * a;
+      const g = state.noise[i] * 3 + 1e-30;
+      const o = p > g ? 10 * Math.log10(p / g) : 0;
+      const d = o - state.prev[i];
       if (d > 0) f += d;
-      state.prev[i] = v;
+      state.prev[i] = o;
     }
     return f / db.length;
   }
@@ -627,7 +644,7 @@
     function timerLoop() {
       if (!listening) return;
       analyser.getFloatFrequencyData(scratch);
-      onFlux(fluxStep(fluxState, scratch));
+      onFlux(fluxStep(fluxState, scratch, ac ? ac.sampleRate / FFT_SIZE : SAMPLE_RATE / FFT_SIZE));
       timer = setTimeout(timerLoop, TICK_MS);
     }
 
@@ -699,6 +716,10 @@
           analyser = ac.createAnalyser();
           analyser.fftSize = FFT_SIZE;
           analyser.smoothingTimeConstant = 0;
+          /* the defaults clamp at -100 dB and -30 dB: the whole spectrum of a
+             quiet, distant signal piles up on -100, and a loud one on -30 */
+          analyser.minDecibels = -120;
+          analyser.maxDecibels = 0;
           src.connect(analyser);
           scratch = new Float32Array(analyser.frequencyBinCount);
           fluxState = createFlux();

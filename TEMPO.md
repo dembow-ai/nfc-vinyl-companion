@@ -12,7 +12,7 @@ mic → AudioWorklet (512-sample frames, 86 Hz) → FFT → spectral flux
     → parabolic peak refine → lock state machine → UI
 ```
 
-Six rules shaped this, the first four found by running real tracks through the
+Seven rules shaped this, the first four found by running real tracks through the
 real `getUserMedia` path:
 
 1. **Never sample on the main thread.** `requestAnimationFrame` runs at 60 Hz while
@@ -42,6 +42,19 @@ plain autocorrelation again:
    main-thread sampler manages ~14 Hz, which cannot measure tempo at all — when
    the measured frame rate is under 55 Hz the estimator emits `slow` and never
    locks, rather than rescaling every reading by the ratio it got wrong.
+
+7. **An onset is a bin rising above its own running mean, not a dB jump.**
+   A phone across a room, or across a field, hears a quiet, rolled-off,
+   reverberant record under room noise. Every quiet bin's level then wobbles
+   ~3 dB a frame, and a positive dB difference summed over all 256 bins is
+   about 3 of flux whatever the music does — 250 quiet bins outvote the bass,
+   and a beat adds ~2 at best. Each bin is measured against its 4 s mean power
+   and gated at 3× that mean (4.8 dB); only the excess above the gate counts,
+   in dB. Noise clears the gate on ~5% of frames, each by a fraction of a dB;
+   a beat clears it by the whole transient. Both the mean and the flux are
+   ratios, so a quiet, distant signal reads like a loud one, and a held pad
+   sits on its own mean and adds nothing. The timer fallback's analyser is
+   widened to −120…0 dB so a quiet spectrum is not clamped flat at −100.
 
 The `AudioContext` is also created and resumed **inside the tap**, before
 `getUserMedia`: iOS Safari keeps a context made outside the gesture suspended,
