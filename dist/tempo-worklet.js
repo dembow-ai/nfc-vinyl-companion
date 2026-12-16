@@ -6,9 +6,17 @@
  * because the estimator needs to know exactly how many frames per second it is
  * looking at. An AudioWorklet is clocked by the audio device itself.
  *
- * Posts one number per 512-sample frame: half-wave rectified spectral flux in dB,
- * with the audio clock beside it — the frame number is the only timestamp the
- * estimator can trust, because main-thread arrival times jitter.
+ * Posts one number per 512-sample frame: the spectral flux that rises above
+ * each bin's own running mean power, in dB, with the audio clock beside it —
+ * the frame number is the only timestamp the estimator can trust, because
+ * main-thread arrival times jitter.
+ *
+ * Distance. A phone across a room or a field hears a quiet, rolled-off,
+ * reverberant record under room noise. A dB difference summed over all 256
+ * bins is then mostly noise: every quiet bin wobbles about 3 dB a frame and
+ * 250 quiet bins outvote the bass. Measuring each bin against its own running
+ * mean, and counting only what rises clearly above it, leaves the beat and
+ * drops the room. See TEMPO.md.
  */
 
 class OnsetFlux extends AudioWorkletProcessor {
@@ -16,10 +24,12 @@ class OnsetFlux extends AudioWorkletProcessor {
     super();
     const o = (options && options.processorOptions) || {};
     this.N = o.fftSize || 512;
+    this.fps = (typeof sampleRate === "number" ? sampleRate : 44100) / this.N;
     this.ring = new Float32Array(this.N);
     this.fill = 0;
     this.frames = 0;               /* samples consumed: the audio clock */
-    this.prev = new Float32Array(this.N / 2);
+    this.prev = new Float32Array(this.N / 2);   /* last gated excess, dB */
+    this.noise = null;             /* per-bin running mean power */
     this.re = new Float32Array(this.N);
     this.im = new Float32Array(this.N);
     this.win = new Float32Array(this.N);
@@ -76,6 +86,7 @@ class OnsetFlux extends AudioWorkletProcessor {
            release tails smear a hit across neighbours, and the max suppresses
            those spurious onsets before they reach the estimator */
         const mag = this.mag || (this.mag = new Float32Array(half));
+        const noise = this.noise || (this.noise = new Float32Array(half));
         /* the DC bin is never part of the flux (k starts at 1), but an unset
            slot reads as a stale -160 the first time anything looks at it */
         mag[0] = Math.sqrt(re[0] * re[0] + im[0] * im[0]);
@@ -83,15 +94,27 @@ class OnsetFlux extends AudioWorkletProcessor {
           const c = Math.sqrt(re[k] * re[k] + im[k] * im[k]);
           mag[k] = c;
         }
+        /* The onset is what rises above the bin's own running mean power
+           (4 s): gate at 3x that mean (4.8 dB) and count the excess in dB.
+           Only ~5% of a noise bin's frames clear the gate, each by a fraction
+           of a dB; a beat clears it by the whole transient. Both the mean and
+           the flux are ratios, so a quiet, distant signal reads the same as a
+           loud one. */
+        const a = 1 / (this.fps * 4);
         for (let k = 1; k < half; k++) {
-          const a = mag[k - 1] || 0, b = mag[k], c = mag[k + 1] || 0;
-          const sm = a > b ? (a > c ? a : c) : (b > c ? b : c);
-          const db = 20 * Math.log10(sm + 1e-9);
-          const v = isFinite(db) ? db : -160;
+          const l = mag[k - 1] || 0, b = mag[k], r = mag[k + 1] || 0;
+          const sm = l > b ? (l > r ? l : r) : (b > r ? b : r);
+          const p = sm * sm;
+          if (!this.ready) noise[k] = p;
+          else noise[k] += (p - noise[k]) * a;
+          const g = noise[k] * 3 + 1e-30;
+          const v = p > g ? 10 * Math.log10(p / g) : 0;
           const d = v - this.prev[k];
           if (d > 0) flux += d;
           this.prev[k] = v;
         }
+        this.ready = true;
+
         this.port.postMessage({ flux: flux / half, frame: this.frames });
         this.frames += this.N;
         this.fill = 0;
