@@ -161,7 +161,8 @@ function readings(Tempo, env, fps) {
     const buf = env.slice(Math.max(0, end - win), end).map((e) => e.flux);
     const r = Tempo.estimateFromEnvelope(Float32Array.from(buf), fps,
       { minSeconds: 2.5, halflife: 2.5 });
-    if (r.bpm) out.push({ t: end / fps, bpm: Tempo.fold(r.bpm), conf: r.conf });
+    if (r.bpm) out.push({ t: end / fps, bpm: Tempo.fold(r.bpm), conf: r.conf,
+                           sharp: r.sharp || 0, margin: r.margin || 0 });
   }
   return out;
 }
@@ -174,7 +175,10 @@ function score(rs, truth) {
   const med = vals[Math.floor(vals.length / 2)];
   const near = late.filter((r) => Math.abs(r.bpm - truth) < 1.5).length / late.length;
   const conf = late.reduce((a, r) => a + r.conf, 0) / late.length;
-  return `${med.toFixed(1).padStart(6)} ${String(Math.round(near * 100)).padStart(3)}% ${conf.toFixed(2)}`;
+  const sharp = late.reduce((a, r) => a + r.sharp, 0) / late.length;
+  const margin = late.reduce((a, r) => a + r.margin, 0) / late.length;
+  return `${med.toFixed(1).padStart(6)} ${String(Math.round(near * 100)).padStart(3)}% ` +
+         `${conf.toFixed(2)} ${sharp.toFixed(1).padStart(4)} ${margin.toFixed(2)}`;
 }
 
 const SECS = 20;
@@ -189,19 +193,32 @@ const CASES = [
   ["outdoor 140",         140, { lp: 1800,  gain: 0.008, snr: 6 }],
 ];
 
+/* Confidence is low in the far cases: is the envelope too broad in time?
+   Sharpen it (a frame difference, a power) and see if sharp and conf return. */
+const VARIANTS = {
+  new:  (a) => a,
+  diff: (a) => a.map((v, i) => (i ? Math.max(0, v - a[i - 1]) : 0)),
+  sq:   (a) => a.map((v) => v * v),
+  dsq:  (a) => a.map((v, i) => { const d = i ? Math.max(0, v - a[i - 1]) : 0; return d * d; }),
+};
+const withFlux = (env, a) => env.map((e, i) => ({ flux: a[i], frame: e.frame }));
+
 const Tempo = loadTempo();
 const fps = SR / N;
-const hdr = `case        truth | old: median  near  conf | new: median  near  conf | flux mean old / new`;
+const hdr = "case        truth | " +
+  ["old", ...Object.keys(VARIANTS)].map((k) => `${k.padEnd(21)}`).join(" | ");
 console.log(hdr);
+console.log("                    | " +
+  ["old", ...Object.keys(VARIANTS)].map(() => "med    near conf sh gn").join(" | "));
 console.log("-".repeat(hdr.length));
 for (const [name, bpm, o] of CASES) {
   const sig = atDistance(synthTrack(bpm, SECS), o);
   const eo = oldFlux(sig), en = newFlux(sig);
-  const mean = (e) => e.reduce((a, m) => a + m.flux, 0) / e.length;
-  const so = score(readings(Tempo, eo, fps), bpm);
-  const sn = score(readings(Tempo, en, fps), bpm);
-  console.log(`${name.padEnd(11)} ${String(bpm).padStart(5)} | ${so} | ${sn} | ` +
-              `${mean(eo).toFixed(2)} / ${mean(en).toFixed(2)}`);
+  const a = en.map((e) => e.flux);
+  const parts = [score(readings(Tempo, eo, fps), bpm)];
+  for (const fn of Object.values(VARIANTS))
+    parts.push(score(readings(Tempo, withFlux(en, fn(a)), fps), bpm));
+  console.log(`${name.padEnd(11)} ${String(bpm).padStart(5)} | ` + parts.join(" | "));
 }
 
 /* noise only: no beat to find — neither should agree on a number */
@@ -210,13 +227,18 @@ for (const [name, bpm, o] of CASES) {
   const c = 1 - Math.exp(-2 * Math.PI * 1200 / SR);
   let z = 0;
   for (let i = 0; i < n; i++) { z += (rnd() - z) * c; sig[i] = z; }
-  const so = readings(Tempo, oldFlux(sig), fps), sn = readings(Tempo, newFlux(sig), fps);
+  const en = newFlux(sig), a = en.map((e) => e.flux);
   const share = (rs) => {
     if (rs.length < 5) return 0;
-    const vals = rs.slice(-20).map((r) => r.bpm).sort((a, b) => a - b);
+    const vals = rs.slice(-20).map((r) => r.bpm).sort((x, y) => x - y);
     const med = vals[Math.floor(vals.length / 2)];
     return rs.slice(-20).filter((r) => Math.abs(r.bpm - med) < 1.5).length / Math.min(20, rs.length);
   };
-  console.log(`noise only      — | ${(share(so) * 100).toFixed(0)}% of last windows on one value | ` +
-              `${(share(sn) * 100).toFixed(0)}%`);
+  const parts = [];
+  for (const fn of Object.values(VARIANTS)) {
+    const rs = readings(Tempo, withFlux(en, fn(a)), fps);
+    const vals = rs.slice(-20).map((r) => r.bpm.toFixed(0));
+    parts.push(`${(share(rs) * 100).toFixed(0)}% ${new Set(vals).size} vals`);
+  }
+  console.log(`noise only      — | ` + parts.join(" | "));
 }
