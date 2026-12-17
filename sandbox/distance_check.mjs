@@ -204,14 +204,9 @@ const CASES = [
   ["outdoor 140",         140, { lp: 1800,  gain: 0.008, snr: 6 }],
 ];
 
-/* Confidence is low in the far cases: is the envelope too broad in time?
-   Sharpen it (a frame difference, a power) and see if sharp and conf return. */
-const VARIANTS = {
-  new:  (a) => a,
-  sq:   (a) => a.map((v) => v * v),
-  cube: (a) => a.map((v) => v * v * v),
-  pow4: (a) => a.map((v) => v * v * v * v),
-};
+/* The worklet now cubes the gated flux (onset emphasis); one variant left so
+   the table reads old dB flux against the new well. */
+const VARIANTS = { new: (a) => a };
 const withFlux = (env, a) => env.map((e, i) => ({ flux: a[i], frame: e.frame }));
 
 const Tempo = loadTempo();

@@ -115,7 +115,15 @@ class OnsetFlux extends AudioWorkletProcessor {
         }
         this.ready = true;
 
-        this.port.postMessage({ flux: flux / half, frame: this.frames });
+        /* Onset emphasis: the flux leaves as its cube. Reverb and distance
+           smear one hit over ~13 frames, and the comb's peak is then diluted
+           by the ridge around it (sharp 1-2, conf 0.2, no lock). Cubing
+           rewards the frame where the whole band hits together and drops the
+           tail: sharp 6-10, conf 0.5-0.7 on the same signal, while the near
+           case is unchanged. Conf is still a ratio, so noise alone stays under
+           the 0.55 lock gate (conf 0.48 on the check's noise control). */
+        const out = flux / half;
+        this.port.postMessage({ flux: out * out * out, frame: this.frames });
         this.frames += this.N;
         this.fill = 0;
       }

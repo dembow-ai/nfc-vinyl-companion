@@ -55,6 +55,14 @@ plain autocorrelation again:
    ratios, so a quiet, distant signal reads like a loud one, and a held pad
    sits on its own mean and adds nothing. The timer fallback's analyser is
    widened to −120…0 dB so a quiet spectrum is not clamped flat at −100.
+   The flux then leaves the sampler **cubed** (onset emphasis): reverb and
+   distance smear one hit over ~13 frames and the comb's peak is diluted by
+   the ridge around it, so the cube rewards the frame where the whole band
+   hits together and drops the tail. `sandbox/distance_check.mjs` is the room
+   check: on a synthetic 6 dB-SNR, 1.8 kHz-rolled-off signal the old dB flux
+   reads 90–127 BPM at every tempo and never locks; gated, it reads the right
+   value 66–80% of windows; cubed, conf clears 0.55 and the lock rule fires,
+   while noise alone stays at conf 0.48 and never locks.
 
 The `AudioContext` is also created and resumed **inside the tap**, before
 `getUserMedia`: iOS Safari keeps a context made outside the gesture suspended,

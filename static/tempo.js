@@ -61,7 +61,9 @@
       if (d > 0) f += d;
       state.prev[i] = o;
     }
-    return f / db.length;
+    /* the same cube emphasis as the worklet (see tempo-worklet.js) */
+    const out = f / db.length;
+    return out * out * out;
   }
 
   /* adaptive threshold — subtract a local mean so a steady pad adds nothing */
