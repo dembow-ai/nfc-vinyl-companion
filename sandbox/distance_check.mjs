@@ -167,6 +167,18 @@ function readings(Tempo, env, fps) {
   return out;
 }
 
+/* how many windows the lock rule in settle() would fire on: 5 in a row within
+   LOCK_TOL (1.4 BPM) with conf >= 0.55 */
+function locks(rs) {
+  let n = 0;
+  for (let i = 4; i < rs.length; i++) {
+    if (rs[i].conf < 0.55) continue;
+    const w = rs.slice(i - 4, i + 1).map((r) => r.bpm);
+    if (Math.max(...w) - Math.min(...w) <= 1.4) n++;
+  }
+  return n;
+}
+
 function score(rs, truth) {
   if (!rs.length) return "no estimate";
   const late = rs.filter((r) => r.t >= 5);
@@ -176,9 +188,8 @@ function score(rs, truth) {
   const near = late.filter((r) => Math.abs(r.bpm - truth) < 1.5).length / late.length;
   const conf = late.reduce((a, r) => a + r.conf, 0) / late.length;
   const sharp = late.reduce((a, r) => a + r.sharp, 0) / late.length;
-  const margin = late.reduce((a, r) => a + r.margin, 0) / late.length;
   return `${med.toFixed(1).padStart(6)} ${String(Math.round(near * 100)).padStart(3)}% ` +
-         `${conf.toFixed(2)} ${sharp.toFixed(1).padStart(4)} ${margin.toFixed(2)}`;
+         `${conf.toFixed(2)} ${sharp.toFixed(1).padStart(4)} ${String(locks(rs)).padStart(3)}`;
 }
 
 const SECS = 20;
@@ -209,7 +220,7 @@ const hdr = "case        truth | " +
   ["old", ...Object.keys(VARIANTS)].map((k) => `${k.padEnd(21)}`).join(" | ");
 console.log(hdr);
 console.log("                    | " +
-  ["old", ...Object.keys(VARIANTS)].map(() => "med    near conf sh gn").join(" | "));
+  ["old", ...Object.keys(VARIANTS)].map(() => "   med  near conf   sh  lk").join(" | "));
 console.log("-".repeat(hdr.length));
 for (const [name, bpm, o] of CASES) {
   const sig = atDistance(synthTrack(bpm, SECS), o);
@@ -238,10 +249,9 @@ for (const [name, bpm, o] of CASES) {
   for (const fn of Object.values(VARIANTS)) {
     const rs = readings(Tempo, withFlux(en, fn(a)), fps);
     const vals = rs.slice(-20).map((r) => r.bpm.toFixed(0));
-    parts.push(`${(share(rs) * 100).toFixed(0)}% ${new Set(vals).size} vals`);
-    if (fn === VARIANTS.new)
-      console.log("  noise estimates: " + rs.slice(-20).map((r) =>
-        `${r.bpm.toFixed(0)}@${r.conf.toFixed(2)}`).join(" "));
+    const conf = rs.slice(-20).reduce((s, r) => s + r.conf, 0) / Math.min(20, rs.length);
+    parts.push(`${(share(rs) * 100).toFixed(0)}% ${new Set(vals).size} vals ` +
+               `conf ${conf.toFixed(2)} lk ${locks(rs)}`);
   }
   console.log(`noise only      — | ` + parts.join(" | "));
 }
