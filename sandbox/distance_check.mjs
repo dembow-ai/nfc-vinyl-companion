@@ -197,9 +197,9 @@ const CASES = [
    Sharpen it (a frame difference, a power) and see if sharp and conf return. */
 const VARIANTS = {
   new:  (a) => a,
-  diff: (a) => a.map((v, i) => (i ? Math.max(0, v - a[i - 1]) : 0)),
   sq:   (a) => a.map((v) => v * v),
-  dsq:  (a) => a.map((v, i) => { const d = i ? Math.max(0, v - a[i - 1]) : 0; return d * d; }),
+  cube: (a) => a.map((v) => v * v * v),
+  pow4: (a) => a.map((v) => v * v * v * v),
 };
 const withFlux = (env, a) => env.map((e, i) => ({ flux: a[i], frame: e.frame }));
 
@@ -239,6 +239,9 @@ for (const [name, bpm, o] of CASES) {
     const rs = readings(Tempo, withFlux(en, fn(a)), fps);
     const vals = rs.slice(-20).map((r) => r.bpm.toFixed(0));
     parts.push(`${(share(rs) * 100).toFixed(0)}% ${new Set(vals).size} vals`);
+    if (fn === VARIANTS.new)
+      console.log("  noise estimates: " + rs.slice(-20).map((r) =>
+        `${r.bpm.toFixed(0)}@${r.conf.toFixed(2)}`).join(" "));
   }
   console.log(`noise only      — | ` + parts.join(" | "));
 }
