@@ -18,9 +18,16 @@
   const FFT_SIZE = 512;              /* 86.1 fps at 44.1 kHz */
   const BPM_MIN = 70, BPM_MAX = 180;
 
+  /* The range is 70–180, and the estimator's own error at the edges is a few
+     tenths: a 70 BPM record reads 69.9, a 180 reads 180.3. Folding on the bare
+     comparison doubles that 69.9 to 139.8 (and halves 180.3 to 90.2) — the
+     octave twin of a reading that was already right. Inside one BPM of an edge
+     the reading is the edge, not its octave. */
   function fold(bpm) {
     if (!bpm || !isFinite(bpm)) return null;
     let b = bpm;
+    if (b >= BPM_MIN - 1 && b < BPM_MIN) return BPM_MIN;
+    if (b > BPM_MAX && b <= BPM_MAX + 1) return BPM_MAX;
     while (b < BPM_MIN) b *= 2;
     while (b > BPM_MAX) b /= 2;
     return b;
@@ -687,9 +694,31 @@
         fps = ac.sampleRate / FFT_SIZE;
 
         try {
-          stream = await navigator.mediaDevices.getUserMedia({
+          /* A browser that never shows the permission prompt never resolves
+             the request either: in an in-app web view with no microphone
+             answer the call hangs, and the UI would sit on "requesting
+             microphone…" forever. Give the answer a deadline. BlockedError is
+             the name the pages already translate to "audio blocked · tap
+             listen again"; a late answer must not keep the mic open. */
+          const asked = navigator.mediaDevices.getUserMedia({
             audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
           });
+          let deadline;
+          const expiry = new Promise((_, reject) => {
+            deadline = setTimeout(() => {
+              const err = new Error("microphone did not answer");
+              err.name = "BlockedError";
+              reject(err);
+            }, 20000);
+          });
+          try {
+            stream = await Promise.race([asked, expiry]);
+          } finally {
+            clearTimeout(deadline);
+          }
+          asked.then((late) => {
+            if (late && late !== stream) late.getTracks().forEach((t) => t.stop());
+          }, () => {});
         } catch (e) {
           shutdown();                 /* the context is already alive: drop it */
           throw e;
