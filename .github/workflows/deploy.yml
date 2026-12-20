@@ -1,0 +1,51 @@
+name: deploy
+
+# Ships dist/ to Cloudflare Pages — the `vinyl` project that serves
+# vinyl.bonkdj.com. dist/ is committed, so nothing is built here; the site is
+# static files the Pages project serves as they are, `_headers` and `_redirects`
+# included.
+#
+# One-time setup (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   Cloudflare dashboard → My Profile → API Tokens →
+#                          Create Token → "Edit Cloudflare Workers" template, or a
+#                          custom token with Account · Cloudflare Pages · Edit
+#   CLOUDFLARE_ACCOUNT_ID  the account id in the dashboard URL
+# Until the token is set the job skips with a notice instead of failing.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["dist/**", ".github/workflows/deploy.yml"]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the Cloudflare secrets
+        id: check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN not set — skipping the Pages deploy."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+
+      - name: Deploy dist/ to Cloudflare Pages
+        if: steps.check.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name vinyl --branch main --commit-dirty=true
