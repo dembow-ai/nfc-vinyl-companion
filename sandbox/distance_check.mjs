@@ -162,18 +162,21 @@ function readings(Tempo, env, fps) {
     const r = Tempo.estimateFromEnvelope(Float32Array.from(buf), fps,
       { minSeconds: 2.5, halflife: 2.5 });
     if (r.bpm) out.push({ t: end / fps, bpm: Tempo.fold(r.bpm), conf: r.conf,
-                           sharp: r.sharp || 0, margin: r.margin || 0 });
+                           sharp: r.sharp || 0, margin: r.margin || 0,
+                           alt: r.alt, altScore: r.altScore || 0 });
   }
   return out;
 }
 
 /* how many windows the lock rule in settle() would fire on: 5 in a row within
-   LOCK_TOL (1.4 BPM) with conf >= 0.55 */
+   LOCK_TOL (1.4 BPM), at conf >= 0.55 — or 0.35 when a real twin is shown */
 function locks(rs) {
   let n = 0;
   for (let i = 4; i < rs.length; i++) {
-    if (rs[i].conf < 0.55) continue;
-    const w = rs.slice(i - 4, i + 1).map((r) => r.bpm);
+    const r = rs[i];
+    const closeAlt = r.alt != null && (r.altScore || 0) >= 0.65;
+    if (r.conf < (closeAlt ? 0.35 : 0.55)) continue;
+    const w = rs.slice(i - 4, i + 1).map((x) => x.bpm);
     if (Math.max(...w) - Math.min(...w) <= 1.4) n++;
   }
   return n;

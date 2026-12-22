@@ -91,6 +91,20 @@ A sustained run of estimates that agree with **each other** but not with the loc
 is treated as a real change — pitch fader, next record — and moves the number in
 about a second. Noise scatters; a change clusters.
 
+An octave flip inside a lock is not a contradiction: the estimator reads 85 and
+then 169.8 from one window to the next — the same record and beat grid at the
+other level — so an octave reading holds the lock and shows the twin beside it.
+
+An ambiguous level scores low by construction (the twin takes half the
+evidence), so a tempo with a real twin beside it (altScore ≥ 0.65) locks at
+confidence 0.35 instead of 0.55.
+
+When the lead has **no phase fit**, the fit chooses the level: try the reported
+twin and then the octave relatives, and lock the one whose onsets sit on their
+beats. On the room corpus (`sandbox/corpus_check.mjs`) a 165 BPM house pattern
+reads 82.5, the 82.5 grid has no fit, and 164.9 does — 16 of 30 corpus cases
+were right before this rule, 22 after.
+
 Confidence shown is `max(instant score, assurance, dwell curve)`:
 
 - instant: `1 − exp(−(sharp / 5.5)(0.5 + 0.5·margin))`
@@ -128,6 +142,16 @@ Cases: the six reference tracks and silence from `dist/__audio/`, four slow clic
 tracks (85, 92, 105, 110 BPM) synthesised in the page so they need no audio file
 in the repo, and a blocked `AudioContext` — the page must say so, never show
 "listening…".
+
+Two sandbox checks need no audio files and no browser:
+
+```
+node sandbox/distance_check.mjs   # the room check: one 120 BPM pattern at four
+                                  # distances, and noise alone
+node sandbox/corpus_check.mjs     # six drum patterns × five tempos × near/far:
+                                  # the reading, the confidence and the lock rule
+                                  # per case
+```
 
 Current results against known records:
 

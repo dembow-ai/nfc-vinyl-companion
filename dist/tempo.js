@@ -421,6 +421,7 @@
     let shiftBuf = [];
     let provBuf = [];
     let confEma = null, fadeCount = 0;
+    let fitChecked = false;      /* the phase fit has re-checked the level */
     const CONF_FLOOR = 0.42;     /* below this the lock is not honest */
     let factor = 1;              /* 1 = as heard, 2 = double, 0.5 = half */
 
@@ -458,6 +459,27 @@
         if (level !== null) {
           missCount = 0; shiftBuf = [];
           if (level !== lockedVal) lockedAlt = level;
+          /* The comb picks the octave before a phase fit exists: the fit
+             needs ~6.5 s of envelope and the lock lands at ~3.6 s. Once the
+             envelope is long enough, re-check the locked level once. On the
+             room corpus a 165 BPM house pattern locks at 82.5, 82.5 never
+             fits, and 164.9 does — the lock moves to the level whose onsets
+             sit on their beats, keeping the old value as the twin. */
+          if (!fitChecked && env.length >= fps * 6.5) {
+            fitChecked = true;
+            const mine = refineByPhase(env, times, fps, lockedVal);
+            if (mine === null || Math.abs(mine - lockedVal) > 2.5) {
+              for (const v of [lockedAlt, lockedVal * 2, lockedVal / 2]) {
+                if (v == null || v < 70 || v > 180) continue;
+                const fit = refineByPhase(env, times, fps, v);
+                if (fit !== null && Math.abs(fit - v) <= 2.5) {
+                  lockedAlt = lockedVal;
+                  lockedVal = fit;
+                  break;
+                }
+              }
+            }
+          }
           confEma = confEma === null ? conf : confEma * 0.85 + conf * 0.15;
           /* confidence can fade even while the tempo holds — a breakdown, a
              filter sweep, the needle in a quiet groove. Show it fall, and leave
@@ -479,7 +501,7 @@
           if (confEma < Math.min(floor, shown * 0.5)) {
             if (++fadeCount >= 6) {
               lastVal = lockedVal; lastDwell = d;
-              lockedVal = null; recent = []; missCount = 0; fadeCount = 0;
+              lockedVal = null; fitChecked = false; recent = []; missCount = 0; fadeCount = 0;
               lockedAt = 0; confEma = null;
               emit("unlocked", null, 0);
               return;
@@ -515,7 +537,7 @@
         const isLevel = [0.5, 2, 1.5, 2 / 3].some(r => Math.abs(ratio - r) < 0.04);
         if (++missCount < (isLevel ? Math.min(30, LEVEL_MISS + d) : needMiss)) return;
         lastVal = lockedVal; lastDwell = d;
-        lockedVal = null; recent = []; missCount = 0; shiftBuf = []; rivalVotes.clear();
+        lockedVal = null; fitChecked = false; recent = []; missCount = 0; shiftBuf = []; rivalVotes.clear();
         emit("unlocked", null, 0);
       }
 
@@ -639,10 +661,29 @@
          position instead of voting on a coarse grid. Runs at lock entry and on
          the first few updates while locked, then the number is frozen. */
       const refined = refineByPhase(env, times, fps, candidate);
+      let promotedFrom = null;
       if (refined !== null) {
         Tempo.debug.phaseRaw = +candidate.toFixed(2);
         Tempo.debug.phaseFit = +refined.toFixed(2);
         candidate = refined;
+      } else {
+        /* The measurement also chooses the level. On the room corpus (noise,
+           reverb, an alternating kick-and-clap pattern) a 165 BPM house track
+           reads 82.5: the autocorrelation is strongest at two beats, and the
+           phase grid fits 164.9 while 82.5 has no fit at all. When the lead
+           has no fit, try the twin the estimator reported and then the octave
+           relatives, and take the level whose onsets actually sit on their
+           beats. 16 of 30 corpus cases were right before this; 22 after. */
+        for (const v of [alt, candidate * 2, candidate / 2]) {
+          if (v == null || v < 70 || v > 180) continue;
+          const fit = refineByPhase(env, times, fps, v);
+          if (fit !== null && Math.abs(fit - v) <= 2.5) {
+            Tempo.debug.phaseTwin = +v.toFixed(2);
+            promotedFrom = candidate;
+            candidate = fit;
+            break;
+          }
+        }
       }
       /* A confident reading within a rounding hair of a whole BPM IS that tempo:
          records are not mastered at 139.94. Snapping here keeps the frozen value
@@ -650,7 +691,8 @@
       if (conf >= 0.75 && Math.abs(candidate - Math.round(candidate)) <= 0.25) {
         candidate = Math.round(candidate);
       }
-      lockedAlt = alt || null;
+      lockedAlt = promotedFrom !== null ? promotedFrom : (alt || null);
+      fitChecked = false;
       if (lastVal !== null && Math.abs(candidate - lastVal) <= 6) {
         /* resume: same tempo, keep the number and the time already banked */
         lockedVal = lastVal;
