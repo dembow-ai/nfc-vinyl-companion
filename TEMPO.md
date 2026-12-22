@@ -148,10 +148,16 @@ Two sandbox checks need no audio files and no browser:
 ```
 node sandbox/distance_check.mjs   # the room check: one 120 BPM pattern at four
                                   # distances, and noise alone
-node sandbox/corpus_check.mjs     # six drum patterns × five tempos × near/far:
-                                  # the reading, the confidence and the lock rule
-                                  # per case
+node sandbox/corpus_check.mjs     # eight drum patterns (house, breakbeat,
+                                  # tresillo, swing, half-time, sparse, UKG
+                                  # 2-step, 2-step dnb) × five tempos ×
+                                  # near/far: the reading, the confidence and
+                                  # the lock rule per case
 ```
+
+Corpus readings through the full path (`onFlux` → `settle`), far room: UKG and
+2-step lock correctly at 88, 105, 128, 132, 165 and 174; 150 reads half (75);
+2-step dnb at 174 locks its half-time level (87).
 
 Current results against known records:
 
