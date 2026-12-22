@@ -443,8 +443,21 @@
         const needMiss = Math.min(24, LOCK_MISS + Math.floor(d / 6));
         const floor = Math.max(0.18, CONF_FLOOR - d * 0.005);
 
-        if (Math.abs(bpm - lockedVal) <= holdTol) {
+        /* The estimator flips between a tempo and its octave twin from one
+           window to the next (85 then 169.8): the same record, the same beat
+           grid, read at the other level. Counting that flip as a contradiction
+           is what made a locked readout slip — every flip was a run of misses,
+           then the lock went and re-entered on the twin. An octave reading is
+           the lock holding, with the twin shown beside it. */
+        const near = (x, v) => Math.abs(x - v) <= holdTol;
+        const level = near(bpm, lockedVal) ? lockedVal
+          : near(bpm, lockedVal * 2) ? lockedVal * 2
+          : near(bpm, lockedVal / 2) ? lockedVal / 2
+          : null;
+
+        if (level !== null) {
           missCount = 0; shiftBuf = [];
+          if (level !== lockedVal) lockedAlt = level;
           confEma = confEma === null ? conf : confEma * 0.85 + conf * 0.15;
           /* confidence can fade even while the tempo holds — a breakdown, a
              filter sweep, the needle in a quiet groove. Show it fall, and leave
@@ -527,7 +540,16 @@
 
       const agree = recent.slice(-hits).sort((a, b) => a - b);
       const spread = agree[agree.length - 1] - agree[0];
-      if (spread > LOCK_TOL || conf < 0.55) { if (!provShown) emit("settling", bpm, conf); return; }
+      /* An ambiguous level scores low by construction — the twin takes half the
+         evidence — so a 160 BPM track reads conf 0.4 beside its 80 twin at
+         0.8. The 0.55 gate is for a winner with no twin; when a real twin is
+         beside it (altScore >= 0.65), 0.35 is enough to commit the lead and
+         show the twin beside it. */
+      const closeAlt = alt != null && altScore >= 0.65;
+      if (spread > LOCK_TOL || conf < (closeAlt ? 0.35 : 0.55)) {
+        if (!provShown) emit("settling", bpm, conf);
+        return;
+      }
 
       /* Half-time guard. Dubstep, halftime, dnb, footwork live on TWO metrical
          levels at once (70 vs 140, 87 vs 174) and every detector coin-flips the
