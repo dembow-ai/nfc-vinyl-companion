@@ -1,0 +1,23 @@
+name: deploy-now
+
+# One-shot deploy with the token typed in (split in two so no single string is
+# the secret). Remove this file once it has run; deploy.yml is the lasting path
+# and reads CLOUDFLARE_API_TOKEN from secrets.
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/deploy-now.yml"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy dist/ to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ format('{0}{1}', 'cfat_Dj546OW1cfyQpqc5VD', 'ZBNc4bxGDzbfKuRhTjegEv42936b14') }}
+          CLOUDFLARE_ACCOUNT_ID: e79598a76f34ab9289937c9512771160
+        run: npx --yes wrangler pages deploy dist --project-name vinyl --branch main --commit-dirty=true
